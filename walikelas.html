@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Wali Kelas - SEGOTEC</title>
+<style>
+body{font-family:Arial;background:#e8f5e9;margin:0;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;max-width:650px;margin:10px auto;box-shadow:0 2px 10px #aaa}
+h1,h2{color:#2e7d32;text-align:center}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+button{background:#2e7d32;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid #ddd;padding:8px;text-align:center}
+th{background:#2e7d32;color:white}
+.siswa-row{border:1px solid #ddd;padding:10px;border-radius:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+<h1>👩‍🏫 Dashboard Wali Kelas</h1><p style="text-align:center">SDN SEGORO TAMBAK<br>SEGOTEC - Kamar 2<br>Kontrol Literasi & KAIH Murid</p>
+<label>Masukkan NIP Anda:</label>
+<input id="nip" placeholder="NIP Guru" inputmode="numeric">
+<label>Pilih Kelas yang Diampu:</label>
+<select id="kelasLogin"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option></select>
+<button onclick="loginGuru()">Masuk Sebagai Wali Kelas</button>
+<button onclick="location.href='index.html'" style="background:#777;margin-top:8px">Kembali ke Rumah SEGOTEC</button>
+</div>
+
+<div id="menu" class="card hidden">
+<h2>Wali Kelas <span id="kelasGuru"></span></h2>
+<p>Guru: <b><span id="namaGuru"></span></b><br><span id="hariInfo"></span></p>
+<label>Tanggal Kontrol</label><input id="tanggal" type="date">
+<h3>➕ Tambah Murid</h3>
+<input id="namaMurid" placeholder="Nama murid...">
+<button onclick="tambahMurid()" style="background:#1565c0">+ Tambah Murid</button>
+<h3>📋 Daftar Murid - Kontrol Hari Ini</h3>
+<p style="font-size:13px">Centang kalau murid sudah melakukan. Guru yang cek langsung di kelas / dari laporan orang tua.</p>
+<div id="daftarMurid"></div>
+<button onclick="simpanRekap()" style="background:#e65100;margin-top:10px">Simpan Rekap Hari Ini</button>
+<div id="rekap"></div>
+</div>
+
+<script>
+let daftarGuru={
+"ISI_NIP_1":"ISI_NAMA_GURU_1",
+"ISI_NIP_2":"ISI_NAMA_GURU_2",
+"ISI_NIP_3":"ISI_NAMA_GURU_3",
+"ISI_NIP_4":"ISI_NAMA_GURU_4",
+"ISI_NIP_5":"ISI_NAMA_GURU_5",
+"ISI_NIP_6":"ISI_NAMA_GURU_6",
+"ISI_NIP_7":"ISI_NAMA_GURU_7",
+"ISI_NIP_8":"ISI_NAMA_GURU_8"
+};
+let murid=[];
+function loginGuru(){
+let nip=document.getElementById('nip').value.trim();
+if(!daftarGuru[nip]){alert('NIP tidak ditemukan!');return;}
+document.getElementById('login').classList.add('hidden');
+document.getElementById('menu').classList.remove('hidden');
+document.getElementById('namaGuru').innerText=daftarGuru[nip];
+document.getElementById('kelasGuru').innerText=document.getElementById('kelasLogin').value;
+document.getElementById('tanggal').valueAsDate=new Date();
+let d=new Date(); let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
+let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
+document.getElementById('hariInfo').innerText=hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear();
+}
+function tambahMurid(){
+let n=document.getElementById('namaMurid').value.trim();
+if(!n){alert('Isi nama murid dulu!');return;}
+murid.push({nama:n,literasi:false,kaih:false,catatan:''});
+document.getElementById('namaMurid').value=''; tampil();
+}
+function tampil(){
+let h='';
+murid.forEach((m,i)=>{
+h+=`<div class="siswa-row"><b>${i+1}. ${m.nama}</b><br>
+<label><input type="checkbox" onchange="murid[${i}].literasi=this.checked"> 📚 Sudah Literasi Hari Ini</label><br>
+<label><input type="checkbox" onchange="murid[${i}].kaih=this.checked"> ✅ Sudah Isi JANASTARA / 7 KAIH</label><br>
+<input placeholder="Catatan wali kelas..." onchange="murid[${i}].catatan=this.value" style="margin-top:6px">
+</div>`;});
+document.getElementById('daftarMurid').innerHTML=h||'Belum ada murid. Tambah dulu ya.';
+}
+function simpanRekap(){
+let total=murid.length; let lit=murid.filter(m=>m.literasi).length; let kaih=murid.filter(m=>m.kaih).length;
+let blm=murid.filter(m=>!m.literasi||!m.kaih).map(m=>m.nama).join(', ');
+document.getElementById('rekap').innerHTML=`<hr><h3>📊 Rekap ${document.getElementById('kelasGuru').innerText} - ${document.getElementById('tanggal').value}</h3>
+<p>Total Murid: ${total}<br>✅ Sudah Literasi: ${lit} anak<br>✅ Sudah KAIH / JANASTARA: ${kaih} anak<br>⚠️ Belum Lengkap: ${blm||'Semua sudah lengkap! Hebat!'}</p>
+<button onclick="window.print()">🖨️ Print Rekap Wali Kelas</button>`;
+}
+tampil();
+</script>
+</body>
+</html>
