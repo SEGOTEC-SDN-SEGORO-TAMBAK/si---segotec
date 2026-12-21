@@ -2,50 +2,52 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SI SEGOTEC - Literasi</title>
+<title>SI SEGOTEC - Literasi Numerasi</title>
 <style>
 body{font-family:Arial;background:#e3f2fd;margin:0;padding:15px}
 .card{background:white;padding:20px;border-radius:15px;max-width:600px;margin:10px auto;box-shadow:0 2px 10px #aaa}
-h1{color:#1565c0;text-align:center} h2{color:#1565c0}
+h1,h2{color:#1565c0;text-align:center}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
 button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
 .buku{border:1px solid #ddd;padding:12px;border-radius:10px;margin:8px 0;cursor:pointer}
 .buku:hover{background:#e3f2fd}
 .hidden{display:none}
+.soal{background:#fff3e0;padding:12px;border-radius:10px}
 @media print{button{display:none}}
 </style>
 </head>
 <body>
 <div id="login" class="card">
-<h1>📚 SI SEGOTEC</h1><p style="text-align:center">Satu Hari Satu Judul<br>SDN Segoro Tambak</p>
-<label>Nama Siswa</label><input id="nama" placeholder="Contoh: Ahmad">
-<label>NISN</label><input id="nisn" placeholder="Contoh: 0123456789">
+<h1>📚 SI SEGOTEC</h1><p style="text-align:center">Satu Hari Satu Judul<br>Literasi + Numerasi<br>SDN Segoro Tambak</p>
+<label>Nama Siswa</label><input id="nama" placeholder="Nama">
+<label>NISN</label><input id="nisn" placeholder="NISN">
 <label>Kelas</label><select id="kelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
 <button onclick="masuk()">Masuk Aplikasi</button>
 </div>
 
 <div id="menu" class="card hidden">
 <h2>Halo, <span id="namaSiswa"></span> 👋</h2>
-<p>NISN: <span id="nisnSiswa"></span> | Kelas: <span id="kelasSiswa"></span></p>
-<h3>📖 Pilih Buku Hari Ini:</h3>
+<p>NISN: <span id="nisnSiswa"></span> | Kelas: <span id="kelasSiswa"></span> | Sudah baca: <span id="jmlBaca">0</span> buku</p>
+<h3>📖 Pilih Buku Hari Ini (20 Judul):</h3>
 <div id="daftarBuku"></div>
 <button onclick="lihatRapor()">📄 Lihat Rapor Literasi & Print</button>
 </div>
 
 <div id="baca" class="card hidden">
 <h2 id="judulBuku"></h2><p id="isiBuku"></p>
+<div class="soal"><b>🔢 Soal Numerasi:</b><p id="soalNum"></p><label>Jawabanmu (angka saja)</label><input id="jawabNum" type="number" placeholder="Contoh: 8"></div>
 <h3>✍️ Tulis Resensi:</h3>
 <label>Pengarang</label><input id="pengarang">
 <label>Tokoh Cerita</label><input id="tokoh">
-<label>Latar (Tempat/Waktu)</label><input id="latar">
-<label>Ringkasan Cerita</label><textarea id="ringkasan" rows="4"></textarea>
-<button onclick="simpan()">Simpan Resensi</button>
+<label>Latar</label><input id="latar">
+<label>Ringkasan Cerita</label><textarea id="ringkasan" rows="3"></textarea>
+<button onclick="simpan()">Simpan Resensi + Nilai Numerasi</button>
 <button onclick="kembali()" style="background:#777;margin-top:8px">Kembali</button>
 </div>
 
 <div id="rapor" class="card hidden">
-<h2>📄 Rapor Literasi</h2>
-<p>Nama: <span id="rNama"></span><br>NISN: <span id="rNisn"></span><br>Kelas: <span id="rKelas"></span></p>
+<h2>📄 Rapor Literasi Numerasi</h2>
+<p>Nama: <span id="rNama"></span><br>NISN: <span id="rNisn"></span><br>Kelas: <span id="rKelas"></span><br>Total Nilai Numerasi: <b><span id="rNilai"></span></b></p>
 <div id="isiRapor"></div>
 <button onclick="window.print()">🖨️ Print Rapor</button>
 <button onclick="kembali()" style="background:#777;margin-top:8px">Kembali</button>
@@ -53,20 +55,34 @@ button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border
 
 <script>
 let bukuList=[
-{judul:"Timun Mas",isi:"Dahulu kala ada seorang janda bernama Mbok Srini... Timun Mas berlari dikejar raksasa. Ia menaburkan biji timun, jarum, garam dan terasi hingga raksasa tenggelam."},
-{judul:"Malin Kundang",isi:"Malin Kundang anak yang durhaka kepada ibunya. Setelah kaya ia malu mengakui ibunya. Ibunya berdoa dan Malin pun berubah menjadi batu."},
-{judul:"Kancil dan Buaya",isi:"Kancil yang cerdik ingin menyeberang sungai. Ia menipu buaya agar berbaris, lalu melompat di atas punggung buaya satu persatu."},
-{judul:"Legenda Danau Toba",isi:"Toba melanggar janji dan menyebut anaknya anak ikan. Istrinya yang jelmaan ikan pergi dan terjadilah banjir besar menjadi Danau Toba."},
-{judul:"Bawang Merah Bawang Putih",isi:"Bawang Putih yang baik hati selalu disuruh bekerja. Suatu hari ia menemukan labu berisi emas. Bawang Merah yang serakah malah mendapat labu berisi ular."}
+{judul:"Timun Mas",isi:"Timun Mas dikejar raksasa. Ia membawa 5 bungkus biji ajaib.",soal:"Timun Mas bawa 5 bungkus, 2 sudah dipakai. Sisa berapa?",jawaban:3},
+{judul:"Malin Kundang",isi:"Malin membawa 10 peti harta dari merantau.",soal:"Malin punya 10 peti, diberikan ke ibunya 4 peti. Sisa berapa?",jawaban:6},
+{judul:"Kancil dan Buaya",isi:"Kancil menghitung 7 ekor buaya di sungai.",soal:"Ada 7 buaya, 3 pergi. Tinggal berapa?",jawaban:4},
+{judul:"Legenda Danau Toba",isi:"Toba menangkap 8 ekor ikan di sungai.",soal:"Toba tangkap 8 ikan, dimasak 5. Sisa berapa?",jawaban:3},
+{judul:"Bawang Merah Bawang Putih",isi:"Bawang Putih menemukan 6 labu emas.",soal:"Ada 6 labu, 1 pecah. Sisa berapa?",jawaban:5},
+{judul:"Sangkuriang",isi:"Sangkuriang menebang 9 pohon untuk membuat perahu.",soal:"9 pohon ditebang, 4 sudah jadi kayu. Sisa pohon belum ditebang? 12 - 9 = ?",jawaban:3},
+{judul:"Keong Mas",isi:"Keong Mas memungut 12 kerang di pantai.",soal:"12 kerang, 7 diberikan ke teman. Sisa berapa?",jawaban:5},
+{judul:"Jaka Tarub",isi:"Jaka Tarub menemukan 7 selendang bidadari.",soal:"7 selendang, 1 disembunyikan. Yang terlihat berapa? 7-1=",jawaban:6},
+{judul:"Roro Jonggrang",isi:"Bandung Bondowoso harus membuat 1000 candi semalam.",soal:"Sudah dibuat 999 candi, kurang berapa biar 1000?",jawaban:1},
+{judul:"Ande-Ande Lumut",isi:"Ande-Ande Lumut memberi 15 mangga ke warga.",soal:"15 mangga dibagikan ke 5 warga sama rata. Tiap warga dapat?",jawaban:3},
+{judul:"Si Kancil dan Harimau",isi:"Kancil menipu 4 harimau di hutan.",soal:"4 harimau + 2 harimau lagi datang = ?",jawaban:6},
+{judul:"Asal Usul Candi Prambanan",isi:"Ada 3 candi besar di Prambanan.",soal:"3 candi besar + 5 candi kecil = ?",jawaban:8},
+{judul:"Dongeng Si Kelinci",isi:"Kelinci panen 20 wortel.",soal:"20 wortel dimakan 10. Sisa?",jawaban:10},
+{judul:"Kura-Kura dan Kelinci",isi:"Kelinci lari 9 km, Kura-kura 2 km.",soal:"9 - 2 = ?",jawaban:7},
+{judul:"Petani dan Anaknya",isi:"Petani punya 4 anak, tiap anak bawa 2 karung padi.",soal:"4 anak x 2 karung = ?",jawaban:8},
+{judul:"Nelayan dan Ikan Mas",isi:"Nelayan menangkap 14 ikan mas.",soal:"14 ikan dibagi ke 2 ember sama rata. Tiap ember?",jawaban:7},
+{judul:"Putri Duyung",isi:"Putri duyung punya 18 mutiara.",soal:"18 mutiara dikasih 9 ke sahabatnya. Sisa?",jawaban:9},
+{judul:"Batu Menangis",isi:"Anak itu membawa 11 batu.",soal:"11 batu, jatuh 5. Sisa?",jawaban:6},
+{judul:"Legenda Malin dan Laut",isi:"Ada 25 perahu di pelabuhan.",soal:"25 perahu, 10 berlayar. Yang di pelabuhan?",jawaban:15},
+{judul:"Si Pitung",isi:"Si Pitung membagikan 30 bungkus nasi.",soal:"30 bungkus dibagi ke 10 orang sama rata. Tiap orang?",jawaban:3}
 ];
-let data=[];
-let bukuTerpilih=null;
+let data=[]; let bukuTerpilih=null;
 function masuk(){ if(!document.getElementById('nama').value||!document.getElementById('nisn').value){alert('Isi Nama dan NISN dulu!');return;} document.getElementById('login').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); document.getElementById('namaSiswa').innerText=document.getElementById('nama').value; document.getElementById('nisnSiswa').innerText=document.getElementById('nisn').value; document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value; tampilBuku(); }
-function tampilBuku(){ let h=''; bukuList.forEach((b,i)=>{ h+=`<div class="buku" onclick="pilihBuku(${i})"><b>${b.judul}</b><br><small>Klik untuk baca & buat resensi</small></div>`; }); document.getElementById('daftarBuku').innerHTML=h; }
-function pilihBuku(i){ bukuTerpilih=bukuList[i]; document.getElementById('menu').classList.add('hidden'); document.getElementById('baca').classList.remove('hidden'); document.getElementById('judulBuku').innerText=bukuTerpilih.judul; document.getElementById('isiBuku').innerText=bukuTerpilih.isi; }
-function kembali(){ document.getElementById('baca').classList.add('hidden'); document.getElementById('rapor').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); }
-function simpan(){ let r={judul:bukuTerpilih.judul,pengarang:document.getElementById('pengarang').value,tokoh:document.getElementById('tokoh').value,latar:document.getElementById('latar').value,ringkasan:document.getElementById('ringkasan').value}; data.push(r); alert('Resensi tersimpan! Hebat!'); kembali(); }
-function lihatRapor(){ document.getElementById('menu').classList.add('hidden'); document.getElementById('rapor').classList.remove('hidden'); document.getElementById('rNama').innerText=document.getElementById('nama').value; document.getElementById('rNisn').innerText=document.getElementById('nisn').value; document.getElementById('rKelas').innerText=document.getElementById('kelas').value; let h=data.length? '' : 'Belum ada resensi. Baca buku dulu ya!'; data.forEach((d,i)=>{ h+=`<hr><b>${i+1}. ${d.judul}</b><br>Pengarang: ${d.pengarang}<br>Tokoh: ${d.tokoh}<br>Latar: ${d.latar}<br>Ringkasan: ${d.ringkasan}`; }); document.getElementById('isiRapor').innerHTML=h; }
+function tampilBuku(){ let h=''; bukuList.forEach((b,i)=>{ h+=`<div class="buku" onclick="pilihBuku(${i})"><b>${i+1}. ${b.judul}</b><br><small>Klik untuk baca + soal numerasi</small></div>`; }); document.getElementById('daftarBuku').innerHTML=h; document.getElementById('jmlBaca').innerText=data.length; }
+function pilihBuku(i){ bukuTerpilih=bukuList[i]; document.getElementById('menu').classList.add('hidden'); document.getElementById('baca').classList.remove('hidden'); document.getElementById('judulBuku').innerText=bukuTerpilih.judul; document.getElementById('isiBuku').innerText=bukuTerpilih.isi; document.getElementById('soalNum').innerText=bukuTerpilih.soal; }
+function kembali(){ document.getElementById('baca').classList.add('hidden'); document.getElementById('rapor').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); tampilBuku(); }
+function simpan(){ let jawab=parseInt(document.getElementById('jawabNum').value); let nilai=(jawab===bukuTerpilih.jawaban)?100:0; if(nilai===100) alert('BENAR! Nilai Numerasi 100! 🎉'); else alert('Jawaban numerasi masih salah, nilai 0. Coba lagi besok ya! Jawaban benar: '+bukuTerpilih.jawaban); let r={judul:bukuTerpilih.judul,pengarang:document.getElementById('pengarang').value,tokoh:document.getElementById('tokoh').value,latar:document.getElementById('latar').value,ringkasan:document.getElementById('ringkasan').value,nilai:nilai}; data.push(r); document.getElementById('jawabNum').value=''; document.getElementById('pengarang').value=''; document.getElementById('tokoh').value=''; document.getElementById('latar').value=''; document.getElementById('ringkasan').value=''; kembali(); }
+function lihatRapor(){ document.getElementById('menu').classList.add('hidden'); document.getElementById('rapor').classList.remove('hidden'); document.getElementById('rNama').innerText=document.getElementById('nama').value; document.getElementById('rNisn').innerText=document.getElementById('nisn').value; document.getElementById('rKelas').innerText=document.getElementById('kelas').value; let total=0; data.forEach(d=>total+=d.nilai); document.getElementById('rNilai').innerText=total+' dari '+ (data.length*100); let h=data.length?'':'Belum ada resensi.'; data.forEach((d,i)=>{ h+=`<hr><b>${i+1}. ${d.judul} - Nilai Numerasi: ${d.nilai}</b><br>Pengarang: ${d.pengarang}<br>Tokoh: ${d.tokoh}<br>Latar: ${d.latar}<br>Ringkasan: ${d.ringkasan}`; }); document.getElementById('isiRapor').innerHTML=h; }
 </script>
 </body>
 </html>
