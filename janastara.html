@@ -2,27 +2,31 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JANASTARA - Jurnal KAIH</title>
+<title>JANASTARA - Jurnal KAIH Detail</title>
 <style>
 body{font-family:Arial;background:#fff3e0;margin:0;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;max-width:600px;margin:10px auto;box-shadow:0 2px 10px #aaa}
+.card{background:white;padding:20px;border-radius:15px;max-width:620px;margin:10px auto;box-shadow:0 2px 10px #aaa}
 h1,h2{color:#e65100;text-align:center}
 .header-sekolah{text-align:center;border-bottom:2px solid #e65100;padding-bottom:10px}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
-input[type=checkbox]{width:20px;height:20px}
+input[type=checkbox],input[type=radio]{width:18px;height:18px}
 button{background:#e65100;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
 .hidden{display:none}
 .emoji-row{font-size:30px;text-align:center}
 .emoji-row span{cursor:pointer;padding:5px;border:2px solid transparent;border-radius:10px}
 .emoji-row span.pilih{border-color:#e65100;background:#fff3e0}
-.kaih label{display:flex;align-items:center;gap:10px;background:#fff8e1;padding:10px;border-radius:10px;margin:6px 0}
+.blok{background:#fff8e1;padding:12px;border-radius:12px;margin:10px 0}
+.blok b{color:#e65100}
+.pil{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pil label{background:white;border:1px solid #ddd;padding:6px 10px;border-radius:20px;display:flex;align-items:center;gap:5px}
 .kotak-ortu{background:#e8f5e9;padding:12px;border-radius:10px}
+.tanggal-info{background:#e3f2fd;padding:10px;border-radius:10px;text-align:center;font-weight:bold}
 @media print{button{display:none}}
 </style>
 </head>
 <body>
 <div id="login" class="card">
-<div class="header-sekolah"><h1>📔 JANASTARA</h1><p><b>Jurnal KAIH - 7 Kebiasaan Anak Indonesia Hebat</b><br>SDN SEGORO TAMBAK<br>SEGOTEC - Kamar 3</p><p style="font-size:13px">Diisi Bersama Orang Tua di Rumah Lewat HP</p></div>
+<div class="header-sekolah"><h1>📔 JANASTARA</h1><p><b>Jurnal KAIH - 7 Kebiasaan Anak Indonesia Hebat</b><br>SDN SEGORO TAMBAK - SEGOTEC Kamar 3</p><p style="font-size:13px">Diisi Bersama Orang Tua di Rumah Lewat HP</p></div>
 <label>Nama Siswa</label><input id="nama" placeholder="Nama anak">
 <label>NISN</label><input id="nisn" placeholder="NISN">
 <label>Kelas</label><select id="kelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
@@ -30,10 +34,13 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 <button onclick="masuk()">Masuk Janastara</button>
 <button onclick="location.href='index.html'" style="background:#777;margin-top:8px">Kembali ke Rumah SEGOTEC</button>
 </div>
+
 <div id="menu" class="card hidden">
 <h2>Halo, <span id="namaSiswa"></span> 😊</h2>
 <p>Didampingi: <b><span id="namaOrtu"></span></b> | Kelas: <span id="kelasSiswa"></span></p>
-<label>Tanggal</label><input id="tanggal" type="date">
+<label>Hari / Tanggal / Bulan / Tahun</label>
+<input id="tanggal" type="date" onchange="updateHari()">
+<div class="tanggal-info" id="hariInfo">Pilih tanggal dulu ya</div>
 <label>Perasaanku hari ini:</label>
 <div class="emoji-row" id="emojiRow">
 <span onclick="pilihEmoji(this,'Senang')">😊</span>
@@ -42,37 +49,94 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 <span onclick="pilihEmoji(this,'Sedih')">😢</span>
 <span onclick="pilihEmoji(this,'Marah')">😡</span>
 </div>
-<h3>✅ 7 Kebiasaan Anak Indonesia Hebat:</h3>
-<div class="kaih">
-<label><input type="checkbox" value="1. Bangun Pagi"> 1. BANGUN PAGI</label>
-<label><input type="checkbox" value="2. Beribadah"> 2. BERIBADAH</label>
-<label><input type="checkbox" value="3. Berolahraga"> 3. BEROLAHRAGA</label>
-<label><input type="checkbox" value="4. Makan Bergizi"> 4. MAKAN BERGIZI</label>
-<label><input type="checkbox" value="5. Gemar Belajar"> 5. GEMAR BELAJAR</label>
-<label><input type="checkbox" value="6. Bermasyarakat"> 6. BERMASYARAKAT</label>
-<label><input type="checkbox" value="7. Tidur Cepat"> 7. TIDUR CEPAT</label>
+
+<h3>✅ 7 KAIH Hari Ini:</h3>
+<div class="blok"><b>1. 🌅 BANGUN PAGI - Jam berapa bangun?</b>
+<div class="pil">
+<label><input type="radio" name="bangun" value="04.00-04.30">04.00-04.30</label>
+<label><input type="radio" name="bangun" value="04.30-05.00">04.30-05.00</label>
+<label><input type="radio" name="bangun" value="05.00-05.30">05.00-05.30</label>
+<label><input type="radio" name="bangun" value="Jam 06.00">Paling siang Jam 06.00</label>
+</div></div>
+
+<div class="blok"><b>2. 🕌 BERIBADAH</b>
+<div class="pil">
+<label><input type="checkbox" name="ibadah" value="Subuh">Subuh</label>
+<label><input type="checkbox" name="ibadah" value="Dhuhur">Dhuhur</label>
+<label><input type="checkbox" name="ibadah" value="Asar">Asar</label>
+<label><input type="checkbox" name="ibadah" value="Magrib">Magrib</label>
+<label><input type="checkbox" name="ibadah" value="Isya">Isya</label>
+<label><input type="checkbox" name="ibadah" value="Mingguan Gereja">Mingguan Gereja</label>
+</div></div>
+
+<div class="blok"><b>3. 🏃 BEROLAHRAGA</b>
+<div class="pil">
+<label><input type="checkbox" name="olahraga" value="Jalan Sehat">Jalan Sehat</label>
+<label><input type="checkbox" name="olahraga" value="Senam">Senam</label>
+<label><input type="checkbox" name="olahraga" value="Lari Kecil">Lari Kecil</label>
+</div></div>
+
+<div class="blok"><b>4. 🍚 MAKAN BERGIZI</b>
+<div class="pil">
+<label><input type="checkbox" name="makan" value="Nasi">Nasi</label>
+<label><input type="checkbox" name="makan" value="Telur">Telur</label>
+<label><input type="checkbox" name="makan" value="Sayur">Sayur</label>
+<label><input type="checkbox" name="makan" value="Daging / Ikan / Tahu / Tempe">Daging / Ikan / Tahu / Tempe</label>
+<label><input type="checkbox" name="makan" value="Susu / Teh / Air Putih">Susu / Teh / Air Putih</label>
+</div></div>
+
+<div class="blok"><b>5. 📚 GEMAR BELAJAR - Belajar dimana hari ini?</b>
+<div class="pil">
+<label><input type="checkbox" name="belajarKAIH" value="Belajar di Sekolah">Belajar di Sekolah</label>
+<label><input type="checkbox" name="belajarKAIH" value="Belajar di Rumah">Belajar di Rumah</label>
+<label><input type="checkbox" name="belajarKAIH" value="Belajar dg Teman">Belajar dg Teman</label>
 </div>
-<label>Hari ini saya belajar:</label><textarea id="belajar" rows="2"></textarea>
-<label>Hal yang membuat saya senang:</label><textarea id="senang" rows="2"></textarea>
+<label>Belajar apa hari ini?</label><textarea id="belajar" rows="2" placeholder="Contoh: Belajar Matematika perkalian..."></textarea></div>
+
+<div class="blok"><b>6. 🤝 BERMASYARAKAT</b>
+<div class="pil">
+<label><input type="checkbox" name="masyarakat" value="Bermain Bersama">Bermain Bersama</label>
+<label><input type="checkbox" name="masyarakat" value="Main ke Rumah Teman">Main ke Rumah Teman</label>
+<label><input type="checkbox" name="masyarakat" value="Main ke Saudara">Main ke Saudara</label>
+<label><input type="checkbox" name="masyarakat" value="Di Rumah Saja">Di Rumah Saja</label>
+</div></div>
+
+<div class="blok"><b>7. 🌙 TIDUR CEPAT - Jam berapa tidur?</b>
+<div class="pil">
+<label><input type="radio" name="tidur" value="19.00-20.00">19.00-20.00</label>
+<label><input type="radio" name="tidur" value="20.00-21.00">20.00-21.00</label>
+<label><input type="radio" name="tidur" value="21.00-22.00">21.00-22.00</label>
+<label><input type="radio" name="tidur" value="Di atas jam 22.00">Di atas jam 22.00</label>
+</div></div>
+
+<label>Hal yang membuat saya senang hari ini:</label><textarea id="senang" rows="2"></textarea>
 <div class="kotak-ortu"><b>Untuk Orang Tua:</b><label>Komentar Orang Tua:</label><textarea id="komentarOrtu" rows="2"></textarea></div>
 <button onclick="simpan()">Simpan Jurnal Hari Ini</button>
 <button onclick="lihatJurnal()" style="background:#2e7d32;margin-top:8px">Lihat Rapor Janastara & Print</button>
 </div>
+
 <div id="hasil" class="card hidden">
 <div class="header-sekolah"><h2>📔 RAPOR JANASTARA</h2><p><b>SDN SEGORO TAMBAK</b><br>Jurnal KAIH - 7 Kebiasaan Anak Indonesia Hebat</p></div>
 <p>Nama: <b><span id="rNama"></span></b><br>NISN: <span id="rNisn"></span><br>Kelas: <span id="rKelas"></span><br>Orang Tua: <b><span id="rOrtu"></span></b></p>
 <div id="isiJurnal"></div>
-<br><p style="text-align:center;font-size:13px">Segoro Tambak, ............<br><br><br>Orang Tua / Wali<br><br>( <span id="rOrtu2"></span> )</p>
+<br><p style="text-align:center;font-size:13px">Segoro Tambak, <span id="tglTTD"></span><br><br><br>Orang Tua / Wali<br><br>( <span id="rOrtu2"></span> )</p>
 <button onclick="window.print()">🖨️ Print Rapor Janastara</button>
 <button onclick="kembali()" style="background:#777;margin-top:8px">Kembali</button>
 </div>
+
 <script>
-let data=[]; let perasaan='';
+let data=[]; let perasaan=''; let hariLengkap='';
+function formatHari(val){ if(!val) return ''; let d=new Date(val+'T00:00:00'); let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()]; return hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear(); }
+function updateHari(){ hariLengkap=formatHari(document.getElementById('tanggal').value); document.getElementById('hariInfo').innerText=hariLengkap; }
 function pilihEmoji(el,txt){perasaan=txt;document.querySelectorAll('#emojiRow span').forEach(s=>s.classList.remove('pilih'));el.classList.add('pilih');}
-function masuk(){if(!document.getElementById('nama').value||!document.getElementById('nisn').value||!document.getElementById('ortu').value){alert('Isi Nama, NISN, dan Nama Orang Tua dulu!');return;}document.getElementById('login').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('namaSiswa').innerText=document.getElementById('nama').value;document.getElementById('namaOrtu').innerText=document.getElementById('ortu').value;document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value;document.getElementById('tanggal').valueAsDate=new Date();}
+function masuk(){if(!document.getElementById('nama').value||!document.getElementById('nisn').value||!document.getElementById('ortu').value){alert('Isi Nama, NISN, dan Nama Orang Tua dulu!');return;}document.getElementById('login').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('namaSiswa').innerText=document.getElementById('nama').value;document.getElementById('namaOrtu').innerText=document.getElementById('ortu').value;document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value;document.getElementById('tanggal').valueAsDate=new Date();updateHari();}
 function kembali(){document.getElementById('hasil').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');}
-function simpan(){if(!perasaan){alert('Pilih perasaan dulu!');return;}let cek=[];document.querySelectorAll('.kaih input:checked').forEach(c=>cek.push(c.value));let j={tanggal:document.getElementById('tanggal').value,perasaan:perasaan,kaih:cek,belajar:document.getElementById('belajar').value,senang:document.getElementById('senang').value,komentar:document.getElementById('komentarOrtu').value};data.push(j);alert('Tersimpan! Hari ini dapat '+cek.length+' dari 7 kebiasaan. Hebat!');document.querySelectorAll('.kaih input').forEach(c=>c.checked=false);document.getElementById('belajar').value='';document.getElementById('senang').value='';document.getElementById('komentarOrtu').value='';}
-function lihatJurnal(){document.getElementById('menu').classList.add('hidden');document.getElementById('hasil').classList.remove('hidden');document.getElementById('rNama').innerText=document.getElementById('nama').value;document.getElementById('rNisn').innerText=document.getElementById('nisn').value;document.getElementById('rKelas').innerText=document.getElementById('kelas').value;document.getElementById('rOrtu').innerText=document.getElementById('ortu').value;document.getElementById('rOrtu2').innerText=document.getElementById('ortu').value;let h=data.length?'':'Belum ada jurnal.';data.forEach((d,i)=>{h+=`<hr><b>${i+1}. Tanggal: ${d.tanggal} - Nilai KAIH: ${d.kaih.length}/7</b><br>Perasaan: ${d.perasaan}<br>KAIH: ${d.kaih.join(', ')||'Belum ada'}<br>Belajar: ${d.belajar}<br>Senang: ${d.senang}<br><i>Komentar Ortu: ${d.komentar}</i>`;});document.getElementById('isiJurnal').innerHTML=h;}
+function getVal(name){let els=document.querySelectorAll('input[name="'+name+'"]');let out=[];els.forEach(e=>{if(e.checked)out.push(e.value)});return out.join(', ')||'-';}
+function simpan(){if(!perasaan){alert('Pilih perasaan dulu!');return;}
+let j={tanggal:hariLengkap||document.getElementById('tanggal').value,perasaan:perasaan,bangun:getVal('bangun'),ibadah:getVal('ibadah'),olahraga:getVal('olahraga'),makan:getVal('makan'),belajarKAIH:getVal('belajarKAIH'),belajar:document.getElementById('belajar').value,masyarakat:getVal('masyarakat'),tidur:getVal('tidur'),senang:document.getElementById('senang').value,komentar:document.getElementById('komentarOrtu').value};
+data.push(j);alert('Jurnal tersimpan! Terima kasih Ayah/Bunda!');
+document.querySelectorAll('input[type=checkbox],input[type=radio]').forEach(c=>c.checked=false);document.getElementById('belajar').value='';document.getElementById('senang').value='';document.getElementById('komentarOrtu').value='';}
+function lihatJurnal(){document.getElementById('menu').classList.add('hidden');document.getElementById('hasil').classList.remove('hidden');document.getElementById('rNama').innerText=document.getElementById('nama').value;document.getElementById('rNisn').innerText=document.getElementById('nisn').value;document.getElementById('rKelas').innerText=document.getElementById('kelas').value;document.getElementById('rOrtu').innerText=document.getElementById('ortu').value;document.getElementById('rOrtu2').innerText=document.getElementById('ortu').value;document.getElementById('tglTTD').innerText=hariLengkap;let h=data.length?'':'Belum ada jurnal.';data.forEach((d,i)=>{h+=`<hr><b>${i+1}. ${d.tanggal} - Perasaan: ${d.perasaan}</b><br>1. Bangun Pagi: ${d.bangun}<br>2. Beribadah: ${d.ibadah}<br>3. Berolahraga: ${d.olahraga}<br>4. Makan Bergizi: ${d.makan}<br>5. Gemar Belajar: ${d.belajarKAIH} - ${d.belajar}<br>6. Bermasyarakat: ${d.masyarakat}<br>7. Tidur Cepat: ${d.tidur}<br>Senang: ${d.senang}<br><i>Komentar Ortu: ${d.komentar}</i>`;});document.getElementById('isiJurnal').innerHTML=h;}
 </script>
 </body>
 </html>
