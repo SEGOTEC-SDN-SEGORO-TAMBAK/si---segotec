@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrasi Guru - SEGOTEC</title>
+<style>
+body{font-family:Arial;background:#fff3e0;margin:0;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;max-width:700px;margin:10px auto;box-shadow:0 2px 10px #aaa}
+h1,h2{color:#e65100;text-align:center}
+input,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+button{background:#e65100;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-size:15px;cursor:pointer;margin-top:6px}
+.hidden{display:none}
+.blok{background:#fff8e1;padding:12px;border-radius:12px;margin:10px 0}
+.blok b{color:#e65100}
+.item{border:1px solid #ddd;padding:12px;border-radius:10px;margin:10px 0}
+.badge{padding:3px 10px;border-radius:20px;font-size:12px;color:white}
+.menunggu{background:#ff9800} .acc{background:#2e7d32} .revisi{background:#c62828}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+<h1>📂 Administrasi Guru</h1><p style="text-align:center">SDN SEGORO TAMBAK<br>SEGOTEC - Administrasi</p>
+<label>Login Pakai NIP:</label>
+<input id="nip" placeholder="Masukkan NIP" inputmode="numeric">
+<button onclick="login()">Masuk</button>
+<button onclick="location.href='index.html'" style="background:#777">Kembali ke Rumah SEGOTEC</button>
+<p style="font-size:12px;text-align:center;color:#777">Guru: Upload administrasi<br>Kepala Sekolah: Approve administrasi guru</p>
+</div>
+
+<div id="guruPage" class="card hidden">
+<h2>Halo, <span id="namaGuru"></span> 👋</h2>
+<p>NIP: <span id="nipGuru"></span> | <span id="hariInfo"></span></p>
+<h3>📤 Upload Administrasi - Tahun Ajaran 2026/2027</h3>
+<p style="font-size:13px">Pilih file dari HP / Laptop, lalu klik Simpan. File akan tercatat dan menunggu approve Kepala Sekolah.</p>
+<div class="blok"><b>1. Program Tahunan (Prota)</b><input type="file" id="f1"></div>
+<div class="blok"><b>2. Program Semester (Promes)</b><input type="file" id="f2"></div>
+<div class="blok"><b>3. Leger / Daftar Nilai</b><input type="file" id="f3"></div>
+<div class="blok"><b>4. Rapor</b><input type="file" id="f4"></div>
+<div class="blok"><b>5. Modul / RPP / RPM</b><input type="file" id="f5"></div>
+<div class="blok"><b>6. Kalender Pendidikan</b><input type="file" id="f6"></div>
+<div class="blok"><b>7. Jurnal Mengajar</b><input type="file" id="f7"></div>
+<button onclick="kirimAdmin()">Kirim Administrasi ke Kepala Sekolah</button>
+<h3>📋 Status Administrasi Saya</h3>
+<div id="statusGuru"></div>
+</div>
+
+<div id="kepsekPage" class="card hidden">
+<h2>👨‍💼 Dashboard Kepala Sekolah</h2>
+<p><b>AZIS FARKHAN, S.Pd., M.Pd.</b><br>NIP: 197208251994011001<br><span id="hariInfo2"></span></p>
+<h3>📥 Administrasi Masuk dari Guru</h3>
+<div id="daftarKepsek"></div>
+<button onclick="location.reload()" style="background:#777">Refresh</button>
+</div>
+
+<script>
+let daftarGuru={
+"ISI_NIP_1":"ISI_NAMA_GURU_1",
+"ISI_NIP_2":"ISI_NAMA_GURU_2",
+"ISI_NIP_3":"ISI_NAMA_GURU_3",
+"ISI_NIP_4":"ISI_NAMA_GURU_4",
+"ISI_NIP_5":"ISI_NAMA_GURU_5",
+"ISI_NIP_6":"ISI_NAMA_GURU_6",
+"ISI_NIP_7":"ISI_NAMA_GURU_7",
+"ISI_NIP_8":"ISI_NAMA_GURU_8"
+};
+let NIP_KEPSEK="197208251994011001";
+let namaLogin=""; let nipLogin="";
+function hariIni(){let d=new Date(); let h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()]; return h+', '+d.getDate()+' '+b+' '+d.getFullYear();}
+function login(){
+let nip=document.getElementById('nip').value.trim();
+if(nip===NIP_KEPSEK){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('kepsekPage').classList.remove('hidden');
+document.getElementById('hariInfo2').innerText=hariIni(); tampilKepsek(); return;
+}
+if(daftarGuru[nip]){
+namaLogin=daftarGuru[nip]; nipLogin=nip;
+document.getElementById('login').classList.add('hidden');
+document.getElementById('guruPage').classList.remove('hidden');
+document.getElementById('namaGuru').innerText=namaLogin;
+document.getElementById('nipGuru').innerText=nipLogin;
+document.getElementById('hariInfo').innerText=hariIni(); tampilGuru(); return;
+}
+alert('NIP tidak ditemukan!');
+}
+function getFile(id){let el=document.getElementById(id); return el.files.length?el.files[0].name:'(Belum pilih file)';}
+function kirimAdmin(){
+let labels=["Program Tahunan","Program Semester","Leger","Rapor","Modul / RPP / RPM","Kalender Pendidikan","Jurnal Mengajar"];
+let files=[getFile('f1'),getFile('f2'),getFile('f3'),getFile('f4'),getFile('f5'),getFile('f6'),getFile('f7')];
+let data=JSON.parse(localStorage.getItem('adminSEGOTEC')||'[]');
+let id=Date.now();
+labels.forEach((lab,i)=>{
+data.push({id:id+'-'+i,nama:namaLogin,nip:nipLogin,jenis:lab,file:files[i],tanggal:hariIni(),status:'Menunggu',catatan:''});
+});
+localStorage.setItem('adminSEGOTEC',JSON.stringify(data));
+alert('Administrasi terkirim ke Kepala Sekolah! Menunggu approve.');
+tampilGuru();
+}
+function tampilGuru(){
+let data=JSON.parse(localStorage.getItem('adminSEGOTEC')||'[]').filter(d=>d.nip===nipLogin);
+let h=data.length?'':'Belum ada administrasi yang dikirim.';
+data.forEach(d=>{
+let cls=d.status==='Menunggu'?'menunggu':d.status==='ACC'?'acc':'revisi';
+h+=`<div class="item"><b>${d.jenis}</b> - ${d.file}<br>Tanggal: ${d.tanggal}<br><span class="badge ${cls}">${d.status}</span> ${d.catatan?'<br>Catatan Kepsek: '+d.catatan:''}</div>`;
+});
+document.getElementById('statusGuru').innerHTML=h;
+}
+function tampilKepsek(){
+let data=JSON.parse(localStorage.getItem('adminSEGOTEC')||'[]');
+let h=data.length?'':'Belum ada administrasi masuk.';
+data.forEach((d,idx)=>{
+let cls=d.status==='Menunggu'?'menunggu':d.status==='ACC'?'acc':'revisi';
+h+=`<div class="item"><b>${d.nama}</b> (NIP: ${d.nip})<br>${d.jenis} - ${d.file}<br>${d.tanggal}<br><span class="badge ${cls}">${d.status}</span> ${d.catatan?'<br>Catatan: '+d.catatan:''}<br>
+<button onclick="approve(${idx},'ACC')" style="background:#2e7d32;width:48%;display:inline-block">✅ ACC</button>
+<button onclick="approve(${idx},'Revisi')" style="background:#c62828;width:48%;display:inline-block;margin-left:4%">🔄 Revisi</button>
+</div>`;
+});
+document.getElementById('daftarKepsek').innerHTML=h;
+}
+function approve(idx,status){
+let data=JSON.parse(localStorage.getItem('adminSEGOTEC')||'[]');
+let cat=status==='Revisi'?prompt('Tulis catatan revisi untuk guru:','Mohon dilengkapi / diperbaiki'):'Terima kasih, administrasi sudah lengkap dan disetujui.';
+data[idx].status=status; data[idx].catatan=cat;
+localStorage.setItem('adminSEGOTEC',JSON.stringify(data));
+alert('Status diubah jadi: '+status);
+tampilKepsek();
+}
+</script>
+</body>
+</html>
