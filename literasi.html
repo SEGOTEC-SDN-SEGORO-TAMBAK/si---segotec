@@ -18,23 +18,25 @@ button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border
 </head>
 <body>
 <div id="login" class="card">
-<h1>SI SEGOTEC</h1><p style="text-align:center">Satu Hari Satu Judul<br>Literasi + Numerasi<br>SDN Segoro Tambak</p>
+<h1>📚 SI SEGOTEC</h1><p style="text-align:center">Satu Hari Satu Judul<br>Literasi + Numerasi<br>SDN Segoro Tambak</p>
 <label>Nama Siswa</label><input id="nama" placeholder="Nama">
 <label>NISN</label><input id="nisn" placeholder="NISN">
 <label>Kelas</label><select id="kelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
 <button onclick="masuk()">Masuk Aplikasi</button>
 </div>
+
 <div id="menu" class="card hidden">
-<h2>Halo, <span id="namaSiswa"></span></h2>
+<h2>Halo, <span id="namaSiswa"></span> 👋</h2>
 <p>NISN: <span id="nisnSiswa"></span> | Kelas: <span id="kelasSiswa"></span> | Sudah baca: <span id="jmlBaca">0</span> buku</p>
-<h3>Pilih Buku Hari Ini:</h3>
+<h3>📖 Pilih Buku Hari Ini (20 Judul):</h3>
 <div id="daftarBuku"></div>
-<button onclick="lihatRapor()">Lihat Rapor Literasi dan Print</button>
+<button onclick="lihatRapor()">📄 Lihat Rapor Literasi & Print</button>
 </div>
+
 <div id="baca" class="card hidden">
-<h2 id="judulBuku"></h2><p id="isiBuku" style="line-height:1.7;text-align:justify"></p>
-<div class="soal"><b>Soal Numerasi:</b><p id="soalNum"></p><label>Jawabanmu (angka saja)</label><input id="jawabNum" type="number" placeholder="Contoh: 8"></div>
-<h3>Tulis Resensi:</h3>
+<h2 id="judulBuku"></h2><p id="isiBuku"></p>
+<div class="soal"><b>🔢 Soal Numerasi:</b><p id="soalNum"></p><label>Jawabanmu (angka saja)</label><input id="jawabNum" type="number" placeholder="Contoh: 8"></div>
+<h3>✍️ Tulis Resensi:</h3>
 <label>Pengarang</label><input id="pengarang">
 <label>Tokoh Cerita</label><input id="tokoh">
 <label>Latar</label><input id="latar">
@@ -42,28 +44,45 @@ button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border
 <button onclick="simpan()">Simpan Resensi + Nilai Numerasi</button>
 <button onclick="kembali()" style="background:#777;margin-top:8px">Kembali</button>
 </div>
+
 <div id="rapor" class="card hidden">
-<h2>Rapor Literasi Numerasi</h2>
+<h2>📄 Rapor Literasi Numerasi</h2>
 <p>Nama: <span id="rNama"></span><br>NISN: <span id="rNisn"></span><br>Kelas: <span id="rKelas"></span><br>Total Nilai Numerasi: <b><span id="rNilai"></span></b></p>
 <div id="isiRapor"></div>
-<button onclick="window.print()">Print Rapor</button>
+<button onclick="window.print()">🖨️ Print Rapor</button>
 <button onclick="kembali()" style="background:#777;margin-top:8px">Kembali</button>
 </div>
+
 <script>
 let bukuList=[
-{judul:"Timun Mas",isi:"Dahulu kala di sebuah desa yang subur, hiduplah seorang janda tua bernama Mbok Srini. Setiap hari ia bekerja di ladang seorang diri. Ia sangat ingin mempunyai seorang anak untuk menemaninya di hari tua. Suatu malam, ia berdoa dengan sungguh-sungguh agar diberi keturunan. Tiba-tiba datanglah seorang raksasa yang mengerikan. Raksasa itu berkata akan memberinya biji timun ajaib. Tanamlah, nanti akan lahir seorang anak perempuan. Tapi ingat, saat ia berumur 17 tahun, kau harus menyerahkannya padaku. Mbok Srini yang sangat ingin punya anak akhirnya setuju. Ia menanam biji itu, dan benar saja, dari buah timun yang besar lahirlah seorang bayi perempuan yang sangat cantik. Bayi itu diberi nama Timun Mas. Timun Mas tumbuh menjadi gadis yang rajin, baik hati, dan pintar. Ia selalu membantu Mbok Srini di ladang. Namun, saat usianya menginjak 17 tahun, raksasa itu datang menagih janjinya. Mbok Srini menangis dan memberikan 5 bungkus bekal ajaib: biji timun, jarum, garam, dan terasi. Timun Mas pun berlari sekencang-kencangnya dikejar raksasa. Saat hampir tertangkap, ia menaburkan biji timun hingga tumbuh hutan timun yang lebat, menaburkan jarum hingga menjadi hutan bambu yang tajam, menaburkan garam hingga menjadi lautan yang luas, dan terakhir menaburkan terasi hingga menjadi lumpur mendidih yang menenggelamkan raksasa itu. Timun Mas akhirnya selamat dan kembali hidup bahagia bersama ibunya. PESAN MORAL: Kita harus berani, cerdas, dan tidak mudah menyerah saat menghadapi masalah.",soal:"Timun Mas bawa 5 bungkus, 2 sudah dipakai. Sisa berapa?",jawaban:3},
-{judul:"Malin Kundang",isi:"Di sebuah desa nelayan di pesisir Sumatera Barat, hiduplah seorang janda miskin bernama Mande Rubayah dan anaknya yang bernama Malin Kundang. Setiap hari, Mande bekerja keras membuat kue untuk dijual, sementara Malin membantu ibunya. Malin adalah anak yang rajin, namun ia mempunyai cita-cita besar ingin merantau ke negeri yang jauh agar bisa menjadi orang kaya. Suatu hari, datanglah sebuah kapal dagang yang besar. Malin memohon kepada ibunya agar diizinkan ikut berlayar. Dengan berat hati dan air mata, Mande mengizinkannya. Bertahun-tahun berlalu, Malin pun berhasil menjadi seorang saudagar yang sangat kaya raya. Ia mempunyai kapal besar, harta melimpah, dan menikah dengan seorang putri yang cantik. Suatu hari, kapalnya singgah di desanya sendiri. Mande yang sudah tua dan rindu, berlari ke pelabuhan sambil membawa kue kesukaan Malin. Ia berteriak memanggil Malin anakku. Namun Malin yang sudah sombong dan malu karena ibunya berpakaian lusuh, justru mengusirnya. Ia berkata pergi, kau bukan ibuku. Mande pun sakit hati dan berdoa sambil menangis, jika benar ia anakku yang durhaka, kutuklah ia menjadi batu. Seketika itu juga, langit menjadi gelap, petir menyambar, dan tubuh Malin perlahan berubah menjadi batu. PESAN MORAL: Kita tidak boleh durhaka dan malu kepada orang tua, seberapa pun kaya dan hebatnya kita.",soal:"Malin punya 10 peti, diberikan ke ibunya 4 peti. Sisa berapa?",jawaban:6},
-{judul:"Kancil dan Buaya",isi:"Di sebuah hutan yang rimbun, hiduplah seekor kancil yang terkenal sangat cerdik. Suatu pagi, Kancil merasa sangat lapar dan ingin memakan mentimun segar yang ada di seberang sungai. Namun, sungai itu sangat dalam dan dipenuhi oleh banyak buaya yang ganas. Kancil berpikir sejenak, lalu ia mendapatkan ide yang cemerlang. Ia berdiri di pinggir sungai dan berteriak, hai para buaya, Raja hutan memerintahkan kalian berbaris rapi karena raja ingin menghitung jumlah kalian dan memberi hadiah daging segar. Para buaya yang serakah itu langsung percaya dan berbaris rapi dari tepi sungai sampai ke seberang. Kancil pun mulai melompat dari satu punggung buaya ke punggung buaya lainnya sambil berpura-pura menghitung, satu, dua, tiga, empat. Sesampainya di seberang, Kancil tertawa dan berkata, terima kasih buaya-buaya, aku sudah sampai. Para buaya baru sadar mereka telah ditipu. PESAN MORAL: Kecerdikan dan akal yang baik bisa mengalahkan kekuatan yang besar, tapi jangan digunakan untuk menipu.",soal:"Ada 7 buaya, 3 pergi. Tinggal berapa?",jawaban:4},
-{judul:"Legenda Danau Toba",isi:"Dahulu kala di Sumatera Utara, hiduplah seorang petani muda bernama Toba yang rajin dan baik hati. Setiap hari ia pergi ke sungai untuk memancing ikan. Suatu hari, ia mendapatkan seekor ikan yang sangat cantik dan aneh. Ikan itu ternyata adalah seorang putri yang dikutuk menjadi ikan. Putri itu berubah menjadi gadis cantik dan berkata, Toba, nikahilah aku. Tapi ada satu syarat, jangan pernah sekali pun kau menyebutku berasal dari ikan, dan jangan katakan kepada anak kita bahwa ia anak ikan. Toba pun setuju dan mereka menikah. Mereka dikaruniai seorang anak laki-laki bernama Samosir yang sangat nakal dan suka makan banyak. Suatu hari, Samosir disuruh ibunya mengantarkan nasi untuk ayahnya di ladang. Namun di tengah jalan, karena lapar, Samosir memakan nasi itu sampai habis. Toba yang sangat marah dan lapar, tanpa sadar berteriak, dasar anak ikan, tidak tahu diri. Samosir pun menangis dan berlari pulang mengadu kepada ibunya. Ibunya sangat sedih karena janjinya telah dilanggar. Ia pun mengajak Samosir pergi. Seketika itu juga, hujan deras turun tanpa henti, air meluap, dan desa itu tenggelam menjadi sebuah danau yang sangat besar yang kini kita kenal sebagai Danau Toba. PESAN MORAL: Kita harus menepati janji dan tidak boleh marah dengan mengeluarkan kata-kata yang menyakitkan.",soal:"Toba tangkap 8 ikan, dimasak 5. Sisa berapa?",jawaban:3},
-{judul:"Bawang Merah Bawang Putih",isi:"Di sebuah desa, hiduplah dua kakak beradik yang sifatnya sangat berbeda. Bawang Merah adalah kakak yang pemalas, sombong, dan suka menyuruh-nyuruh. Sementara Bawang Putih adalah adik yang rajin, sabar, baik hati, dan selalu membantu ibunya. Setiap hari Bawang Putih yang mencuci baju, memasak, dan membersihkan rumah, sedangkan Bawang Merah hanya bersolek. Suatu hari, Bawang Putih mencuci baju di sungai dan tanpa sengaja selendang ibunya hanyut terbawa arus. Ia mengejar selendang itu sampai ke rumah seorang nenek yang baik hati. Nenek itu berkata, cucuku, karena kau anak yang jujur dan baik, ambillah salah satu labu ini sebagai hadiah. Pilihlah yang kecil saja. Bawang Putih memilih labu kecil. Sesampainya di rumah, saat labu itu dibelah, isinya adalah emas dan perhiasan yang sangat banyak. Bawang Merah yang serakah langsung iri dan pergi ke sungai untuk membuang selendangnya sendiri. Ia pun sampai di rumah nenek itu dan dengan serakah memilih labu yang paling besar. Namun saat dibelah, isinya bukanlah emas, melainkan ular, kalajengking, dan hewan berbisa lainnya. PESAN MORAL: Orang yang baik hati dan sabar akan mendapatkan kebaikan, sedangkan orang yang serakah akan mendapatkan keburukan.",soal:"Ada 6 labu, 1 pecah. Sisa berapa?",jawaban:5}
+{judul:"Timun Mas",isi:"Timun Mas dikejar raksasa. Ia membawa 5 bungkus biji ajaib.",soal:"Timun Mas bawa 5 bungkus, 2 sudah dipakai. Sisa berapa?",jawaban:3},
+{judul:"Malin Kundang",isi:"Malin membawa 10 peti harta dari merantau.",soal:"Malin punya 10 peti, diberikan ke ibunya 4 peti. Sisa berapa?",jawaban:6},
+{judul:"Kancil dan Buaya",isi:"Kancil menghitung 7 ekor buaya di sungai.",soal:"Ada 7 buaya, 3 pergi. Tinggal berapa?",jawaban:4},
+{judul:"Legenda Danau Toba",isi:"Toba menangkap 8 ekor ikan di sungai.",soal:"Toba tangkap 8 ikan, dimasak 5. Sisa berapa?",jawaban:3},
+{judul:"Bawang Merah Bawang Putih",isi:"Bawang Putih menemukan 6 labu emas.",soal:"Ada 6 labu, 1 pecah. Sisa berapa?",jawaban:5},
+{judul:"Sangkuriang",isi:"Sangkuriang menebang 9 pohon untuk membuat perahu.",soal:"9 pohon ditebang, 4 sudah jadi kayu. Sisa pohon belum ditebang? 12 - 9 = ?",jawaban:3},
+{judul:"Keong Mas",isi:"Keong Mas memungut 12 kerang di pantai.",soal:"12 kerang, 7 diberikan ke teman. Sisa berapa?",jawaban:5},
+{judul:"Jaka Tarub",isi:"Jaka Tarub menemukan 7 selendang bidadari.",soal:"7 selendang, 1 disembunyikan. Yang terlihat berapa? 7-1=",jawaban:6},
+{judul:"Roro Jonggrang",isi:"Bandung Bondowoso harus membuat 1000 candi semalam.",soal:"Sudah dibuat 999 candi, kurang berapa biar 1000?",jawaban:1},
+{judul:"Ande-Ande Lumut",isi:"Ande-Ande Lumut memberi 15 mangga ke warga.",soal:"15 mangga dibagikan ke 5 warga sama rata. Tiap warga dapat?",jawaban:3},
+{judul:"Si Kancil dan Harimau",isi:"Kancil menipu 4 harimau di hutan.",soal:"4 harimau + 2 harimau lagi datang = ?",jawaban:6},
+{judul:"Asal Usul Candi Prambanan",isi:"Ada 3 candi besar di Prambanan.",soal:"3 candi besar + 5 candi kecil = ?",jawaban:8},
+{judul:"Dongeng Si Kelinci",isi:"Kelinci panen 20 wortel.",soal:"20 wortel dimakan 10. Sisa?",jawaban:10},
+{judul:"Kura-Kura dan Kelinci",isi:"Kelinci lari 9 km, Kura-kura 2 km.",soal:"9 - 2 = ?",jawaban:7},
+{judul:"Petani dan Anaknya",isi:"Petani punya 4 anak, tiap anak bawa 2 karung padi.",soal:"4 anak x 2 karung = ?",jawaban:8},
+{judul:"Nelayan dan Ikan Mas",isi:"Nelayan menangkap 14 ikan mas.",soal:"14 ikan dibagi ke 2 ember sama rata. Tiap ember?",jawaban:7},
+{judul:"Putri Duyung",isi:"Putri duyung punya 18 mutiara.",soal:"18 mutiara dikasih 9 ke sahabatnya. Sisa?",jawaban:9},
+{judul:"Batu Menangis",isi:"Anak itu membawa 11 batu.",soal:"11 batu, jatuh 5. Sisa?",jawaban:6},
+{judul:"Legenda Malin dan Laut",isi:"Ada 25 perahu di pelabuhan.",soal:"25 perahu, 10 berlayar. Yang di pelabuhan?",jawaban:15},
+{judul:"Si Pitung",isi:"Si Pitung membagikan 30 bungkus nasi.",soal:"30 bungkus dibagi ke 10 orang sama rata. Tiap orang?",jawaban:3}
 ];
 let data=[]; let bukuTerpilih=null;
 function masuk(){ if(!document.getElementById('nama').value||!document.getElementById('nisn').value){alert('Isi Nama dan NISN dulu!');return;} document.getElementById('login').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); document.getElementById('namaSiswa').innerText=document.getElementById('nama').value; document.getElementById('nisnSiswa').innerText=document.getElementById('nisn').value; document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value; tampilBuku(); }
 function tampilBuku(){ let h=''; bukuList.forEach((b,i)=>{ h+=`<div class="buku" onclick="pilihBuku(${i})"><b>${i+1}. ${b.judul}</b><br><small>Klik untuk baca + soal numerasi</small></div>`; }); document.getElementById('daftarBuku').innerHTML=h; document.getElementById('jmlBaca').innerText=data.length; }
 function pilihBuku(i){ bukuTerpilih=bukuList[i]; document.getElementById('menu').classList.add('hidden'); document.getElementById('baca').classList.remove('hidden'); document.getElementById('judulBuku').innerText=bukuTerpilih.judul; document.getElementById('isiBuku').innerText=bukuTerpilih.isi; document.getElementById('soalNum').innerText=bukuTerpilih.soal; }
 function kembali(){ document.getElementById('baca').classList.add('hidden'); document.getElementById('rapor').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); tampilBuku(); }
-function simpan(){ let jawab=parseInt(document.getElementById('jawabNum').value); let nilai=(jawab===bukuTerpilih.jawaban)?100:0; if(nilai===100) alert('BENAR! Nilai Numerasi 100!'); else alert('Jawaban numerasi masih salah, nilai 0. Jawaban benar: '+bukuTerpilih.jawaban); let r={judul:bukuTerpilih.judul,pengarang:document.getElementById('pengarang').value,tokoh:document.getElementById('tokoh').value,latar:document.getElementById('latar').value,ringkasan:document.getElementById('ringkasan').value,nilai:nilai}; data.push(r); document.getElementById('jawabNum').value=''; document.getElementById('pengarang').value=''; document.getElementById('tokoh').value=''; document.getElementById('latar').value=''; document.getElementById('ringkasan').value=''; kembali(); }
-function lihatRapor(){ document.getElementById('menu').classList.add('hidden'); document.getElementById('rapor').classList.remove('hidden'); document.getElementById('rNama').innerText=document.getElementById('nama').value; document.getElementById('rNisn').innerText=document.getElementById('nisn').value; document.getElementById('rKelas').innerText=document.getElementById('kelas').value; let total=0; data.forEach(d=>total+=d.nilai); document.getElementById('rNilai').innerText=total+' dari '+(data.length*100); let h=data.length?'':'Belum ada resensi.'; data.forEach((d,i)=>{ h+=`<hr><b>${i+1}. ${d.judul} - Nilai Numerasi: ${d.nilai}</b><br>Pengarang: ${d.pengarang}<br>Tokoh: ${d.tokoh}<br>Latar: ${d.latar}<br>Ringkasan: ${d.ringkasan}`; }); document.getElementById('isiRapor').innerHTML=h; }
+function simpan(){ let jawab=parseInt(document.getElementById('jawabNum').value); let nilai=(jawab===bukuTerpilih.jawaban)?100:0; if(nilai===100) alert('BENAR! Nilai Numerasi 100! 🎉'); else alert('Jawaban numerasi masih salah, nilai 0. Coba lagi besok ya! Jawaban benar: '+bukuTerpilih.jawaban); let r={judul:bukuTerpilih.judul,pengarang:document.getElementById('pengarang').value,tokoh:document.getElementById('tokoh').value,latar:document.getElementById('latar').value,ringkasan:document.getElementById('ringkasan').value,nilai:nilai}; data.push(r); document.getElementById('jawabNum').value=''; document.getElementById('pengarang').value=''; document.getElementById('tokoh').value=''; document.getElementById('latar').value=''; document.getElementById('ringkasan').value=''; kembali(); }
+function lihatRapor(){ document.getElementById('menu').classList.add('hidden'); document.getElementById('rapor').classList.remove('hidden'); document.getElementById('rNama').innerText=document.getElementById('nama').value; document.getElementById('rNisn').innerText=document.getElementById('nisn').value; document.getElementById('rKelas').innerText=document.getElementById('kelas').value; let total=0; data.forEach(d=>total+=d.nilai); document.getElementById('rNilai').innerText=total+' dari '+ (data.length*100); let h=data.length?'':'Belum ada resensi.'; data.forEach((d,i)=>{ h+=`<hr><b>${i+1}. ${d.judul} - Nilai Numerasi: ${d.nilai}</b><br>Pengarang: ${d.pengarang}<br>Tokoh: ${d.tokoh}<br>Latar: ${d.latar}<br>Ringkasan: ${d.ringkasan}`; }); document.getElementById('isiRapor').innerHTML=h; }
 </script>
 </body>
 </html>
