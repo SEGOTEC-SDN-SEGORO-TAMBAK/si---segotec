@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supervisi - SEGOTEC</title>
+<style>
+body{font-family:Arial;background:#e3f2fd;margin:0;padding:15px}
+.card{background:white;padding:20px;border-radius:15px;max-width:700px;margin:10px auto;box-shadow:0 2px 10px #aaa}
+h1,h2{color:#1565c0;text-align:center}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
+button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
+.hidden{display:none}
+.blok{background:#e3f2fd;padding:12px;border-radius:12px;margin:10px 0}
+.blok label{display:block;background:white;padding:10px;border-radius:10px;margin:6px 0}
+input[type=radio]{width:18px;height:18px}
+.nilai{font-size:32px;text-align:center;font-weight:bold;color:#1565c0}
+</style>
+</head>
+<body>
+<div id="login" class="card">
+<h1>👀 Supervisi Guru</h1><p style="text-align:center">SDN SEGORO TAMBAK<br>SEGOTEC - Kamar Supervisi<br>Khusus Kepala Sekolah</p>
+<label>Login Kepala Sekolah - NIP:</label>
+<input id="nip" placeholder="Masukkan NIP Kepala Sekolah" inputmode="numeric">
+<button onclick="login()">Masuk Supervisi</button>
+<button onclick="location.href='index.html'" style="background:#777;margin-top:8px">Kembali ke Rumah SEGOTEC</button>
+</div>
+
+<div id="menu" class="card hidden">
+<h2>Supervisi Pembelajaran</h2>
+<p>Supervisor: <b>AZIS FARKHAN, S.Pd., M.Pd.</b><br>NIP: 197208251994011001<br><span id="hariInfo"></span></p>
+<label>Tanggal Supervisi</label><input id="tanggal" type="date">
+<label>Guru yang Disupervisi</label>
+<select id="guru">
+<option>Ahmad Misbahul Ulum</option>
+<option>Farisah Al-Mirroh</option>
+<option>Irwan Wibisono</option>
+<option>Jazilatul Hikmiyah</option>
+<option>Rosa Anjar Devi</option>
+<option>Siti Aminah</option>
+<option>Tio Putra Wibisono</option>
+<option>Wedar Ari Widodo</option>
+</select>
+<label>Kelas yang Disupervisi</label><select id="kelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option></select>
+<label>Mata Pelajaran / Materi</label><input id="mapel" placeholder="Contoh: Matematika - Perkalian">
+
+<h3>📋 Checklist Supervisi - Beri Nilai 1-4</h3>
+<p style="font-size:13px">1=Kurang, 2=Cukup, 3=Baik, 4=Sangat Baik</p>
+
+<div class="blok"><b>1. Perangkat / Modul / RPP / RPM</b>
+<label><input type="radio" name="n1" value="4"> 4 - Lengkap & Sesuai</label>
+<label><input type="radio" name="n1" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n1" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n1" value="1"> 1 - Kurang</label></div>
+
+<div class="blok"><b>2. Pembukaan & Apersepsi / Doa / Literasi</b>
+<label><input type="radio" name="n2" value="4"> 4 - Sangat Baik</label>
+<label><input type="radio" name="n2" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n2" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n2" value="1"> 1 - Kurang</label></div>
+
+<div class="blok"><b>3. Penyampaian Materi & Metode Mengajar</b>
+<label><input type="radio" name="n3" value="4"> 4 - Sangat Baik</label>
+<label><input type="radio" name="n3" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n3" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n3" value="1"> 1 - Kurang</label></div>
+
+<div class="blok"><b>4. Media / Alat Peraga / SEGOTEC</b>
+<label><input type="radio" name="n4" value="4"> 4 - Sangat Baik</label>
+<label><input type="radio" name="n4" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n4" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n4" value="1"> 1 - Kurang</label></div>
+
+<div class="blok"><b>5. Pengelolaan Kelas & Interaksi dengan Murid</b>
+<label><input type="radio" name="n5" value="4"> 4 - Sangat Baik</label>
+<label><input type="radio" name="n5" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n5" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n5" value="1"> 1 - Kurang</label></div>
+
+<div class="blok"><b>6. Penilaian / Evaluasi & Penutup</b>
+<label><input type="radio" name="n6" value="4"> 4 - Sangat Baik</label>
+<label><input type="radio" name="n6" value="3"> 3 - Baik</label>
+<label><input type="radio" name="n6" value="2"> 2 - Cukup</label>
+<label><input type="radio" name="n6" value="1"> 1 - Kurang</label></div>
+
+<label>Kelebihan Guru:</label><textarea id="lebih" rows="2" placeholder="Contoh: Guru sudah menggunakan media yang menarik..."></textarea>
+<label>Yang Perlu Diperbaiki / Tindak Lanjut:</label><textarea id="kurang" rows="2" placeholder="Contoh: Perlu menambah interaksi tanya jawab..."></textarea>
+<label>Kesimpulan Supervisi:</label>
+<select id="kesimpulan"><option>Dipertahankan - Sudah Sangat Baik</option><option>Perlu Pembinaan Ringan</option><option>Perlu Pembinaan Lanjutan / Pendampingan</option></select>
+
+<button onclick="simpan()">Simpan Hasil Supervisi</button>
+<div id="hasil"></div>
+</div>
+
+<script>
+let NIP_KEPSEK="197208251994011001";
+function login(){
+let nip=document.getElementById('nip').value.trim();
+if(nip!==NIP_KEPSEK){alert('Maaf, kamar ini khusus Kepala Sekolah!');return;}
+document.getElementById('login').classList.add('hidden');
+document.getElementById('menu').classList.remove('hidden');
+document.getElementById('tanggal').valueAsDate=new Date();
+let d=new Date(); let h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
+let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
+document.getElementById('hariInfo').innerText=h+', '+d.getDate()+' '+b+' '+d.getFullYear();
+}
+function getNilai(name){let el=document.querySelector('input[name="'+name+'"]:checked'); return el?parseInt(el.value):0;}
+function simpan(){
+let n=[getNilai('n1'),getNilai('n2'),getNilai('n3'),getNilai('n4'),getNilai('n5'),getNilai('n6')];
+if(n.includes(0)){alert('Isi semua 6 nilai supervisi dulu ya Pak!');return;}
+let total=n.reduce((a,b)=>a+b,0); let rata=(total/6).toFixed(2);
+let pred=rata>=3.5?'SANGAT BAIK':rata>=3?'BAIK':rata>=2?'CUKUP':'KURANG';
+let d=new Date(document.getElementById('tanggal').value+'T00:00:00'); let h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
+let tgl=h+', '+d.getDate()+' '+b+' '+d.getFullYear();
+document.getElementById('hasil').innerHTML=`<hr><h2>📄 LAPORAN SUPERVISI</h2><p style="text-align:center"><b>SDN SEGORO TAMBAK</b></p><p>Guru: <b>${document.getElementById('guru').value}</b><br>Kelas: ${document.getElementById('kelas').value}<br>Mapel: ${document.getElementById('mapel').value}<br>Tanggal: ${tgl}</p><div class="nilai">Nilai: ${rata} / 4.00<br>${pred}</div><p>1. RPP/Modul: ${n[0]}<br>2. Pembukaan: ${n[1]}<br>3. Materi & Metode: ${n[2]}<br>4. Media: ${n[3]}<br>5. Pengelolaan Kelas: ${n[4]}<br>6. Penilaian: ${n[5]}</p><p><b>Kelebihan:</b> ${document.getElementById('lebih').value}<br><b>Perlu Diperbaiki:</b> ${document.getElementById('kurang').value}<br><b>Kesimpulan:</b> ${document.getElementById('kesimpulan').value}</p><p style="text-align:right">Segoro Tambak, ${tgl}<br><br><br><b>AZIS FARKHAN, S.Pd., M.Pd.</b><br>NIP. 197208251994011001</p><button onclick="window.print()">🖨️ Print Laporan Supervisi</button>`;
+window.scrollTo(0,document.body.scrollHeight);
+}
+</script>
+</body>
+</html>
