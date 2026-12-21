@@ -2,7 +2,8 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JANASTARA - Jurnal KAIH Detail</title>
+<title>JANASTARA - Jurnal KAIH</title>
+<script src="data-siswa.js"></script>
 <style>
 body{font-family:Arial;background:#fff3e0;margin:0;padding:15px}
 .card{background:white;padding:20px;border-radius:15px;max-width:620px;margin:10px auto;box-shadow:0 2px 10px #aaa}
@@ -27,9 +28,11 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 <body>
 <div id="login" class="card">
 <div class="header-sekolah"><h1>📔 JANASTARA</h1><p><b>Jurnal KAIH - 7 Kebiasaan Anak Indonesia Hebat</b><br>SDN SEGORO TAMBAK - SEGOTEC Kamar 3</p><p style="font-size:13px">Diisi Bersama Orang Tua di Rumah Lewat HP</p></div>
-<label>Nama Siswa</label><input id="nama" placeholder="Nama anak">
-<label>NISN</label><input id="nisn" placeholder="NISN">
-<label>Kelas</label><select id="kelas"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+<label>Pilih Kelas</label>
+<select id="kelas" onchange="isiNama()"><option value="">-- Pilih Kelas --</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select>
+<label>Pilih Nama Siswa</label>
+<select id="nama"><option value="">-- Pilih Kelas Dulu --</option></select>
+<label>NISN</label><input id="nisn" placeholder="Ketik NISN anak (lihat di rapor / tanya wali kelas)">
 <label>Nama Orang Tua / Wali</label><input id="ortu" placeholder="Contoh: Ibu Siti">
 <button onclick="masuk()">Masuk Janastara</button>
 <button onclick="location.href='index.html'" style="background:#777;margin-top:8px">Kembali ke Rumah SEGOTEC</button>
@@ -49,18 +52,14 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 <span onclick="pilihEmoji(this,'Sedih')">😢</span>
 <span onclick="pilihEmoji(this,'Marah')">😡</span>
 </div>
-
 <h3>✅ 7 KAIH Hari Ini:</h3>
-<div class="blok"><b>1. 🌅 BANGUN PAGI - Jam berapa bangun?</b>
-<div class="pil">
+<div class="blok"><b>1. 🌅 BANGUN PAGI</b><div class="pil">
 <label><input type="radio" name="bangun" value="04.00-04.30">04.00-04.30</label>
 <label><input type="radio" name="bangun" value="04.30-05.00">04.30-05.00</label>
 <label><input type="radio" name="bangun" value="05.00-05.30">05.00-05.30</label>
 <label><input type="radio" name="bangun" value="Jam 06.00">Paling siang Jam 06.00</label>
 </div></div>
-
-<div class="blok"><b>2. 🕌 BERIBADAH</b>
-<div class="pil">
+<div class="blok"><b>2. 🕌 BERIBADAH</b><div class="pil">
 <label><input type="checkbox" name="ibadah" value="Subuh">Subuh</label>
 <label><input type="checkbox" name="ibadah" value="Dhuhur">Dhuhur</label>
 <label><input type="checkbox" name="ibadah" value="Asar">Asar</label>
@@ -68,47 +67,35 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 <label><input type="checkbox" name="ibadah" value="Isya">Isya</label>
 <label><input type="checkbox" name="ibadah" value="Mingguan Gereja">Mingguan Gereja</label>
 </div></div>
-
-<div class="blok"><b>3. 🏃 BEROLAHRAGA</b>
-<div class="pil">
+<div class="blok"><b>3. 🏃 BEROLAHRAGA</b><div class="pil">
 <label><input type="checkbox" name="olahraga" value="Jalan Sehat">Jalan Sehat</label>
 <label><input type="checkbox" name="olahraga" value="Senam">Senam</label>
 <label><input type="checkbox" name="olahraga" value="Lari Kecil">Lari Kecil</label>
 </div></div>
-
-<div class="blok"><b>4. 🍚 MAKAN BERGIZI</b>
-<div class="pil">
+<div class="blok"><b>4. 🍚 MAKAN BERGIZI</b><div class="pil">
 <label><input type="checkbox" name="makan" value="Nasi">Nasi</label>
 <label><input type="checkbox" name="makan" value="Telur">Telur</label>
 <label><input type="checkbox" name="makan" value="Sayur">Sayur</label>
 <label><input type="checkbox" name="makan" value="Daging / Ikan / Tahu / Tempe">Daging / Ikan / Tahu / Tempe</label>
 <label><input type="checkbox" name="makan" value="Susu / Teh / Air Putih">Susu / Teh / Air Putih</label>
 </div></div>
-
-<div class="blok"><b>5. 📚 GEMAR BELAJAR - Belajar dimana hari ini?</b>
-<div class="pil">
+<div class="blok"><b>5. 📚 GEMAR BELAJAR</b><div class="pil">
 <label><input type="checkbox" name="belajarKAIH" value="Belajar di Sekolah">Belajar di Sekolah</label>
 <label><input type="checkbox" name="belajarKAIH" value="Belajar di Rumah">Belajar di Rumah</label>
 <label><input type="checkbox" name="belajarKAIH" value="Belajar dg Teman">Belajar dg Teman</label>
-</div>
-<label>Belajar apa hari ini?</label><textarea id="belajar" rows="2" placeholder="Contoh: Belajar Matematika perkalian..."></textarea></div>
-
-<div class="blok"><b>6. 🤝 BERMASYARAKAT</b>
-<div class="pil">
+</div><label>Belajar apa hari ini?</label><textarea id="belajar" rows="2"></textarea></div>
+<div class="blok"><b>6. 🤝 BERMASYARAKAT</b><div class="pil">
 <label><input type="checkbox" name="masyarakat" value="Bermain Bersama">Bermain Bersama</label>
 <label><input type="checkbox" name="masyarakat" value="Main ke Rumah Teman">Main ke Rumah Teman</label>
 <label><input type="checkbox" name="masyarakat" value="Main ke Saudara">Main ke Saudara</label>
 <label><input type="checkbox" name="masyarakat" value="Di Rumah Saja">Di Rumah Saja</label>
 </div></div>
-
-<div class="blok"><b>7. 🌙 TIDUR CEPAT - Jam berapa tidur?</b>
-<div class="pil">
+<div class="blok"><b>7. 🌙 TIDUR CEPAT</b><div class="pil">
 <label><input type="radio" name="tidur" value="19.00-20.00">19.00-20.00</label>
 <label><input type="radio" name="tidur" value="20.00-21.00">20.00-21.00</label>
 <label><input type="radio" name="tidur" value="21.00-22.00">21.00-22.00</label>
 <label><input type="radio" name="tidur" value="Di atas jam 22.00">Di atas jam 22.00</label>
 </div></div>
-
 <label>Hal yang membuat saya senang hari ini:</label><textarea id="senang" rows="2"></textarea>
 <div class="kotak-ortu"><b>Untuk Orang Tua:</b><label>Komentar Orang Tua:</label><textarea id="komentarOrtu" rows="2"></textarea></div>
 <button onclick="simpan()">Simpan Jurnal Hari Ini</button>
@@ -126,10 +113,19 @@ button{background:#e65100;color:white;border:none;padding:13px;width:100%;border
 
 <script>
 let data=[]; let perasaan=''; let hariLengkap='';
+function isiNama(){
+let k=document.getElementById('kelas').value;
+let sel=document.getElementById('nama');
+sel.innerHTML='<option value="">-- Pilih Nama --</option>';
+if(!k) return;
+let list=(typeof DATA_SISWA!=='undefined' && DATA_SISWA[k])?DATA_SISWA[k]:[];
+list.forEach(n=>{let o=document.createElement('option'); o.value=n; o.text=n; sel.appendChild(o);});
+if(!list.length) sel.innerHTML='<option value="">Data siswa belum diisi di data-siswa.js</option>';
+}
 function formatHari(val){ if(!val) return ''; let d=new Date(val+'T00:00:00'); let hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; let bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()]; return hari+', '+d.getDate()+' '+bulan+' '+d.getFullYear(); }
 function updateHari(){ hariLengkap=formatHari(document.getElementById('tanggal').value); document.getElementById('hariInfo').innerText=hariLengkap; }
 function pilihEmoji(el,txt){perasaan=txt;document.querySelectorAll('#emojiRow span').forEach(s=>s.classList.remove('pilih'));el.classList.add('pilih');}
-function masuk(){if(!document.getElementById('nama').value||!document.getElementById('nisn').value||!document.getElementById('ortu').value){alert('Isi Nama, NISN, dan Nama Orang Tua dulu!');return;}document.getElementById('login').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('namaSiswa').innerText=document.getElementById('nama').value;document.getElementById('namaOrtu').innerText=document.getElementById('ortu').value;document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value;document.getElementById('tanggal').valueAsDate=new Date();updateHari();}
+function masuk(){if(!document.getElementById('kelas').value||!document.getElementById('nama').value||!document.getElementById('nisn').value||!document.getElementById('ortu').value){alert('Pilih Kelas, Nama, isi NISN dan Nama Orang Tua dulu!');return;}document.getElementById('login').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');document.getElementById('namaSiswa').innerText=document.getElementById('nama').value;document.getElementById('namaOrtu').innerText=document.getElementById('ortu').value;document.getElementById('kelasSiswa').innerText=document.getElementById('kelas').value;document.getElementById('tanggal').valueAsDate=new Date();updateHari();}
 function kembali(){document.getElementById('hasil').classList.add('hidden');document.getElementById('menu').classList.remove('hidden');}
 function getVal(name){let els=document.querySelectorAll('input[name="'+name+'"]');let out=[];els.forEach(e=>{if(e.checked)out.push(e.value)});return out.join(', ')||'-';}
 function simpan(){if(!perasaan){alert('Pilih perasaan dulu!');return;}
