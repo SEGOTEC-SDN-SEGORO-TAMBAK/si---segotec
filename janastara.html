@@ -6,7 +6,7 @@
 <body>
 <a href="index.html">← Kembali ke Rumah SEGOTEC</a>
 <h1>🌟 KAMAR 3: JANASTARA</h1>
-<p>Jurnal 7 Kebiasaan Anak Indonesia Hebat - SDN Segorotambak</p>
+<p id="infoRole">Mode Orang Tua - Silakan isi Jurnal 7 KAIH</p>
 <div class="card">
 <label>Pilih Kelas</label>
 <select id="kelas" onchange="isiNama()"><option value="">-- Pilih Kelas --</option><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select>
@@ -34,13 +34,23 @@
 <button onclick="window.print()" style="background:#16a34a">🖨️ Lihat Rapor & Print</button>
 <p id="pesan"></p>
 <hr>
+<div id="areaWali" style="display:none">
 <button onclick="lihatRekap()" style="background:#2563eb">👩‍🏫 MODE WALI KELAS - LIHAT REKAP KELAS</button>
+</div>
+<div id="areaKepsek" style="display:none">
 <button onclick="lihatRekapKepala()" style="background:#7c3aed">👨‍💼 MODE KEPALA SEKOLAH - LIHAT SEMUA KELAS</button>
+</div>
 <div id="rekap" class="card" style="display:none"></div>
+<p style="text-align:center;font-size:12px;margin-top:15px"><a href="#" onclick="loginGuru();return false;">Login Wali Kelas / Kepala Sekolah</a></p>
 </div>
 <script src="data-siswa.js"></script>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbw6uObxVC9681cASTaXsxpE2BbVidSgl8SiBPYkT6jmBJMPU0FAbRCJOJDhLQsM7Spnvw/exec";
+const params=new URLSearchParams(location.search);
+let ROLE=params.get('role')||'ortu';
+function terapkanRole(){ if(ROLE=='wali'){document.getElementById('areaWali').style.display='block';document.getElementById('infoRole').innerText='Mode Wali Kelas - Silakan cek rekap kelas';} if(ROLE=='kepsek'){document.getElementById('areaKepsek').style.display='block';document.getElementById('areaWali').style.display='block';document.getElementById('infoRole').innerText='Mode Kepala Sekolah - Silakan pantau semua kelas';} }
+function loginGuru(){ let p=prompt('Masukkan PIN Guru:\nWali Kelas: 1234\nKepala Sekolah: 9999'); if(p=='1234'){location.href='janastara.html?role=wali';} else if(p=='9999'){location.href='janastara.html?role=kepsek';} else if(p!=null){alert('PIN salah!');} }
+terapkanRole();
 function isiNama(){let k=document.getElementById('kelas').value;let s=document.getElementById('nama');s.innerHTML='';if(!k||typeof DATA_SISWA==='undefined'){s.innerHTML='<option>Data belum ada</option>';return}DATA_SISWA[k].forEach(n=>{let o=document.createElement('option');o.text=n;s.appendChild(o)})}
 document.getElementById('tgl').valueAsDate=new Date();
 function getCek(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(e=>e.value).join(', ')}
