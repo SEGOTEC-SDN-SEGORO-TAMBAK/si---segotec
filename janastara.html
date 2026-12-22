@@ -31,7 +31,7 @@
 <select id="k7"><option value="">-- Pilih Jam Tidur --</option><option>19.00 - 20.00</option><option>20.00 - 21.00</option><option>21.00 - 22.00</option><option>Lebih dari 22.00</option></select>
 <label>Catatan Orang Tua</label><textarea id="catatan" placeholder="Pesan untuk Bu Guru..."></textarea>
 <button onclick="simpan()">💾 Simpan Jurnal Hari Ini</button>
-<button onclick="window.print()" style="background:#16a34a">🖨️ Lihat Rapor & Print</button>
+<button id="btnPrint" onclick="window.print()" style="background:#16a34a;display:none">🖨️ Lihat Rapor & Print</button>
 <p id="pesan"></p>
 <hr>
 <div id="areaWali" style="display:none">
@@ -48,7 +48,7 @@
 const SHEET_URL="https://script.google.com/macros/s/AKfycbw6uObxVC9681cASTaXsxpE2BbVidSgl8SiBPYkT6jmBJMPU0FAbRCJOJDhLQsM7Spnvw/exec";
 const params=new URLSearchParams(location.search);
 let ROLE=params.get('role')||'ortu';
-function terapkanRole(){ if(ROLE=='wali'){document.getElementById('areaWali').style.display='block';document.getElementById('infoRole').innerText='Mode Wali Kelas - Silakan cek rekap kelas';} if(ROLE=='kepsek'){document.getElementById('areaKepsek').style.display='block';document.getElementById('areaWali').style.display='block';document.getElementById('infoRole').innerText='Mode Kepala Sekolah - Silakan pantau semua kelas';} }
+function terapkanRole(){ if(ROLE=='wali'){document.getElementById('areaWali').style.display='block';document.getElementById('btnPrint').style.display='block';document.getElementById('infoRole').innerText='Mode Wali Kelas - Silakan cek rekap kelas';} if(ROLE=='kepsek'){document.getElementById('areaKepsek').style.display='block';document.getElementById('areaWali').style.display='block';document.getElementById('btnPrint').style.display='block';document.getElementById('infoRole').innerText='Mode Kepala Sekolah - Silakan pantau semua kelas';} }
 function loginGuru(){ let p=prompt('Masukkan PIN Guru:\nWali Kelas: 1234\nKepala Sekolah: 9999'); if(p=='1234'){location.href='janastara.html?role=wali';} else if(p=='9999'){location.href='janastara.html?role=kepsek';} else if(p!=null){alert('PIN salah!');} }
 terapkanRole();
 function isiNama(){let k=document.getElementById('kelas').value;let s=document.getElementById('nama');s.innerHTML='';if(!k||typeof DATA_SISWA==='undefined'){s.innerHTML='<option>Data belum ada</option>';return}DATA_SISWA[k].forEach(n=>{let o=document.createElement('option');o.text=n;s.appendChild(o)})}
