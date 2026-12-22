@@ -74,6 +74,27 @@
 <button onclick="simpan()">💾 Simpan Jurnal Hari Ini</button>
 <button onclick="window.print()" style="background:#16a34a">🖨️ Lihat Rapor & Print</button>
 <p id="pesan"></p>
+  <hr>
+<button onclick="lihatRekap()" style="background:#2563eb">👩‍🏫 MODE WALI KELAS - LIHAT REKAP KELAS</button>
+<div id="rekap" class="card" style="display:none"></div>
+<script>
+function lihatRekap(){
+let k=document.getElementById('kelas').value;
+if(!k){alert('Pilih Kelas dulu ya Bu/Bapak Wali Kelas!');return}
+let d=document.getElementById('rekap');d.style.display='block';
+let html='<h3>📋 Rekap Kelas '+k+' - Hari Ini</h3>';
+let list=DATA_SISWA[k]||[];
+let sudah=0;
+html+='<table border=1 width=100% style="border-collapse:collapse;font-size:13px"><tr><th>No</th><th>Nama</th><th>Status</th><th>Bangun</th><th>Tidur</th></tr>';
+list.forEach((n,i)=>{
+let found=null;
+for(let j=0;j<localStorage.length;j++){let key=localStorage.key(j);if(key.includes(n)){found=JSON.parse(localStorage.getItem(key));break}}
+if(found){sudah++;html+='<tr><td>'+(i+1)+'</td><td>'+n+'</td><td>✅ Sudah Isi</td><td>'+(found.bangun||'-')+'</td><td>'+(found.tidur||'-')+'</td></tr>'}else{html+='<tr><td>'+(i+1)+'</td><td>'+n+'</td><td style="color:red">❌ Belum Isi</td><td>-</td><td>-</td></tr>'}
+});
+html+='</table><p><b>Total: '+sudah+' / '+list.length+' anak sudah isi.</b><br><small>Untuk Kepala Sekolah: Cukup liat angka ini aja, nggak usah ikut ngisi.</small></p>';
+d.innerHTML=html;
+}
+</script>
 </div>
 <script src="data-siswa.js"></script>
 <script>
