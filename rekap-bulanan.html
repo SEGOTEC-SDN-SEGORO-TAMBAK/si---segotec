@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap Bulanan - JANASTARA SDN Segoro Tambak</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#f0f7f0;color:#222}
+header{background:#166534;color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9}
+.wrap{max-width:1100px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+label{font-size:13px;font-weight:700}select,input{width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;margin-top:4px}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.btn{background:#166534;color:#fff}.btn2{background:#0ea5e9;color:#fff}.btn3{background:#f59e0b;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:center}th{background:#166534;color:#fff}td:first-child{text-align:left;font-weight:700}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#dcfce7;font-weight:700}
+.small{font-size:12px;color:#555}.hide-print{}
+@media print{header,.hide-print{display:none!important}.wrap{max-width:none;margin:0}.card{box-shadow:none}table{font-size:11px}}
+</style></head>
+<body>
+<header><h1>🌿 JANASTARA - Rekap Bulanan Per Wali Kelas</h1><p>SDN Segoro Tambak • Data langsung dari Google Sheet • Tidak perlu input ulang</p></header>
+<div class="wrap"><div class="card">
+<div class="row hide-print">
+<div><label>Pilih Kelas</label><select id="kelas"><option value="">Semua Kelas</option></select></div>
+<div><label>Pilih Bulan</label><select id="bulan"></select></div>
+<div><label>Cari Nama Anak</label><input id="cari" placeholder="Ketik nama..."></div>
+</div>
+<div class="row hide-print" style="margin-top:12px">
+<button class="btn" onclick="loadData()">🔄 Tampilkan Rekap</button>
+<button class="btn2" onclick="window.print()">🖨️ Print Rekap Kelas Bulanan</button>
+<button class="btn3" onclick="exportCSV()">⬇️ Download Excel (CSV)</button>
+</div>
+<p class="small" id="info">Memuat data dari Sheet...</p>
+<div id="tabel"></div>
+<p class="small">Cara hitung: % = jumlah hari YA / jumlah hari anak itu mengisi di bulan itu. Nilai YA = Ya / Sudah / ✓ / ada jam / terisi. Nilai TIDAK = Tidak / Belum / - / kosong.</p>
+</div></div>
+<script>
+const SHEET_ID="1txmzPcOXwVthrt7WxxKGUj8uIVJg2GVD9z8a5iRiiWg";
+const URL="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&gid=0";
+let allRows=[];
+function parseCSV(t){let r=[],row=[],cur="",q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c=='"'){if(q&&t[i+1]=='"'){cur+='"';i++}else q=!q}else if(c==','&&!q){row.push(cur);cur=""}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);r.push(row);row=[];cur=""}else cur+=c}if(cur||row.length){row.push(cur);r.push(row)}return r}
+function isYa(v){if(!v)return false;v=v.trim().toLowerCase();if(["tidak","belum","-","no","0",""].includes(v))return false;return true}
+function monthKey(d){let m=new Date(d);if(isNaN(m)){let p=d.split(/[\/\-]/);if(p.length>=3)m=new Date(p[2],p[1]-1,p[0])}return m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")}
+function monthLabel(k){let[y,m]=k.split("-");return new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}
+async function loadData(){
+try{let res=await fetch(URL);let txt=await res.text();let data=parseCSV(txt);let head=data[0].map(h=>h.trim().toLowerCase());
+let iT=head.findIndex(h=>h.includes("tanggal")),iK=head.findIndex(h=>h.includes("kelas")),iN=head.findIndex(h=>h.includes("nama"));
+let cols=["bangun","ibadah","olahraga","makan","belajar","masyarakat","tidur"];let idx=cols.map(c=>head.findIndex(h=>h.includes(c)));
+allRows=data.slice(1).filter(r=>r[iN]&&r[iT]).map(r=>({tanggal:r[iT],kelas:r[iK]||"",nama:r[iN].trim(),vals:idx.map(j=>r[j]||"")}));
+let kelasSet=[...new Set(allRows.map(r=>r.kelas))].sort();let sel=document.getElementById("kelas");sel.innerHTML='<option value="">Semua Kelas</option>'+kelasSet.map(k=>`<option>${k}</option>`).join("");
+let bln=[...new Set(allRows.map(r=>monthKey(r.tanggal)))].sort().reverse();let bs=document.getElementById("bulan");bs.innerHTML=bln.map(b=>`<option value="${b}">${monthLabel(b)}</option>`).join("");
+render();
+}catch(e){document.getElementById("info").innerText="Gagal ambil data. Pastikan Sheet sudah Anyone with link can view. Error: "+e}}
+function render(){
+let k=document.getElementById("kelas").value,b=document.getElementById("bulan").value,q=document.getElementById("cari").value.toLowerCase();
+let fil=allRows.filter(r=>monthKey(r.tanggal)==b&&(!k||r.kelas==k)&&(!q||r.nama.toLowerCase().includes(q)));
+let map={};fil.forEach(r=>{if(!map[r.nama])map[r.nama]={nama:r.nama,kelas:r.kelas,hari:0,ok:[0,0,0,0,0,0,0]};map[r.nama].hari++;r.vals.forEach((v,i)=>{if(isYa(v))map[r.nama].ok[i]++})});
+let list=Object.values(map).sort((a,b)=>a.nama.localeCompare(b.nama));
+document.getElementById("info").innerHTML=`Menampilkan <b>${list.length} anak</b> • Kelas: <b>${k||"Semua"}</b> • Bulan: <b>${monthLabel(b)}</b> • Total pengisian: <b>${fil.length}</b>`;
+let h=`<table><tr><th>Nama Anak</th><th>Kelas</th><th>Hari Isi</th><th>Bangun</th><th>Ibadah</th><th>Olahraga</th><th>Makan</th><th>Belajar</th><th>Masyarakat</th><th>Tidur</th><th>Rata-rata</th></tr>`;
+list.forEach(s=>{let pct=s.ok.map(v=>Math.round(v/s.hari*100));let avg=Math.round(pct.reduce((a,c)=>a+c,0)/7);h+=`<tr><td>${s.nama}</td><td>${s.kelas}</td><td>${s.hari}</td>`+pct.map(p=>`<td>${p}%</td>`).join("")+`<td><span class="badge">${avg}%</span></td></tr>`});
+h+=`</table>`;if(!list.length)h="<p>Belum ada data untuk pilihan ini.</p>";document.getElementById("tabel").innerHTML=h;
+}
+document.getElementById("kelas").addEventListener("change",render);document.getElementById("bulan").addEventListener("change",render);document.getElementById("cari").addEventListener("input",render);
+function exportCSV(){let t=document.getElementById("tabel").innerText;let blob=new Blob(["\uFEFF"+t],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rekap-janastara.csv";a.click()}
+loadData();
+</script></body></html>
