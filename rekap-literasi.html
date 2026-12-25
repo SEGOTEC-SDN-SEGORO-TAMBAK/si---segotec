@@ -43,7 +43,7 @@ function monthKey(d){let m=parseDate(d);return isNaN(m)?"":m.getFullYear()+"-"+S
 function monthLabel(k){if(!k)return"Semua Bulan";let[y,m]=k.split("-");return new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}
 async function loadData(){
 try{let res=await fetch(URL);let txt=await res.text();let data=parseCSV(txt);let head=data[0].map(h=>h.trim().toLowerCase());
-let iT=head.findIndex(h=>h.includes("tanggal")),iK=head.findIndex(h=>h.includes("kelas")),iN=head.findIndex(h=>h.includes("nama")),iJ=head.findIndex(h=>h.includes("judul")||h.includes("cerita")),iH=head.findIndex(h=>h.includes("hasil"));
+let iT=head.findIndex(h=>h.includes("tanggal")),iK=head.findIndex(h=>h.includes("kelas")),iN=head.findIndex(h=>h.includes("nama")),iJ=head.findIndex(h=>h.includes("judul")||h.includes("buku")),iH=head.findIndex(h=>h.includes("hasil"));
 allRows=data.slice(1).filter(r=>r[iN]&&r[iT]).map(r=>({tanggal:r[iT],kelas:(r[iK]||"").trim(),nama:r[iN].trim(),judul:(r[iJ]||"").trim(),hasil:parseFloat(r[iH])||0}));
 let kelasSet=[...new Set(allRows.map(r=>r.kelas).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
 document.getElementById("kelas").innerHTML='<option value="">Semua Kelas</option>'+kelasSet.map(k=>`<option>${k}</option>`).join("");
