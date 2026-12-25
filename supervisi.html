@@ -1,119 +1,101 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supervisi - SEGOTEC</title>
 <style>
-body{font-family:Arial;background:#e3f2fd;margin:0;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;max-width:700px;margin:10px auto;box-shadow:0 2px 10px #aaa}
-h1,h2{color:#1565c0;text-align:center}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;box-sizing:border-box}
-button{background:#1565c0;color:white;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
-.hidden{display:none}
-.blok{background:#e3f2fd;padding:12px;border-radius:12px;margin:10px 0}
-.blok label{display:block;background:white;padding:10px;border-radius:10px;margin:6px 0}
-input[type=radio]{width:18px;height:18px}
-.nilai{font-size:32px;text-align:center;font-weight:bold;color:#1565c0}
-</style>
-</head>
-<body>
-<div id="login" class="card">
-<h1>👀 Supervisi Guru</h1><p style="text-align:center">SDN SEGORO TAMBAK<br>SEGOTEC - Kamar Supervisi<br>Khusus Kepala Sekolah</p>
-<label>Login Kepala Sekolah - NIP:</label>
-<input id="nip" placeholder="Masukkan NIP Kepala Sekolah" inputmode="numeric">
-<button onclick="login()">Masuk Supervisi</button>
-<button onclick="location.href='index.html'" style="background:#777;margin-top:8px">Kembali ke Rumah SEGOTEC</button>
+body{font-family:Arial;background:#e8f5e9;margin:0;padding:14px;color:#222}
+.card{background:#fff;max-width:820px;margin:auto;padding:20px;border-radius:16px}
+h1{color:#14532d;text-align:center;margin:4px} .sub{text-align:center;color:#555}
+input,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:9px;box-sizing:border-box}
+label{font-weight:bold}
+.tab{display:flex;gap:8px;margin:16px 0}.tab button{flex:1}
+button{background:#14532d;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+button.abu{background:#cbd5c0;color:#14532d}
+.grup{background:#14532d;color:#fff;padding:10px 12px;border-radius:9px;margin:18px 0 8px;font-weight:bold}
+.item{border:1px solid #ddd;border-radius:10px;padding:11px;margin:8px 0}
+.skor{display:flex;gap:8px;margin-top:9px}.skor label{flex:1;text-align:center;background:#f1f8e9;padding:9px;border-radius:8px;font-weight:normal}
+.hasil{background:#14532d;color:#fff;text-align:center;padding:18px;border-radius:14px;margin:18px 0}
+.hasil b{font-size:42px;color:#fde68a}
+.aksi{display:flex;gap:8px}.aksi button{flex:1}
+#cetak{display:none}
+@media print{body{background:#fff;padding:0}.card{display:none}#cetak{display:block;font-family:Arial;color:#000}
+.kop{text-align:center;border-bottom:4px double #000;padding-bottom:8px}.kop h2,.kop h3{margin:2px}
+.kop p{margin:2px;font-size:12px} table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#14532d;color:#fff}th,td{border:1px solid #999;padding:6px;text-align:left}
+tr.grup2 td{background:#e8f5e9;font-weight:bold}.nilai{background:#14532d;color:#fff;padding:14px;text-align:center;margin:14px 0}
+.nilai b{font-size:34px;color:#fde68a}.ttd{display:flex;justify-content:space-between;margin-top:36px}
+.kaki{text-align:center;color:#777;font-size:11px;margin-top:30px}}
+</style></head><body>
+<div class="card">
+<h1>🌿 Supervisi Pembelajaran</h1><p class="sub">Pembelajaran Mendalam • SEGOTEC</p>
+<label>Nama Guru</label><input id="guru" placeholder="Nama guru yang disupervisi">
+<label>Kelas / Semester</label><input id="kelas" placeholder="Contoh: 4 / 1">
+<label>Mata Pelajaran</label><input id="mapel">
+<label>Bab / Topik</label><input id="topik">
+<label>Tanggal</label><input id="tgl" type="date">
+<div class="tab">
+<button id="bRpm" onclick="pilih('rpm')">📄 Telaah RPM</button>
+<button id="bKelas" class="abu" onclick="pilih('kelas2')">🏫 Pelaksanaan di Kelas</button>
 </div>
-
-<div id="menu" class="card hidden">
-<h2>Supervisi Pembelajaran</h2>
-<p>Supervisor: <b>AZIS FARKHAN, S.Pd., M.Pd.</b><br>NIP: 197208251994011001<br><span id="hariInfo"></span></p>
-<label>Tanggal Supervisi</label><input id="tanggal" type="date">
-<label>Guru yang Disupervisi</label>
-<select id="guru">
-<option>Ahmad Misbahul Ulum</option>
-<option>Farisah Al-Mirroh</option>
-<option>Irwan Wibisono</option>
-<option>Jazilatul Hikmiyah</option>
-<option>Rosa Anjar Devi</option>
-<option>Siti Aminah</option>
-<option>Tio Putra Wibisono</option>
-<option>Wedar Ari Widodo</option>
-</select>
-<label>Kelas yang Disupervisi</label><select id="kelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option></select>
-<label>Mata Pelajaran / Materi</label><input id="mapel" placeholder="Contoh: Matematika - Perkalian">
-
-<h3>📋 Checklist Supervisi - Beri Nilai 1-4</h3>
-<p style="font-size:13px">1=Kurang, 2=Cukup, 3=Baik, 4=Sangat Baik</p>
-
-<div class="blok"><b>1. Perangkat / Modul / RPP / RPM</b>
-<label><input type="radio" name="n1" value="4"> 4 - Lengkap & Sesuai</label>
-<label><input type="radio" name="n1" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n1" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n1" value="1"> 1 - Kurang</label></div>
-
-<div class="blok"><b>2. Pembukaan & Apersepsi / Doa / Literasi</b>
-<label><input type="radio" name="n2" value="4"> 4 - Sangat Baik</label>
-<label><input type="radio" name="n2" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n2" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n2" value="1"> 1 - Kurang</label></div>
-
-<div class="blok"><b>3. Penyampaian Materi & Metode Mengajar</b>
-<label><input type="radio" name="n3" value="4"> 4 - Sangat Baik</label>
-<label><input type="radio" name="n3" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n3" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n3" value="1"> 1 - Kurang</label></div>
-
-<div class="blok"><b>4. Media / Alat Peraga / SEGOTEC</b>
-<label><input type="radio" name="n4" value="4"> 4 - Sangat Baik</label>
-<label><input type="radio" name="n4" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n4" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n4" value="1"> 1 - Kurang</label></div>
-
-<div class="blok"><b>5. Pengelolaan Kelas & Interaksi dengan Murid</b>
-<label><input type="radio" name="n5" value="4"> 4 - Sangat Baik</label>
-<label><input type="radio" name="n5" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n5" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n5" value="1"> 1 - Kurang</label></div>
-
-<div class="blok"><b>6. Penilaian / Evaluasi & Penutup</b>
-<label><input type="radio" name="n6" value="4"> 4 - Sangat Baik</label>
-<label><input type="radio" name="n6" value="3"> 3 - Baik</label>
-<label><input type="radio" name="n6" value="2"> 2 - Cukup</label>
-<label><input type="radio" name="n6" value="1"> 1 - Kurang</label></div>
-
-<label>Kelebihan Guru:</label><textarea id="lebih" rows="2" placeholder="Contoh: Guru sudah menggunakan media yang menarik..."></textarea>
-<label>Yang Perlu Diperbaiki / Tindak Lanjut:</label><textarea id="kurang" rows="2" placeholder="Contoh: Perlu menambah interaksi tanya jawab..."></textarea>
-<label>Kesimpulan Supervisi:</label>
-<select id="kesimpulan"><option>Dipertahankan - Sudah Sangat Baik</option><option>Perlu Pembinaan Ringan</option><option>Perlu Pembinaan Lanjutan / Pendampingan</option></select>
-
-<button onclick="simpan()">Simpan Hasil Supervisi</button>
-<div id="hasil"></div>
+<div id="form"></div>
+<label>Catatan / Saran Perbaikan</label><textarea id="catatan" rows="4"></textarea>
+<label>Tindak Lanjut</label><textarea id="lanjut" rows="3"></textarea>
+<div class="hasil">NILAI AKHIR<br><b id="nilai">0</b><br><span id="predikat">Belum dinilai</span></div>
+<div class="aksi"><button onclick="simpan()">💾 Simpan</button><button onclick="cetak()">🖨️ Cetak</button></div>
+<p id="pesan" style="text-align:center"></p>
 </div>
-
+<div id="cetak"></div>
 <script>
-let NIP_KEPSEK="197208251994011001";
-function login(){
-let nip=document.getElementById('nip').value.trim();
-if(nip!==NIP_KEPSEK){alert('Maaf, kamar ini khusus Kepala Sekolah!');return;}
-document.getElementById('login').classList.add('hidden');
-document.getElementById('menu').classList.remove('hidden');
-document.getElementById('tanggal').valueAsDate=new Date();
-let d=new Date(); let h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()];
-let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
-document.getElementById('hariInfo').innerText=h+', '+d.getDate()+' '+b+' '+d.getFullYear();
-}
-function getNilai(name){let el=document.querySelector('input[name="'+name+'"]:checked'); return el?parseInt(el.value):0;}
-function simpan(){
-let n=[getNilai('n1'),getNilai('n2'),getNilai('n3'),getNilai('n4'),getNilai('n5'),getNilai('n6')];
-if(n.includes(0)){alert('Isi semua 6 nilai supervisi dulu ya Pak!');return;}
-let total=n.reduce((a,b)=>a+b,0); let rata=(total/6).toFixed(2);
-let pred=rata>=3.5?'SANGAT BAIK':rata>=3?'BAIK':rata>=2?'CUKUP':'KURANG';
-let d=new Date(document.getElementById('tanggal').value+'T00:00:00'); let h=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][d.getDay()]; let b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][d.getMonth()];
-let tgl=h+', '+d.getDate()+' '+b+' '+d.getFullYear();
-document.getElementById('hasil').innerHTML=`<hr><h2>📄 LAPORAN SUPERVISI</h2><p style="text-align:center"><b>SDN SEGORO TAMBAK</b></p><p>Guru: <b>${document.getElementById('guru').value}</b><br>Kelas: ${document.getElementById('kelas').value}<br>Mapel: ${document.getElementById('mapel').value}<br>Tanggal: ${tgl}</p><div class="nilai">Nilai: ${rata} / 4.00<br>${pred}</div><p>1. RPP/Modul: ${n[0]}<br>2. Pembukaan: ${n[1]}<br>3. Materi & Metode: ${n[2]}<br>4. Media: ${n[3]}<br>5. Pengelolaan Kelas: ${n[4]}<br>6. Penilaian: ${n[5]}</p><p><b>Kelebihan:</b> ${document.getElementById('lebih').value}<br><b>Perlu Diperbaiki:</b> ${document.getElementById('kurang').value}<br><b>Kesimpulan:</b> ${document.getElementById('kesimpulan').value}</p><p style="text-align:right">Segoro Tambak, ${tgl}<br><br><br><b>AZIS FARKHAN, S.Pd., M.Pd.</b><br>NIP. 197208251994011001</p><button onclick="window.print()">🖨️ Print Laporan Supervisi</button>`;
-window.scrollTo(0,document.body.scrollHeight);
-}
-</script>
-</body>
-</html>
+const RPM=[["A. Identitas",["Nama Sekolah","Kelas/Semester","Mata Pelajaran","Bab/Topik","Alokasi Waktu"]],
+["B. Identifikasi",["Memuat kesiapan dan karakteristik siswa (pengetahuan awal, minat dan kebutuhan belajar siswa)","Memuat materi yang relevan, kontekstual, dan mendukung pemahaman mendalam","Memuat Dimensi Profil Lulusan yang ingin dicapai","Tujuan Pembelajaran jelas, spesifik, relevan, dan menunjukkan keterkaitan pengetahuan, keterampilan, dan sikap"]],
+["C. Desain Pembelajaran",["Menggunakan strategi aktif, kolaboratif, dan reflektif","Memfasilitasi berpikir kritis, kreatif, dan pemecahan masalah","Mengintegrasikan proyek, eksperimen, diskusi, atau eksplorasi","Memanfaatkan teknologi digital untuk memperkaya materi"]],
+["D. Pengalaman Belajar - Pendahuluan",["Penyiapan fisik dan psikis siswa melalui sapaan dan salam","Penyampaian topik pembelajaran","Penyampaian tujuan/manfaat materi","Pengecekan kesiapan siswa, ice breaking, motivasi, mengaitkan materi sebelumnya"]],
+["D. Pengalaman Belajar - Kegiatan Inti",["Rancangan sesuai kompetensi yang akan dicapai","Aktivitas menumbuhkan partisipasi aktif siswa menyampaikan pendapat","Aktivitas menumbuhkan kebiasaan dan sikap positif","Aktivitas eksplorasi/diskusi/proyek/eksperimen","Aktivitas memahami, mengaplikasikan, dan merefleksikan materi"]],
+["D. Pengalaman Belajar - Penutup",["Siswa menyimpulkan atau merangkum materi","Siswa merefleksi proses dan materi pembelajaran","Tindak lanjut dan arahan kegiatan berikutnya"]],
+["E. Asesmen",["Asesmen formatif dan/atau sumatif yang autentik","Penilaian pengetahuan, keterampilan, dan sikap secara autentik dan holistik","Memuat bentuk/instrumen penilaian"]];
+const KELAS=[["Kegiatan Pendahuluan - Apersepsi dan Motivasi",["Mengkondisikan suasana belajar yang menyenangkan","Mengaitkan materi sebelumnya dengan materi yang akan dipelajari","Menyampaikan tujuan/manfaat materi dalam kehidupan sehari-hari"]],
+["Penyampaian Kompetensi dan Penilaian",["Menyampaikan kompetensi yang akan dicapai","Menyampaikan garis besar kegiatan, lingkup, dan teknik penilaian"]],
+["Kegiatan Inti - Strategi Pembelajaran",["Melaksanakan pembelajaran sesuai kompetensi","Menyajikan materi secara sistematis (mudah ke sulit, konkret ke abstrak)","Menguasai kelas","Menumbuhkan partisipasi aktif peserta didik","Melaksanakan pembelajaran yang kontekstual","Menumbuhkan kebiasaan dan sikap positif"]],
+["Penerapan Pembelajaran Mendalam",["Menerapkan strategi pembelajaran mendalam: kolaboratif, proyek, problem solving","Menyajikan pembelajaran kontekstual dan bermakna","Menyajikan pembelajaran yang menyenangkan","Memberi bimbingan sesuai kebutuhan siswa (scaffolding)"]],
+["Media dan Sumber Belajar",["Terampil menggunakan media dan sumber belajar","Melibatkan peserta didik dalam pemanfaatan media dan sumber belajar"]],
+["Asesmen Pembelajaran",["Melakukan asesmen formatif selama proses pembelajaran","Penilaian proses dan produk secara autentik dan holistik","Penilaian menekankan pemahaman mendalam, kreativitas, dan kolaborasi"]],
+["Pelibatan Peserta Didik",["Menumbuhkan partisipasi aktif melalui interaksi guru, siswa, sumber belajar","Sikap terbuka dan positif terhadap respons peserta didik","Menumbuhkan keceriaan dan antusiasme belajar"]],
+["Penutup",["Membimbing siswa merangkum dan merefleksi materi","Memberikan umpan balik proses dan hasil pembelajaran","Merencanakan kegiatan tindak lanjut","Menyampaikan rencana pembelajaran berikutnya"]];
+let mode='rpm';
+function data(){return mode=='rpm'?RPM:KELAS}
+function maks(){return mode=='rpm'?2:3}
+function pilih(m){mode=m;bRpm.className=m=='rpm'?'':'abu';bKelas.className=m=='rpm'?'abu':'';render()}
+function render(){let h='',n=0;
+data().forEach(g=>{h+='<div class="grup">'+g[0]+'</div>';
+g[1].forEach(t=>{n++;h+='<div class="item">'+n+'. '+t+'<div class="skor">';
+for(let s=(mode=='rpm'?0:1);s<=maks();s++)
+h+='<label><input type="radio" name="i'+n+'" value="'+s+'" onchange="hitung()"> '+s+'</label>';
+h+='</div></div>'})});
+form.innerHTML=h;hitung()}
+function hitung(){let total=0,jml=0;
+document.querySelectorAll('input[type=radio]:checked').forEach(r=>{total+=+r.value});
+data().forEach(g=>jml+=g[1].length);
+let v=jml?total/(jml*maks())*100:0;
+nilai.textContent=v.toFixed(1).replace('.',',');
+predikat.textContent=v>90?'Amat Baik':v>80?'Baik':v>70?'Cukup':v>0?'Kurang':'Belum dinilai';
+return v}
+function simpan(){let d={mode,guru:guru.value,kelas:kelas.value,mapel:mapel.value,topik:topik.value,tgl:tgl.value,nilai:nilai.textContent,predikat:predikat.textContent,catatan:catatan.value,lanjut:lanjut.value};
+let a=JSON.parse(localStorage.getItem('supervisi')||'[]');a.push(d);
+localStorage.setItem('supervisi',JSON.stringify(a));pesan.textContent='✅ Tersimpan di perangkat ini'}
+function cetak(){hitung();let judul=mode=='rpm'?'TELAAH RENCANA PEMBELAJARAN MENDALAM (RPM)':'INSTRUMEN SUPERVISI PELAKSANAAN PEMBELAJARAN';
+let tglIndo=tgl.value?new Date(tgl.value+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+let rows='',n=0;
+data().forEach(g=>{rows+='<tr class="grup2"><td colspan="3">'+g[0]+'</td></tr>';
+g[1].forEach(t=>{n++;let r=document.querySelector('input[name=i'+n+']:checked');
+rows+='<tr><td>'+n+'</td><td>'+t+'</td><td style="text-align:center"><b>'+(r?r.value:'-')+'</b></td></tr>'})});
+cetak.innerHTML='<div class="kop"><h3>PEMERINTAH KABUPATEN SIDOARJO</h3><h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3><h2>SDN SEGOROTAMBAK KECAMATAN SEDATI</h2><p>Jalan Segoro Tambak No. 01 Segoro Tambak, Sedati, Sidoarjo, Jawa Timur</p><p>Telepon: 03199689379 • Email: sdnsegorotambak@gmail.com</p><p>Website: https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/CEC6FBD9-2DF5-E011-BEBA-B35A5A5A6DE0</p></div>'
++'<h3 style="text-align:center">'+judul+'</h3>'
++'<p>Nama Guru: <b>'+guru.value+'</b><br>Kelas/Semester: '+kelas.value+'<br>Mata Pelajaran: '+mapel.value+'<br>Bab/Topik: '+topik.value+'<br>Hari/Tanggal: '+tglIndo+'</p>'
++'<table><tr><th>No</th><th>Aspek yang Diamati</th><th>Skor</th></tr>'+rows+'</table>'
++'<div class="nilai">NILAI AKHIR<br><b>'+nilai.textContent+'</b><br>'+predikat.textContent+'</div>'
++'<p><b>Catatan / Saran Perbaikan:</b><br>'+catatan.value+'</p><p><b>Tindak Lanjut:</b><br>'+lanjut.value+'</p>'
++'<div class="ttd"><div>Segoro Tambak, '+tglIndo+'<br>Kepala Sekolah,<br><br><br><b><u>AZIS FARKHAN, S.Pd</u></b><br>NIP. 197208251994011001</div><div><br>Guru yang Disupervisi,<br><br><br><b><u>'+guru.value+'</u></b></div></div>'
++'<p class="kaki">Dicetak dari SEGOTEC • SDN Segorotambak</p>';
+window.print()}
+tgl.value=new Date().toISOString().slice(0,10);render();
+</script></body></html>
