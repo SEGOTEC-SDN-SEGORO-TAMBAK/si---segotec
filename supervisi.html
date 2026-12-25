@@ -17,8 +17,8 @@ button.abu{background:#cbd5c0;color:#14532d}
 .hasil{background:#14532d;color:#fff;text-align:center;padding:18px;border-radius:14px;margin:18px 0}
 .hasil b{font-size:42px;color:#fde68a}
 .aksi{display:flex;gap:8px}.aksi button{flex:1}
-#cetak{display:none}
-@media print{body{background:#fff;padding:0}.card{display:none}#cetak{display:block;font-family:Arial;color:#000}
+#hasilCetak{display:none}
+@media print{body{background:#fff;padding:0}.card{display:none}#hasilCetak{display:block;font-family:Arial;color:#000}
 .kop{text-align:center;border-bottom:4px double #000;padding-bottom:8px}.kop h2,.kop h3{margin:2px}
 .kop p{margin:2px;font-size:12px} table{width:100%;border-collapse:collapse;font-size:12px}
 th{background:#14532d;color:#fff}th,td{border:1px solid #999;padding:6px;text-align:left}
@@ -56,7 +56,7 @@ tr.grup2 td{background:#e8f5e9;font-weight:bold}.nilai{background:#14532d;color:
 <div class="aksi"><button onclick="simpan()">💾 Simpan</button><button onclick="cetak()">🖨️ Cetak</button></div>
 <p id="pesan" style="text-align:center"></p>
 </div>
-<div id="cetak"></div>
+<div id="hasilCetak"></div>
 <script>
 const RPM=[["A. Identitas",["Nama Sekolah","Kelas/Semester","Mata Pelajaran","Bab/Topik","Alokasi Waktu"]],
 ["B. Identifikasi",["Memuat kesiapan dan karakteristik siswa (pengetahuan awal, minat dan kebutuhan belajar siswa)","Memuat materi yang relevan, kontekstual, dan mendukung pemahaman mendalam","Memuat Dimensi Profil Lulusan yang ingin dicapai","Tujuan Pembelajaran jelas, spesifik, relevan, dan menunjukkan keterkaitan pengetahuan, keterampilan, dan sikap"]],
@@ -100,7 +100,7 @@ let rows='',n=0;
 data().forEach(g=>{rows+='<tr class="grup2"><td colspan="3">'+g[0]+'</td></tr>';
 g[1].forEach(t=>{n++;let r=document.querySelector('input[name=i'+n+']:checked');
 rows+='<tr><td>'+n+'</td><td>'+t+'</td><td style="text-align:center"><b>'+(r?r.value:'-')+'</b></td></tr>'})});
-cetak.innerHTML='<div class="kop"><h3>PEMERINTAH KABUPATEN SIDOARJO</h3><h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3><h2>SDN SEGOROTAMBAK KECAMATAN SEDATI</h2><p>Jalan Segoro Tambak No. 01 Segoro Tambak, Sedati, Sidoarjo, Jawa Timur</p><p>Telepon: 03199689379 • Email: sdnsegorotambak@gmail.com</p><p>Website: https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/CEC6FBD9-2DF5-E011-BEBA-B35A5A5A6DE0</p></div>'
+hasilCetak.innerHTML='<div class="kop"><h3>PEMERINTAH KABUPATEN SIDOARJO</h3><h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3><h2>SDN SEGOROTAMBAK KECAMATAN SEDATI</h2><p>Jalan Segoro Tambak No. 01 Segoro Tambak, Sedati, Sidoarjo, Jawa Timur</p><p>Telepon: 03199689379 • Email: sdnsegorotambak@gmail.com</p><p>Website: https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/CEC6FBD9-2DF5-E011-BEBA-B35A5A5A6DE0</p></div>'
 +'<h3 style="text-align:center">'+judul+'</h3>'
 +'<p>Nama Guru: <b>'+guru.value+'</b><br>Kelas/Semester: '+kelas.value+'<br>Mata Pelajaran: '+mapel.value+'<br>Bab/Topik: '+topik.value+'<br>Hari/Tanggal: '+tglIndo+'</p>'
 +'<table><tr><th>No</th><th>Aspek yang Diamati</th><th>Skor</th></tr>'+rows+'</table>'
