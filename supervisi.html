@@ -28,7 +28,19 @@ tr.grup2 td{background:#e8f5e9;font-weight:bold}.nilai{background:#14532d;color:
 </style></head><body>
 <div class="card">
 <h1>🌿 Supervisi Pembelajaran</h1><p class="sub">Pembelajaran Mendalam • SEGOTEC</p>
-<label>Nama Guru</label><input id="guru" placeholder="Nama guru yang disupervisi">
+<label>Nama Guru</label>
+<select id="guru" onchange="kelas.value=this.selectedOptions[0].dataset.kelas;mapel.value=this.selectedOptions[0].dataset.mapel" style="width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:9px">
+<option value="">-- Pilih Guru --</option>
+<option data-kelas="1 / 1" data-mapel="Tematik">Siti Aminah, S.Pd.SD - Kelas 1</option>
+<option data-kelas="2 / 1" data-mapel="Tematik">Rossa Anjar Devi, S.Pd - Kelas 2</option>
+<option data-kelas="3 / 1" data-mapel="Tematik">Farisah Al-Mirroh, S.Pd - Kelas 3</option>
+<option data-kelas="4 / 1" data-mapel="IPAS">Tio Putra Wibisono - Kelas 4</option>
+<option data-kelas="5 / 1" data-mapel="IPAS">Jazilatul Hikmyah, S.Pd - Kelas 5</option>
+<option data-kelas="6 / 1" data-mapel="IPAS">Irwan Wibisono, S.Pd - Kelas 6</option>
+<option data-kelas="1-6 / 1" data-mapel="PJOK">Wedar Ari Widodo, S.Pd - PJOK</option>
+<option data-kelas="1-6 / 1" data-mapel="PAI">Ahmad Misbahul Ulum, S.Pd.I - PAI</option>
+<option data-kelas="1-6 / 1" data-mapel="PAK">Raden Yusak Perwira A, S.Th - PAK</option>
+</select>
 <label>Kelas / Semester</label><input id="kelas" placeholder="Contoh: 4 / 1">
 <label>Mata Pelajaran</label><input id="mapel">
 <label>Bab / Topik</label><input id="topik">
