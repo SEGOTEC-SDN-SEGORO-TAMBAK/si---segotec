@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap Literasi Per Wali Kelas</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}body{margin:0;background:#fff7ed;color:#222}
+header{background:#9a3412;color:#fff;padding:18px 16px;text-align:center}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9}
+.wrap{max-width:1100px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+label{font-size:13px;font-weight:700}select,input{width:100%;padding:10px;border:1px solid #ccc;border-radius:10px;margin-top:4px}
+button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+.btn{background:#9a3412;color:#fff}.btn2{background:#0ea5e9;color:#fff}.btn3{background:#f59e0b;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #ddd;padding:7px;text-align:center}th{background:#9a3412;color:#fff}td:nth-child(2){text-align:left;font-weight:700}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;background:#ffedd5;font-weight:700}
+.small{font-size:12px;color:#555}
+@media print{header,.hide-print{display:none!important}.wrap{max-width:none;margin:0}.card{box-shadow:none}table{font-size:11px}}
+</style></head>
+<body>
+<header><h1>📚 Rekap Literasi Per Wali Kelas</h1><p>Tinggal pilih kelas dan bulan, data langsung dari Google Sheet</p></header>
+<div class="wrap"><div class="card">
+<div class="row hide-print">
+<div><label>Pilih Kelas</label><select id="kelas"><option value="">Semua Kelas</option></select></div>
+<div><label>Pilih Bulan</label><select id="bulan"><option value="">Semua Bulan</option></select></div>
+<div><label>Cari Nama Anak</label><input id="cari" placeholder="Ketik nama..."></div>
+</div>
+<div class="row hide-print" style="margin-top:12px">
+<button class="btn" onclick="loadData()">🔄 Tampilkan Rekap</button>
+<button class="btn2" onclick="window.print()">🖨️ Print Rekap Kelas</button>
+<button class="btn3" onclick="exportCSV()">⬇️ Download Excel (CSV)</button>
+</div>
+<p class="small" id="info">Memuat data dari Sheet...</p>
+<div id="tabel"></div>
+<p class="small">Rata-rata Hasil dihitung dari semua bacaan anak itu pada kelas dan bulan yang dipilih.</p>
+</div></div>
+<script>
+const SHEET_ID="1KXWeLdmzH5EkliIo7x7sTSgb6CSh-AxDeumNuMvwQJI";
+const URL="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:csv&sheet="+encodeURIComponent("Rekap Literasi");
+let allRows=[];
+function parseCSV(t){let r=[],row=[],cur="",q=false;for(let i=0;i<t.length;i++){let c=t[i];if(c=='"'){if(q&&t[i+1]=='"'){cur+='"';i++}else q=!q}else if(c==','&&!q){row.push(cur);cur=""}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);r.push(row);row=[];cur=""}else cur+=c}if(cur||row.length){row.push(cur);r.push(row)}return r}
+function parseDate(d){let m=new Date(d);if(!isNaN(m))return m;let p=String(d).split(/[\/\-]/);if(p.length>=3)return new Date(p[2],p[0]-1,p[1]);return new Date(NaN)}
+function monthKey(d){let m=parseDate(d);return isNaN(m)?"":m.getFullYear()+"-"+String(m.getMonth()+1).padStart(2,"0")}
+function monthLabel(k){if(!k)return"Semua Bulan";let[y,m]=k.split("-");return new Date(y,m-1,1).toLocaleDateString("id-ID",{month:"long",year:"numeric"})}
+async function loadData(){
+try{let res=await fetch(URL);let txt=await res.text();let data=parseCSV(txt);let head=data[0].map(h=>h.trim().toLowerCase());
+let iT=head.findIndex(h=>h.includes("tanggal")),iK=head.findIndex(h=>h.includes("kelas")),iN=head.findIndex(h=>h.includes("nama")),iJ=head.findIndex(h=>h.includes("judul")),iH=head.findIndex(h=>h.includes("hasil"));
+allRows=data.slice(1).filter(r=>r[iN]&&r[iT]).map(r=>({tanggal:r[iT],kelas:(r[iK]||"").trim(),nama:r[iN].trim(),judul:(r[iJ]||"").trim(),hasil:parseFloat(r[iH])||0}));
+let kelasSet=[...new Set(allRows.map(r=>r.kelas).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+document.getElementById("kelas").innerHTML='<option value="">Semua Kelas</option>'+kelasSet.map(k=>`<option>${k}</option>`).join("");
+let bln=[...new Set(allRows.map(r=>monthKey(r.tanggal)).filter(Boolean))].sort().reverse();
+document.getElementById("bulan").innerHTML='<option value="">Semua Bulan</option>'+bln.map(b=>`<option value="${b}">${monthLabel(b)}</option>`).join("");
+if(bln.length)document.getElementById("bulan").value=bln[0];
+render();
+}catch(e){document.getElementById("info").innerText="Gagal ambil data. Pastikan Sheet sudah Anyone with the link - Viewer. Error: "+e}}
+function render(){
+let k=document.getElementById("kelas").value,b=document.getElementById("bulan").value,q=document.getElementById("cari").value.toLowerCase();
+let fil=allRows.filter(r=>(!b||monthKey(r.tanggal)==b)&&(!k||r.kelas==k)&&(!q||r.nama.toLowerCase().includes(q)));
+let map={};fil.forEach(r=>{let key=r.kelas+"|"+r.nama;if(!map[key])map[key]={nama:r.nama,kelas:r.kelas,bacaan:0,judul:new Set(),total:0,terakhir:r.tanggal};let s=map[key];s.bacaan++;if(r.judul)s.judul.add(r.judul);s.total+=r.hasil;if(parseDate(r.tanggal)>parseDate(s.terakhir))s.terakhir=r.tanggal});
+let list=Object.values(map).sort((a,b)=>a.kelas.localeCompare(b.kelas,undefined,{numeric:true})||a.nama.localeCompare(b.nama));
+document.getElementById("info").innerHTML=`Menampilkan <b>${list.length} anak</b> • Kelas: <b>${k||"Semua"}</b> • Bulan: <b>${monthLabel(b)}</b> • Total bacaan: <b>${fil.length}</b>`;
+let h=`<table><tr><th>No</th><th>Nama Anak</th><th>Kelas</th><th>Jumlah Bacaan</th><th>Judul Berbeda</th><th>Rata-rata Hasil</th><th>Terakhir Membaca</th></tr>`;
+list.forEach((s,i)=>{h+=`<tr><td>${i+1}</td><td>${s.nama}</td><td>${s.kelas}</td><td>${s.bacaan}</td><td>${s.judul.size}</td><td><span class="badge">${Math.round(s.total/s.bacaan)}</span></td><td>${s.terakhir}</td></tr>`});
+h+=`</table>`;if(!list.length)h="<p>Belum ada data untuk pilihan ini.</p>";document.getElementById("tabel").innerHTML=h;
+}
+document.getElementById("kelas").addEventListener("change",render);
+document.getElementById("bulan").addEventListener("change",render);
+document.getElementById("cari").addEventListener("input",render);
+function exportCSV(){let t=document.getElementById("tabel").innerText;let blob=new Blob(["\uFEFF"+t],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rekap-literasi.csv";a.click()}
+loadData();
+</script></body></html>
