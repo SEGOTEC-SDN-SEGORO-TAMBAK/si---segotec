@@ -100,7 +100,7 @@ let rows='',n=0;
 data().forEach(g=>{rows+='<tr class="grup2"><td colspan="3">'+g[0]+'</td></tr>';
 g[1].forEach(t=>{n++;let r=document.querySelector('input[name=i'+n+']:checked');
 rows+='<tr><td>'+n+'</td><td>'+t+'</td><td style="text-align:center"><b>'+(r?r.value:'-')+'</b></td></tr>'})});
-hasilCetak.innerHTML='<div class="kop"><h3>PEMERINTAH KABUPATEN SIDOARJO</h3><h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3><h2>SDN SEGOROTAMBAK KECAMATAN SEDATI</h2><p>Jalan Segoro Tambak No. 01 Segoro Tambak, Sedati, Sidoarjo, Jawa Timur</p><p>Telepon: 03199689379 • Email: sdnsegorotambak@gmail.com</p><p>Website: https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/CEC6FBD9-2DF5-E011-BEBA-B35A5A5A6DE0</p></div>'
+hasilCetak.innerHTML='<div class="kop"><img src="logo-daerah.png" style="float:left;width:75px"><img src="logo-sekolah.jpg" style="float:right;width:75px"><h3>PEMERINTAH KABUPATEN SIDOARJO</h3><h3>DINAS PENDIDIKAN DAN KEBUDAYAAN</h3><h2>SDN SEGOROTAMBAK KECAMATAN SEDATI</h2><p>Jalan Segoro Tambak No. 01 Segoro Tambak, Sedati, Sidoarjo, Jawa Timur</p><p>Telepon: 03199689379 • Email: sdnsegorotambak@gmail.com</p><p>Website: https://sekolah.data.kemendikdasmen.go.id/profil-sekolah/CEC6FBD9-2DF5-E011-BEBA-B35A5A5A6DE0</p></div>'
 +'<h3 style="text-align:center">'+judul+'</h3>'
 +'<p>Nama Guru: <b>'+guru.value+'</b><br>Kelas/Semester: '+kelas.value+'<br>Mata Pelajaran: '+mapel.value+'<br>Bab/Topik: '+topik.value+'<br>Hari/Tanggal: '+tglIndo+'</p>'
 +'<table><tr><th>No</th><th>Aspek yang Diamati</th><th>Skor</th></tr>'+rows+'</table>'
