@@ -13,7 +13,45 @@ th{background:#dbeafe}button{padding:10px 16px;margin:6px;cursor:pointer}
 <button onclick="tambah()">+ Tambah Baris</button>
 <button onclick="window.print()">🖨️ Cetak RKT</button>
 <button onclick="hapus()">🗑️ Hapus Baris Terakhir</button>
-<button onclick="simpan()">💾 Simpan</button>  
+<button onclick="simpan()">💾 Simpan</button>
+<br><select id="ind">
+<option>A.1 Kemampuan Literasi</option>
+<option>A.2 Kemampuan Numerasi</option>
+<option>A.3 Karakter</option>
+<option>D.1 Kualitas Pembelajaran</option>
+<option>D.2 Refleksi Pembelajaran</option>
+<option>D.3 Kepemimpinan Instruksional</option>
+<option>D.4 Iklim Keamanan Satuan Pendidikan</option>
+<option>D.6 Kesetaraan Gender</option>
+<option>D.8 Iklim Kebinekaan</option>
+<option>D.10 Iklim Inklusivitas</option>
+<option>E.1 Partisipasi Warga</option>
+<option>E.2 Mutu Pendidikan</option>
+<option>E.5 Program Satuan Pendidikan</option>
+</select>
+<select id="akar">
+<option>A.1.1 Kompetensi Membaca Teks Informasi</option>
+<option>A.1.2 Kompetensi Membaca Teks Sastra</option>
+<option>A.2.1 Domain Bilangan</option>
+<option>A.2.3 Domain Geometri</option>
+<option>A.2.4 Domain Data dan Ketidakpastian</option>
+<option>D.1.1 Manajemen Kelas</option>
+<option>D.1.2 Dukungan Psikologis</option>
+<option>D.1.3 Metode Pembelajaran</option>
+<option>D.2.1 Belajar Tentang Pembelajaran</option>
+<option>D.2.2 Refleksi Atas Praktik Mengajar</option>
+<option>D.3.1 Visi Misi</option>
+<option>D.3.2 Pengelolaan Kurikulum</option>
+<option>D.3.3 Dukungan Refleksi Guru</option>
+<option>D.4.3 Pemahaman Perundungan</option>
+<option>D.4.6 Keamanan dari Hukuman Fisik</option>
+<option>D.8.1 Toleransi Agama dan Budaya</option>
+<option>D.8.3 Toleransi dan Kesetaraan Murid</option>
+<option>D.10.1 Layanan Disabilitas</option>
+<option>E.1.1 Partisipasi Orang Tua</option>
+<option>E.5.1 Program Anti Perundungan</option>
+</select>
+<button onclick="prioritas()">➕ Tambah Prioritas Ini</button>  
 <table id="tabel"><thead><tr>
 <th>No</th><th>Identifikasi</th><th>Akar Masalah</th><th>Kegiatan Benahi</th>
 <th>Penjelasan Implementasi</th><th>Berbiaya?</th><th>Nama SNP</th>
@@ -41,6 +79,12 @@ d.forEach(function(x){var td=document.createElement('td');td.contentEditable=tru
 document.querySelector('tbody').appendChild(tr);}
 data.forEach(baris);
 function tambah(){baris(["","","","","","Ya","","","","BOSP"]);}
+function prioritas(){
+var n=prompt('Nomor prioritas berikutnya?','8');
+baris([n,document.getElementById('ind').value,document.getElementById('akar').value,"","","Ya","","","","BOSP"]);
+baris(["","","","","","Tidak","","-","",""]);
+simpan();
+}
 function hapus(){var t=document.querySelector('tbody');if(t.lastChild)t.removeChild(t.lastChild);simpan();}
 function simpan(){localStorage.setItem('rkt',document.querySelector('tbody').innerHTML);alert('Tersimpan');}
 var lama=localStorage.getItem('rkt');
