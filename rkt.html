@@ -12,6 +12,8 @@ th{background:#dbeafe}button{padding:10px 16px;margin:6px;cursor:pointer}
 <p>Nama Satuan: SDN SEGOROTAMBAK<br>NPSN: 20501433</p>
 <button onclick="tambah()">+ Tambah Baris</button>
 <button onclick="window.print()">🖨️ Cetak RKT</button>
+<button onclick="hapus()">🗑️ Hapus Baris Terakhir</button>
+<button onclick="simpan()">💾 Simpan</button>  
 <table id="tabel"><thead><tr>
 <th>No</th><th>Identifikasi</th><th>Akar Masalah</th><th>Kegiatan Benahi</th>
 <th>Penjelasan Implementasi</th><th>Berbiaya?</th><th>Nama SNP</th>
@@ -39,4 +41,8 @@ d.forEach(function(x){var td=document.createElement('td');td.contentEditable=tru
 document.querySelector('tbody').appendChild(tr);}
 data.forEach(baris);
 function tambah(){baris(["","","","","","Ya","","","","BOSP"]);}
+function hapus(){var t=document.querySelector('tbody');if(t.lastChild)t.removeChild(t.lastChild);simpan();}
+function simpan(){localStorage.setItem('rkt',document.querySelector('tbody').innerHTML);alert('Tersimpan');}
+var lama=localStorage.getItem('rkt');
+if(lama){document.querySelector('tbody').innerHTML=lama;}  
 </script></body></html>
