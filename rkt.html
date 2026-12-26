@@ -79,10 +79,35 @@ d.forEach(function(x){var td=document.createElement('td');td.contentEditable=tru
 document.querySelector('tbody').appendChild(tr);}
 data.forEach(baris);
 function tambah(){baris(["","","","","","Ya","","","","BOSP"]);}
+var simantap={
+"A.1.1":["Kemampuan memahami teks informasi berkaitan erat dengan literasi murid","Standar Isi","02.02.01","Kegiatan pemberdayaan perpustakaan pengembangan minat baca","Gerakan Literasi Membaca Teks Informasi"],
+"A.1.2":["Kemampuan memahami teks sastra berkaitan erat dengan literasi murid","Standar Isi","02.02.01","Kegiatan pemberdayaan perpustakaan pengembangan minat baca","Gerakan Literasi Membaca Teks Sastra"],
+"A.2.1":["Kemampuan memahami bilangan berkaitan erat dengan numerasi murid","Standar Proses","03.03.02","Pengembangan Kegiatan Literasi dan Numerasi","Permainan Numerasi tentang Bilangan"],
+"A.2.3":["Kemampuan memahami geometri berkaitan erat dengan numerasi murid","Standar Proses","03.03.02","Pengembangan Kegiatan Literasi dan Numerasi","Permainan Geometri di Kelas"],
+"A.2.4":["Kemampuan memahami data dan ketidakpastian berkaitan erat dengan numerasi murid","Standar Proses","03.03.02","Pengembangan Kegiatan Literasi dan Numerasi","Proyek Bilangan dan Data"],
+"D.1.1":["Pengelolaan kelas mendukung pembelajaran serta penghargaan dan sanksi","Standar PTK","04.06.23","Peningkatan Kompetensi Guru memahami Kurikulum","Pembuatan Papan Ekspresi hasil kesepakatan"],
+"D.1.2":["Praktik pembelajaran memenuhi kebutuhan psikologis murid","Standar Proses","03.03.13","Konsultasi peningkatan mutu pendidikan (Konsultan dan Psikolog)","Membuat Kesepakatan Kelas"],
+"D.1.3":["Praktik pembelajaran interaktif sesuai tujuan dan karakteristik murid","Standar Proses","03.03.01","Penyusunan Silabus / Tujuan Pembelajaran","Perencanaan Pembelajaran Interaktif dan Mendalam"],
+"D.2.1":["Aktivitas belajar guru meningkatkan pengetahuan dan keterampilan","Standar PTK","04.06.01","Pelaksanaan kegiatan komunitas belajar","Optimalisasi Kegiatan Hari Belajar Guru"],
+"D.2.2":["Perbaikan pembelajaran berdasarkan refleksi guru","Standar Proses","03.04.01","Pelaksanaan supervisi pembelajaran","Diskusi Reflektif dengan sesama Guru"],
+"D.3.1":["Perumusan dan penerapan visi misi sekolah","Standar Pengelolaan","06.05.01","Penyusunan perencanaan program satuan pendidikan","Sosialisasi Visi Misi Tujuan Sekolah"],
+"D.3.2":["Peningkatan kemampuan kepala sekolah mengembangkan kurikulum","Standar Isi","02.03.01","Penyusunan Kurikulum","Optimalisasi Komunitas Belajar dan Ruang GTK"],
+"D.3.3":["Dukungan kepada guru untuk refleksi pembelajaran","Standar PTK","04.06.11","Peningkatan Kompetensi Guru keterlibatan orang tua","Pembiasaan Refleksi dalam Rapat Rutin"],
+"D.4.3":["Pemahaman dan sikap terhadap perundungan","Standar Proses","03.03.11","Penerapan Program Pencegahan Perundungan","Sosialisasi Pemahaman Perundungan ke Warga Sekolah"],
+"D.4.6":["Peningkatan kapasitas mencegah hukuman fisik","Standar Proses","03.01.03","Pelaksanaan kegiatan orientasi murid baru","Penyusunan Tata Tertib menghindari Hukuman Fisik"],
+"D.8.1":["Sikap dan perilaku toleransi agama dan budaya","Standar Proses","03.03.04","Pengembangan pembelajaran berbasis projek","Pembiasaan IMTAQ secara Rutin"],
+"D.8.3":["Peningkatan kemampuan toleransi dan kesetaraan murid","Standar Proses","03.03.08","Program Pembinaan Kesiswaan dan Kepemimpinan Siswa","Penyusunan RPP mengakomodasi Keragaman"],
+"D.10.1":["Layanan sesuai untuk anak disabilitas","Standar PTK","04.06.46","Peningkatan Kompetensi Guru sikap inklusif dan toleran","Penyusunan Rencana Pembelajaran melibatkan semua Murid"],
+"E.1.1":["Program peningkatan partisipasi aktif orang tua","Standar PTK","03.03.15","Pengembangan kegiatan pelibatan orang tua","Pembentukan Forum Komunikasi Sekolah dan Orang Tua"],
+"E.5.1":["Program dan kebijakan tentang perundungan","Standar Proses","03.03.11","Penerapan Program Pencegahan Perundungan","Penyusunan SOP Pencegahan Kekerasan"]
+};
 function prioritas(){
 var n=prompt('Nomor prioritas berikutnya?','8');
-baris([n,document.getElementById('ind').value,document.getElementById('akar').value,"","","Ya","","","","BOSP"]);
-baris(["","","","","","Tidak","","-","",""]);
+var akar=document.getElementById('akar').value;
+var kode=akar.split(' ')[0];
+var s=simantap[kode]||["","","","",""];
+baris([n,document.getElementById('ind').value,akar,s[0],"","Ya",s[1],s[2],s[3],"BOSP"]);
+baris(["","","","","","Tidak","","-",s[4]+" (SI MANTAP)",""]);
 simpan();
 }
 function hapus(){var t=document.querySelector('tbody');if(t.lastChild)t.removeChild(t.lastChild);simpan();}
