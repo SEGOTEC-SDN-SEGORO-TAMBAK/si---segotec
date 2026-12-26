@@ -1,1 +1,42 @@
-
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+<title>RKT SDN Segoro Tambak</title>
+<style>
+body{font-family:Arial,sans-serif;margin:16px}
+h2{text-align:center}table{border-collapse:collapse;width:100%;font-size:11px}
+th,td{border:1px solid #333;padding:5px;vertical-align:top}
+th{background:#dbeafe}button{padding:10px 16px;margin:6px;cursor:pointer}
+@media print{button{display:none}@page{size:landscape;margin:8mm}body{margin:0}}
+</style></head><body>
+<script>var p=prompt('Masukkan PIN Bendahara');if(p!=='2468'){alert('PIN salah');location.href='index.html';}</script>
+<h2>LEMBAR RENCANA KERJA TAHUNAN (RKT)</h2>
+<p>Nama Satuan: SDN SEGOROTAMBAK<br>NPSN: 20501433</p>
+<button onclick="tambah()">+ Tambah Baris</button>
+<button onclick="window.print()">🖨️ Cetak RKT</button>
+<table id="tabel"><thead><tr>
+<th>No</th><th>Identifikasi</th><th>Akar Masalah</th><th>Kegiatan Benahi</th>
+<th>Penjelasan Implementasi</th><th>Berbiaya?</th><th>Nama SNP</th>
+<th>Kode ARKAS</th><th>Kegiatan ARKAS/NON</th><th>Sumber Dana</th>
+</tr></thead><tbody></tbody></table>
+<script>
+var data=[
+["1","A.1 Kemampuan Literasi","A.1.2 Kompetensi Membaca Teks Sastra","Kemampuan memahami teks sastra berkaitan erat dengan literasi murid","Pengadaan buku bacaan nonfiksi dan ensiklopedia sederhana","Ya","Standar Sarpras","05.02.02","Pengadaan buku/koleksi perpustakaan","BOSP"],
+["","","","","Langganan koran dan majalah","Ya","Standar Pembiayaan","07.12.02","Pengadaan koran dan majalah","BOSP"],
+["","","","","Program literasi perpustakaan seminggu sekali bergiliran tiap kelas","Tidak","","-","Kunjungan ke Perpustakaan secara terjadwal (SI MANTAP)",""],
+["2","A.1 Kemampuan Literasi","D.1.2 Dukungan Psikologis","Pembelajaran yang mendukung kenyamanan psikologis murid","Pengadaan rak buku pojok baca kelas","Ya","Standar Sarpras","05.08.04","Pengadaan bahan dan media pembelajaran literasi","BOSDA"],
+["","","","","Pemberian reward pengelolaan kelas","Tidak","","-","Pemberian Reward Pengelolaan Kelas (SI MANTAP)",""],
+["3","A.2 Kemampuan Numerasi","A.2.4 Data dan Ketidakpastian","Kemampuan memahami data berkaitan erat dengan numerasi murid","Pengadaan alat peraga dan papan mading","Ya","Standar Sarpras","05.05.01","Penyediaan atau pembuatan media pembelajaran","BOSREG"],
+["","","","","Pembuatan Papan Ekspresi hasil kesepakatan","Tidak","","-","Pembuatan Papan Ekspresi (SI MANTAP)",""],
+["4","A.2 Kemampuan Numerasi","A.1.2 Kompetensi Membaca Teks Sastra","Aktivitas belajar pendidik meningkatkan kompetensi murid","Workshop peningkatan kompetensi guru","Ya","Standar PTK","04.06.22","Peningkatan Kompetensi Guru memahami konten pembelajaran","BOSP"],
+["","","","","Membuat jadwal kunjungan perpustakaan","Tidak","","-","Kegiatan pemberdayaan perpustakaan minat baca",""],
+["5","D.4 Iklim Keamanan","D.4.6 Keamanan dari Hukuman Fisik","Peningkatan kapasitas mencegah hukuman fisik","Mengundang narasumber Polsek","Ya","Standar Proses","03.01.03","Pelaksanaan kegiatan orientasi murid baru","BOSP"],
+["","","","","Menyusun tata tertib sekolah","Tidak","Standar Pengelolaan","-","Penyusunan Tata Tertib menghindari Hukuman Fisik (SI MANTAP)",""],
+["6","D.4 Iklim Keamanan","D.8.3 Toleransi dan Kesetaraan Murid","Peningkatan kemampuan toleransi dan kesetaraan","Workshop toleransi/kesetaraan/moderasi beragama","Ya","Standar Proses","03.03.15","Peningkatan Kompetensi Guru toleransi beragama dan budaya","BOSP"],
+["","","","","Penyusunan RPP mengakomodasi keragaman","Tidak","","-","Penyusunan RPP Keragaman Agama dan Budaya (SI MANTAP)",""],
+["7","D.1 Kualitas Pembelajaran","D.1.2 Dukungan Psikologis","Praktik pembelajaran memenuhi kebutuhan psikologis murid","Pelatihan memahami karakteristik dan cara belajar murid","Ya","Standar PTK","04.06.22","Peningkatan kompetensi pendidik karakteristik murid","BOSP"]
+];
+function baris(d){var tr=document.createElement('tr');
+d.forEach(function(x){var td=document.createElement('td');td.contentEditable=true;td.innerText=x;tr.appendChild(td);});
+document.querySelector('tbody').appendChild(tr);}
+data.forEach(baris);
+function tambah(){baris(["","","","","","Ya","","","","BOSP"]);}
+</script></body></html>
