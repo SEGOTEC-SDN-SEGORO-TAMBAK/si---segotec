@@ -623,15 +623,15 @@ const DATA4={
 ["Kata Alif Lam Syamsiyah: (Pilih 2)",["اَلشَّمْسُ","اَلْقَمَرُ","اَلنُّورُ","اَلْبَابُ"],[0,2]],
 ["Ciri Alif Lam Syamsiyah: (Pilih 2)",["Lam tidak dibaca","Huruf sesudahnya bertasydid","Lam dibaca jelas","Berharakat sukun"],[0,1]],
 ["Perbedaan Qamariyah dan Syamsiyah yang BENAR: (Pilih 2)",["Qamariyah lam-nya dibaca jelas","Syamsiyah lam-nya tidak dibaca","Keduanya lam-nya jelas","Keduanya bertasydid"],[0,1]],
-["Huruf Alif Lam Qamariyah: (Pilih 2)",["Ba (ب)","Jim (ج)","Sin (س)","Syin (ش)"],[0,1]]] ke pasar"],[0,1]]]
+["Huruf Alif Lam Qamariyah: (Pilih 2)",["Ba (ب)","Jim (ج)","Sin (س)","Syin (ش)"],[0,1]]] 
 };
 const SISWA4=["ALFATIH ZAFRAN PRATAMA","ARJUNA ARIF SETIAWAN","AVRIZAL DWI MAULANA AKBAR","BILQIS DWI INARA","GIOVANI FELICIA SIMATUPANG","KIREI SYAHIRA MALAIKA","MOCHAMMAD AKHNAF UBAIDILLAH","MUHAMMAD ABIL SAPUTRA","MUHAMMAD ABIZAR HAKIKI AL FATIH","MUHAMMAD NABIL ALFI","MURNI PUSPITA SARI","SHAQUEENA ARETHA MULIA"];function isiMapel(){sel.innerHTML='';Object.keys(DATA_AKTIF).forEach(m=>{let o=document.createElement('option');o.value=m;o.text=m+' ('+DATA_AKTIF[m].length+' soal)';sel.add(o)})}
 function gantiKelas(){
  let k=document.getElementById('kelas').value;
- DATA_AKTIF={'1':DATA,'2':DATA2,'3':DATA3}[k];
+ DATA_AKTIF={'1':DATA,'2':DATA2,'3':DATA3,'4':DATA4}[k];
  isiMapel();
  let ns=document.getElementById('nama');ns.innerHTML='<option value="">-- Pilih Nama --</option>';
- ({'1':SISWA1,'2':SISWA2,'3':SISWA3}[k]).forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;ns.add(o)});
+ ({'1':SISWA1,'2':SISWA2,'3':SISWA3,'4':SISWA4}[k]).forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;ns.add(o)});
 }
  let sel=document.getElementById('mapel');
 isiMapel();
