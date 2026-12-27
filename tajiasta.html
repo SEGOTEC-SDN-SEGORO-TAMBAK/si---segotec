@@ -10,7 +10,7 @@
 <p>Tempat Ujian Anak Segoro Tambak</p>
 <div id="timer">⏰ 30:00</div>
 <div class="card" id="awal">
-<label>Pilih Kelas</label><select id="kelas" onchange="gantiKelas()"><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option></select>
+<label>Pilih Kelas</label><select id="kelas" onchange="gantiKelas()"><option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option><option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option></select>
 <label>Nama Anak</label><select id="nama"><option value="">-- Pilih Nama --</option></select>
 <script>
 const SISWA1=["AHMAD ATTA HAFIZ ALFARIDZI","AHMAD DAYLAN ARYANSHA","AMAR JIBRIL SANTOSO","AMELIA PUTRI RAHMANDANI","ARSENIO ADITYA PUTRA","AZRIL HAIKAL ALINDRA","CALVIN CHRISTIAN SANTOSO","CHRISTIAN JEZEN SALINGGAN","GADIS CANTIKA PUTRI ARMEYTA","JANNISA ATHIRA ARUNA","MEYRISA INDAH SAFITRI","MOCH FAHMI IBRAHIM","MUHAMMAD ALDEVARO SAKHA PRAMUDANA","MUHAMMAD ALFAN GHOZALI","MUHAMMAD ALFIN GHOZALI","MUHAMMAD BINTANG PAMUNGKAS","MUHAMMAD MUD'HAR SYABIL AR-RAFIQ","MUHAMMAD NUR FAIZAR SHAQUILLE","PUTRI AYU DEWI SAMUDRA BAYANGKARA","RAHMAD AFANDI","TALITA ABIDAH RAMADHANI","YASMIN ATHIRA AL MUSTOFA","ZAKI MAULANA YUSUF"];
@@ -1090,10 +1090,10 @@ const DATA6={
 };
  const SISWA6=["AHMAD SYAUQI HABIBULLAH","AKBAR RAGIL PRASTYO","HAFIZA ILMAN NAFI'A","LINDA MUSLIYAH","MOCHAMAD YUAN RIZKY RAMADHANI","MUHAMMAD ALBIANO PENANGSANG","RAFAEL SALINGGAN","RAHMA AYU FEBRIANI","WULAN SEPTIANA RAHMAWATI","ZIVILIA ISROTUL AISYAH"];
  let k=document.getElementById('kelas').value;
- DATA_AKTIF={'1':DATA,'2':DATA2,'3':DATA3,'4':DATA4,'5':DATA5}[k];
+ DATA_AKTIF={'1':DATA,'2':DATA2,'3':DATA3,'4':DATA4,'5':DATA5,'6':DATA6}[k];
  isiMapel();
  let ns=document.getElementById('nama');ns.innerHTML='<option value="">-- Pilih Nama --</option>';
- ({'1':SISWA1,'2':SISWA2,'3':SISWA3,'4':SISWA4,'5':SISWA5}[k]).forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;ns.add(o)});
+ ({'1':SISWA1,'2':SISWA2,'3':SISWA3,'4':SISWA4,'5':SISWA5,'6':SISWA6}[k]).forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;ns.add(o)});
 }
  let sel=document.getElementById('mapel');
 isiMapel();
