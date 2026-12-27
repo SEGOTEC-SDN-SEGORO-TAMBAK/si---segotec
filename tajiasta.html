@@ -12,7 +12,11 @@
 <div id="timer">⏰ 30:00</div>
 <div class="card" id="awal">
 <h3>🗄️ Lemari Kelas 1</h3>
-<label>Nama Anak</label><input id="nama" placeholder="Tulis nama anak">
+<label>Nama Anak</label><select id="nama"><option value="">-- Pilih Nama --</option></select>
+<script>
+const SISWA1=["AHMAD ATTA HAFIZ ALFARIDZI","AHMAD DAYLAN ARYANSHA","AMAR JIBRIL SANTOSO","AMELIA PUTRI RAHMANDANI","ARSENIO ADITYA PUTRA","AZRIL HAIKAL ALINDRA","CALVIN CHRISTIAN SANTOSO","CHRISTIAN JEZEN SALINGGAN","GADIS CANTIKA PUTRI ARMEYTA","JANNISA ATHIRA ARUNA","MEYRISA INDAH SAFITRI","MOCH FAHMI IBRAHIM","MUHAMMAD ALDEVARO SAKHA PRAMUDANA","MUHAMMAD ALFAN GHOZALI","MUHAMMAD ALFIN GHOZALI","MUHAMMAD BINTANG PAMUNGKAS","MUHAMMAD MUD'HAR SYABIL AR-RAFIQ","MUHAMMAD NUR FAIZAR SHAQUILLE","PUTRI AYU DEWI SAMUDRA BAYANGKARA","RAHMAD AFANDI","TALITA ABIDAH RAMADHANI","YASMIN ATHIRA AL MUSTOFA","ZAKI MAULANA YUSUF"];
+SISWA1.forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;document.getElementById('nama').add(o)});
+</script>
 <label>Pilih Mapel</label><select id="mapel"></select>
 <label>Pilih Latihan</label><select id="latihan"><option value="1">Latihan 1</option></select>
 <label>Waktu Pengerjaan</label>
