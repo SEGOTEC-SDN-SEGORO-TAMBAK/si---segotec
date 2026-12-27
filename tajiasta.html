@@ -1101,6 +1101,8 @@ let soal=[],sisa=0,interval=null,mapelAktif='';
 function mulai(){
  let nama=document.getElementById('nama').value.trim();
  if(!nama){alert('Isi nama anak dulu ya');return}
+ let pw={'1':'satu123','2':'dua123','3':'tiga123','4':'empat123','5':'lima123','6':'enam123'}[document.getElementById('kelas').value];
+if(prompt('Masukkan password kelasnya')!==pw){alert('Password salah, coba lagi ya');return}
  mapelAktif=sel.value;soal=DATA_AKTIF[mapelAktif];
  document.getElementById('awal').style.display='none';
  let h='<div class="card"><h3>🗄️ Kelas '+document.getElementById('kelas').value+' — '+mapelAktif+' — Latihan 1</h3></div>';
