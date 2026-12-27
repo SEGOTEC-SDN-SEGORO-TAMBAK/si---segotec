@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAJI ASTA - SDN Segorotambak</title>
+<style>body{font-family:Arial;background:#eef6ff;padding:15px;max-width:820px;margin:auto}h1{color:#1d4ed8}select,input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px;font-size:16px}.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px #0001;margin-top:12px}.soal{font-size:18px}.pil label{display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:17px}.pil input{width:auto;margin-right:8px}#timer{position:sticky;top:0;background:#dc2626;color:#fff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;font-size:20px;display:none}a{color:#2563eb}.emoji{font-size:64px;text-align:center}</style></head>
+<body>
+<a href="index.html">← Kembali ke Rumah SEGOTEC</a>
+<h1>🏆 TAJI ASTA</h1>
+<p>Tempat Ujian Anak Segoro Tambak</p>
+<div id="timer">⏰ 30:00</div>
+
+<div class="card" id="awal">
+<h3>🗄️ Lemari Kelas 1</h3>
+<p><b>Laci: Bahasa Indonesia</b> — ASAS 1 (Latihan)<br>10 soal pilihan ganda</p>
+<label>Nama Anak</label><input id="nama" placeholder="Tulis nama anak">
+<label>Waktu Pengerjaan</label>
+<select id="menit"><option value="15">15 menit</option><option value="30" selected>30 menit</option><option value="60">60 menit</option></select>
+<button onclick="mulai()">▶️ Mulai Ujian</button>
+<button onclick="rekap()" style="background:#16a34a">🔐 Rekap Nilai (Wali Kelas)</button>
+<div id="hasilRekap"></div>
+</div>
+
+<div id="ujian"></div>
+<div class="card" id="selesai" style="display:none"></div>
+
+<script>
+const PG=[
+{q:"Perhatikan gambar berikut! Huruf awal kata pada gambar tersebut adalah ....",e:"📚",o:["a","b","c"],k:1},
+{q:"Penulisan nama orang yang benar di bawah ini adalah ....",o:["siti aminah","Siti aminah","Siti Aminah"],k:2},
+{q:"Suku kata awal pada kata 'baju' dibaca ....",o:["ba","ju","aj"],k:0},
+{q:"Bacalah cerita Kancil dan Buaya. Kancil ingin menyeberangi sungai, ia meminta buaya berbaris agar mudah dihitung, lalu melompat di atas punggung buaya. Hewan yang cerdik adalah ....",o:["Buaya","Harimau","Kancil"],k:2},
+{q:"Jika teman meminta maaf karena mematahkan pensilmu, kamu sebaiknya mengucapkan ....",o:["Jangan berteman denganku","Iya, tidak apa-apa","Aku akan memarahimu"],k:1}];
+const PGK=[
+{q:"Pilihlah 2 benda yang namanya berawalan huruf 'B'!",o:["Buku","Meja","Baju","Kursi"],k:[0,2]},
+{q:"Pilihlah 2 hewan yang berkembang biak dengan bertelur!",o:["Ayam","Kucing","Bebek","Sapi"],k:[0,2]},
+{q:"Pilihlah 2 kalimat yang menggunakan tanda titik dengan benar!",o:["Budi pergi ke sekolah.","kapan kamu pulang.","Ibu membeli sayur di pasar.","tolong ambilkan buku itu"],k:[0,2]},
+{q:"Pilihlah 2 kata yang termasuk nama anggota tubuh!",o:["Telinga","Sepatu","Hidung","Topi"],k:[0,2]},
+{q:"Cerita Semut dan Belalang: Semut rajin mengumpulkan makanan dan menolong Belalang. Pesan baiknya adalah .... (Pilih 2)",o:["Kita harus rajin bekerja.","Kita boleh bermalas-malasan.","Suka menolong sesama.","Mengejek teman yang kesulitan."],k:[0,2]}];
+let sisa=0,interval=null;
+function mulai(){
+ let nama=document.getElementById('nama').value.trim();
+ if(!nama){alert('Isi nama anak dulu ya');return}
+ document.getElementById('awal').style.display='none';
+ let h='';
+ PG.forEach((s,i)=>{h+=`<div class="card"><p class="soal"><b>${i+1}.</b> ${s.q}</p>${s.e?`<div class="emoji">${s.e}</div>`:''}<div class="pil">`+s.o.map((o,j)=>`<label><input type="radio" name="pg${i}" value="${j}">${'ABC'[j]}. ${o}</label>`).join('')+'</div></div>'});
+ PGK.forEach((s,i)=>{h+=`<div class="card"><p class="soal"><b>${i+6}.</b> ${s.q}</p><div class="pil">`+s.o.map((o,j)=>`<label><input type="checkbox" name="pgk${i}" value="${j}">${o}</label>`).join('')+'</div></div>'});
+ h+='<button onclick="kumpul()">✅ Kumpulkan Jawaban</button>';
+ document.getElementById('ujian').innerHTML=h;
+ sisa=document.getElementById('menit').value*60;
+ let t=document.getElementById('timer');t.style.display='block';
+ interval=setInterval(()=>{sisa--;let m=Math.floor(sisa/60),d=sisa%60;t.innerText='⏰ '+m+':'+String(d).padStart(2,'0');if(sisa<=0){clearInterval(interval);alert('Waktu habis!');kumpul()}},1000);
+ window.scrollTo(0,0);
+}
+function kumpul(){
+ clearInterval(interval);document.getElementById('timer').style.display='none';
+ let benar=0;
+ PG.forEach((s,i)=>{let p=document.querySelector(`input[name=pg${i}]:checked`);if(p&&+p.value===s.k)benar++});
+ PGK.forEach((s,i)=>{let p=[...document.querySelectorAll(`input[name=pgk${i}]:checked`)].map(e=>+e.value);if(p.length===2&&s.k.every(k=>p.includes(k)))benar++});
+ let nama=document.getElementById('nama').value.trim();
+ let nilai=benar*10;
+ let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
+ data.push({nama:nama,kelas:1,mapel:'Bahasa Indonesia',benar:benar,nilai:nilai,tgl:new Date().toLocaleString('id-ID')});
+ localStorage.setItem('taji_rekap',JSON.stringify(data));
+ document.getElementById('ujian').innerHTML='';
+ let s=document.getElementById('selesai');s.style.display='block';
+ s.innerHTML=`<h2>🎉 Selesai, ${nama}!</h2><p style="font-size:22px">Benar <b>${benar} dari 10</b> soal<br>Nilai: <b>${nilai}</b></p><button onclick="location.reload()">Kembali</button>`;
+ window.scrollTo(0,0);
+}
+function rekap(){
+ let p=prompt('Password Wali Kelas:');
+ if(p!=='segoro1'){alert('Password salah');return}
+ let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
+ if(!data.length){document.getElementById('hasilRekap').innerHTML='<p>Belum ada nilai.</p>';return}
+ document.getElementById('hasilRekap').innerHTML='<h3>Rekap Nilai Kelas 1</h3>'+data.map(d=>`<p><b>${d.nama}</b> — ${d.mapel}<br>Benar ${d.benar}/10, Nilai ${d.nilai}<br><small>${d.tgl}</small></p><hr>`).join('')+'<button onclick="window.print()" style="background:#16a34a">🖨️ Print Rekap</button>';
+}
+</script>
+</body></html>
