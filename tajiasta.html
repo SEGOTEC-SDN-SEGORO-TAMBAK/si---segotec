@@ -2,74 +2,183 @@
 <html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TAJI ASTA - SDN Segorotambak</title>
-<style>body{font-family:Arial;background:#eef6ff;padding:15px;max-width:820px;margin:auto}h1{color:#1d4ed8}select,input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px;font-size:16px}.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px #0001;margin-top:12px}.soal{font-size:18px}.pil label{display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:17px}.pil input{width:auto;margin-right:8px}#timer{position:sticky;top:0;background:#dc2626;color:#fff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;font-size:20px;display:none}a{color:#2563eb}.emoji{font-size:64px;text-align:center}@media print{
- body>*{display:none}
- #awal{display:block;box-shadow:none}
- #awal>*{display:none}
- #hasilRekap{display:block}
- #hasilRekap button{display:none}
-}</style></head>
+<style>body{font-family:Arial;background:#eef6ff;padding:15px;max-width:820px;margin:auto}h1{color:#1d4ed8}select,input{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px;font-size:16px}.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 8px #0001;margin-top:12px}.soal{font-size:18px}.pil label{display:block;padding:10px;border:1px solid #ddd;border-radius:8px;margin:6px 0;font-size:17px}.pil input{width:auto;margin-right:8px}#timer{position:sticky;top:0;background:#dc2626;color:#fff;padding:10px;border-radius:8px;text-align:center;font-weight:bold;font-size:20px;display:none}a{color:#2563eb}
+@media print{body>*{display:none}#awal{display:block;box-shadow:none}#awal>*{display:none}#hasilRekap{display:block}#hasilRekap button{display:none}}
+</style></head>
 <body>
 <a href="index.html">← Kembali ke Rumah SEGOTEC</a>
 <h1>🏆 TAJI ASTA</h1>
 <p>Tempat Ujian Anak Segoro Tambak</p>
 <div id="timer">⏰ 30:00</div>
-
 <div class="card" id="awal">
 <h3>🗄️ Lemari Kelas 1</h3>
-<p><b>Laci: Bahasa Indonesia</b> — ASAS 1 (Latihan)<br>10 soal pilihan ganda</p>
 <label>Nama Anak</label><input id="nama" placeholder="Tulis nama anak">
+<label>Pilih Mapel</label><select id="mapel"></select>
+<label>Pilih Latihan</label><select id="latihan"><option value="1">Latihan 1</option></select>
 <label>Waktu Pengerjaan</label>
 <select id="menit"><option value="15">15 menit</option><option value="30" selected>30 menit</option><option value="60">60 menit</option></select>
 <button onclick="mulai()">▶️ Mulai Ujian</button>
 <button onclick="rekap()" style="background:#16a34a">🔐 Rekap Nilai (Wali Kelas)</button>
 <div id="hasilRekap"></div>
 </div>
-
 <div id="ujian"></div>
 <div class="card" id="selesai" style="display:none"></div>
-
 <script>
-const PG=[
-{q:"Perhatikan gambar berikut! Huruf awal kata pada gambar tersebut adalah ....",e:"📚",o:["a","b","c"],k:1},
-{q:"Penulisan nama orang yang benar di bawah ini adalah ....",o:["siti aminah","Siti aminah","Siti Aminah"],k:2},
-{q:"Suku kata awal pada kata 'baju' dibaca ....",o:["ba","ju","aj"],k:0},
-{q:"Bacalah cerita Kancil dan Buaya. Kancil ingin menyeberangi sungai, ia meminta buaya berbaris agar mudah dihitung, lalu melompat di atas punggung buaya. Hewan yang cerdik adalah ....",o:["Buaya","Harimau","Kancil"],k:2},
-{q:"Jika teman meminta maaf karena mematahkan pensilmu, kamu sebaiknya mengucapkan ....",o:["Jangan berteman denganku","Iya, tidak apa-apa","Aku akan memarahimu"],k:1}];
-const PGK=[
-{q:"Pilihlah 2 benda yang namanya berawalan huruf 'B'!",o:["Buku","Meja","Baju","Kursi"],k:[0,2]},
-{q:"Pilihlah 2 hewan yang berkembang biak dengan bertelur!",o:["Ayam","Kucing","Bebek","Sapi"],k:[0,2]},
-{q:"Pilihlah 2 kalimat yang menggunakan tanda titik dengan benar!",o:["Budi pergi ke sekolah.","kapan kamu pulang.","Ibu membeli sayur di pasar.","tolong ambilkan buku itu"],k:[0,2]},
-{q:"Pilihlah 2 kata yang termasuk nama anggota tubuh!",o:["Telinga","Sepatu","Hidung","Topi"],k:[0,2]},
-{q:"Cerita Semut dan Belalang: Semut rajin mengumpulkan makanan dan menolong Belalang. Pesan baiknya adalah .... (Pilih 2)",o:["Kita harus rajin bekerja.","Kita boleh bermalas-malasan.","Suka menolong sesama.","Mengejek teman yang kesulitan."],k:[0,2]}];
-let sisa=0,interval=null;
+const DATA={
+"Bahasa Indonesia":[
+["📚 Huruf awal kata pada gambar tersebut adalah ....",["a","b","c"],1],
+["Penulisan nama orang yang benar di bawah ini adalah ....",["siti aminah","Siti aminah","Siti Aminah"],2],
+["Suku kata awal pada kata 'baju' dibaca ....",["ba","ju","aj"],0],
+["Cerita Kancil dan Buaya: Kancil meminta buaya berbaris lalu melompat di atas punggungnya. Hewan yang cerdik adalah ....",["Buaya","Harimau","Kancil"],2],
+["Jika teman meminta maaf karena mematahkan pensilmu, kamu sebaiknya mengucapkan ....",["Jangan berteman denganku","Iya, tidak apa-apa","Aku akan memarahimu"],1],
+["Pilihlah 2 benda yang namanya berawalan huruf 'B'!",["Buku","Meja","Baju","Kursi"],[0,2]],
+["Pilihlah 2 hewan yang berkembang biak dengan bertelur!",["Ayam","Kucing","Bebek","Sapi"],[0,2]],
+["Pilihlah 2 kalimat yang menggunakan tanda titik dengan benar!",["Budi pergi ke sekolah.","kapan kamu pulang.","Ibu membeli sayur di pasar.","tolong ambilkan buku itu"],[0,2]],
+["Pilihlah 2 kata yang termasuk nama anggota tubuh!",["Telinga","Sepatu","Hidung","Topi"],[0,2]],
+["Cerita Semut dan Belalang: Semut rajin bekerja dan menolong Belalang. Pesan baiknya adalah .... (Pilih 2)",["Kita harus rajin bekerja.","Kita boleh bermalas-malasan.","Suka menolong sesama.","Mengejek teman yang kesulitan."],[0,2]]],
+"Bahasa Inggris":[
+["We say …. in the morning",["Good evening","Good morning","Good night"],1],
+["Dayu wants to go home. She says “………..” to her friend.",["Goodbye","Hello","Thank you"],0],
+["Edo: What is your name? Beni: …….. name is Beni",["You","I","My"],2],
+["Fina: How are you today? Lani: I am …, thank you.",["Goodbye","Fine","Morning"],1],
+["Hello, I am Made. I am seven …. old",["Name","Years","Books"],1],
+["If you want to introduce yourself, what can you say? (Pilih 2)",["Hello, I am Fania","Goodbye, Nana","Hi, my name is Nada"],[0,2]],
+["Hello, friends. My name is Kevin. I am six years old. (Pilih 2 yang benar)",["His name is Kevin.","He is seven years old.","He is six years old."],[0,2]],
+["✏️✏️✏️✏️✏️ There are 5 pencils on the table. (Pilih 2)",["Five pencils.","5 pencils.","Four pencils."],[0,1]],
+["Number 2 in English is ….",["Three","Two","One"],1],
+["Kiko is a first-grade student. She is ……. years old. (Pilih 2)",["seven","7","ten"],[0,1]]],
+"Matematika":[
+["🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎 Jumlah buah apel di atas adalah ….",["12","13","14"],0],
+["Bilangan 13 dibaca ….",["satu dua","dua belas","tiga belas"],2],
+["19 – 16 – 17 – 18. Urutan dari yang paling kecil adalah ….",["19–18–17–16","16–17–18–19","16–18–17–19"],1],
+["Bilangan 17 … dibanding bilangan 19.",["lebih besar","sama besar","lebih kecil"],2],
+["Bilangan sebelum enam belas adalah ….",["15","16","17"],0],
+["14 + … = 18",["6","5","4"],2],
+["Hasil dari 16 + 3 adalah ….",["19","18","17"],0],
+["Bu Nita membeli 12 donat, lalu membeli lagi 5 donat. Totalnya ….",["17","18","19"],0],
+["Hasil dari 19 – 4 adalah ….",["17","16","15"],2],
+["Bu Ulfa punya 17 kg daging, dimasak 8 kg. Sisanya … kg.",["8","9","10"],1],
+["15 = 1 puluhan + 5 satuan. Pernyataan itu ….",["Benar","Salah"],0],
+["Bilangan 18 terdiri dari …. (Pilih 2)",["1 puluhan","8 satuan","8 puluhan"],[0,1]],
+["Sayur kesukaan: wortel 5 anak, bayam 3 anak, kangkung 5 anak. Yang paling disukai …. (Pilih 2)",["Wortel","Bayam","Kangkung"],[0,2]],
+["Pohon A paling tinggi, pohon C paling rendah. Pernyataan yang benar …. (Pilih 2)",["Pohon A paling rendah","Pohon A paling tinggi","Pohon C paling rendah"],[1,2]],
+["Anggi membeli mawar 9, lili 6, tulip 6. Selisih mawar dan lili adalah 3. Pernyataan yang benar …. (Pilih 2)",["Mawar paling sedikit","Selisih mawar dan lili 3","Lili dan tulip sama banyak"],[1,2]]],
+"Pendidikan Pancasila":[
+["🇮🇩 Bendera Indonesia memiliki 2 warna yaitu … dan ….",["Merah putih","Merah hitam","Putih merah"],0],
+["Makna Bhinneka Tunggal Ika adalah ….",["Berbeda ras tetapi tetap satu","Berbeda-beda tetapi tetap satu jua","Berbeda agama tetapi tetap bersatu"],1],
+["Bunyi sila ketiga Pancasila adalah ...",["Persatuan Indonesia","Kemanusiaan yang adil dan beradab","Kerakyatan yang dipimpin oleh hikmat kebijaksanaan"],0],
+["Penerapan sila kedua Pancasila adalah ….",["Pemilihan ketua kelas","Menghargai teman yang berbeda agama","Membantu tetangga yang sedang terkena musibah"],2],
+["Aturan di rumah harus dipatuhi oleh ….",["Anak","Orang tua","Seluruh anggota keluarga"],2],
+["Contoh aturan di sekolah adalah …. (Pilih 2)",["Piket kelas","Memakai sepatu berwarna hitam","Merapikan tempat tidur setelah bangun tidur"],[0,1]],
+["Contoh aturan di rumah adalah …. (Pilih 2)",["Piket kelas","Mencuci piring setelah makan","Setelah pulang sekolah sepatu diletakkan di rak sepatu"],[1,2]],
+["Memakai seragam sesuai jadwal termasuk aturan di sekolah.",["Benar","Salah"],0],
+["Berikut ini lambang sila-sila Pancasila. (Pilih semua yang benar)",["Bintang","Burung garuda","Rantai emas","Pohon beringin","Kepala banteng","Padi dan kapas"],[0,2,3,4,5]],
+["Kegiatan penerapan sila ketiga Pancasila adalah …. (Pilih 3)",["Memperhatikan guru saat belajar","Membantu teman yang kesulitan","Berkelahi saat berbeda pendapat","Bermain bersama teman tanpa memandang agama","Melakukan upacara bendera dengan tertib"],[1,3,4]]],
+"PJOK":[
+["🚶 Gambar anak sedang ….",["jalan","jalan cepat","jalan mundur"],0],
+["🏃 Gambar anak sedang ….",["jalan","lari","lompat"],1],
+["🤸 Gambar anak sedang ….",["melompat satu kaki","melompat dua kaki","berlari sambil lompat"],1],
+["Sebelum berolahraga terlebih dahulu kita melakukan ....",["pemanasan","lompat","lari"],0],
+["Berdiri dengan satu kaki termasuk gerak ....",["kekuatan","keseimbangan","ketangkasan"],1],
+["🙆 Gambar adalah gerakan ....",["memutar lengan","mengayun bahu","mengayun lengan"],2],
+["🏏 Nama gerakan pada gambar adalah ....",["gerakan memukul","gerakan melempar","gerakan menangkap"],0],
+["🤾 Gerakan di bawah adalah gerakan ....",["memukul","melempar","menangkap"],1],
+["Bagian tubuh yang digunakan untuk menendang bola ….",["lutut","paha","kaki"],2],
+["🧍 Gambar menunjukkan anak sedang ....",["berdiri tegak","berdiri istirahat","berdiri santai"],1],
+["🦩 Gambar anak sedang ....",["berdiri satu kaki","berdiri dua kaki","berdiri jinjit"],0],
+["Sikap duduk yang benar saat belajar, badan ....",["membungkuk","tegak","condong ke depan"],1],
+["Sebelum berangkat sekolah agar tubuh tetap sehat sebaiknya ....",["mandi","membaca","bermain"],0],
+["🛁 Perhatikan gambar berikut ini!",["membersihkan tubuh (mandi)","membersihkan gigi","bercermin"],0],
+["Kuku yang panjang dan kotor harus ....",["dicuci","dipotong","keramas"],1]],
+"Bahasa Jawa":[
+["Suwarane kucing yaiku ....",["Meong-meong","Kukuruyuk","Mbek-mbek"],0],
+["Mripat iku gunane kanggo ....",["Ngrungokake","Deleng","Mangan"],1],
+["Tembung 'Mripat' diawali huruf ....",["M","P","R"],0],
+["Yen ketemu guru ing wayah esuk ngucapake ....",["Sugeng sonten","Sugeng esuk","Sugeng dalu"],1],
+["Gundhul-gundhul pacul-cul, gembelengan. Nyunggi-nyunggi wakul-kul, ....",["Gembelengan","Ryang-ryangan","Seghane dadi sak latar"],0],
+["Swara kang kalebu swara alam yaiku … (Pilih 2)",["Swara angin (wus-wus)","Swara suling (tul-tul)","Swara udan (tik-tik)"],[0,2]],
+["Perangan awak kang ana ing sirah yaiku … (Pilih 2)",["Kuping","Tangan","Rambut"],[0,2]],
+["Yen diparingi hadiah karo ibu, sikap sing bener yaiku: (Pilih 2)",["Ngucapake matur nuwun","Nampa nganggo tangan tengen","Langsung mlayu"],[0,1]],
+["Kewan sing sikile ana papat yaiku … (Pilih 2)",["Sapi","Pitik","Kucing"],[0,2]],
+["Tumindak sing becik ing sekolah yaiku … (Pilih 2)",["Salim marang guru","Rukun karo kanca","Rebutan dolanan"],[0,1]]],
+"Pendidikan Agama Islam":[
+["Kitab suci umat Islam adalah ....",["Al-Qur'an","Injil","Taurat"],0],
+["Jumlah rukun iman ada ....",["5","6","7"],1],
+["Sebelum makan kita membaca ....",["Alhamdulillah","Bismillah","Subhanallah"],1],
+["Rukun Islam yang pertama adalah ....",["Shalat","Syahadat","Zakat"],1],
+["Nabi dan Rasul terakhir adalah Nabi ....",["Adam a.s.","Ibrahim a.s.","Muhammad saw."],2],
+["Pilihlah dua nama harakat dalam Al-Qur'an!",["Fathah","Tasbih","Kasrah"],[0,2]],
+["Centang dua yang termasuk rukun iman!",["Iman kepada Allah swt.","Iman kepada Malaikat","Membayar zakat fitrah"],[0,1]],
+["Kapan kita membaca hamdalah? (Pilih 2)",["Selesai makan","Selesai belajar","Sebelum tidur"],[0,1]],
+["Mana saja yang termasuk rukun Islam? (Pilih 2)",["Shalat","Zakat","Hormat guru"],[0,1]],
+["Pilihlah dua sifat terpuji Nabi Muhammad saw.!",["Jujur (Siddiq)","Pembohong","Dapat dipercaya (Amanah)"],[0,2]]],
+"BTQ":[
+["Huruf hijaiyah ب dibaca ....",["alif","ba","ta"],1],
+["Huruf ت diberi fathah dibaca ....",["ti","tu","ta"],2],
+["Huruf ج agar berbunyi 'ji' diberi tanda baca ....",["fathah","kasrah","dammah"],1],
+["Urutan huruf hijaiyah setelah ا dan ب adalah ....",["ث","ت","ج"],1],
+["Menulis huruf hijaiyah dimulai dari arah ....",["kanan ke kiri","kiri ke kanan","atas ke bawah saja"],0],
+["Manakah yang termasuk huruf hijaiyah? (Pilih 2)",["B","ج","د"],[1,2]],
+["Pernyataan yang benar tentang harakat adalah .... (Pilih 2)",["Fathah berbunyi 'a'","Kasrah berbunyi 'u'","Dammah berbunyi 'u'"],[0,2]],
+["Pilihlah dua huruf yang dibaca dengan bunyi 'i'!",["سِ","مَ","لِ"],[0,2]],
+["Tanda baca tanwin meliputi .... (Pilih 2)",["Fathatain ( ً )","Sukun ( ۡ )","Dammatain ( ٌ )"],[0,2]],
+["Huruf yang tidak bisa disambung dengan huruf setelahnya? (Pilih 2)",["أ","ب","د"],[0,2]]],
+"Agama Katolik":[
+["Guruku yang pertama dan utama di sekolah ialah ….",["Guru","Kakek nenek","Kepala Sekolah"],0],
+["Sebagai orang Katolik, Guru Sejati kita ialah ….",["Orang tua","Wali kelas","Tuhan Yesus"],2],
+["Teman sekaligus 12 murid Yesus disebut juga ….",["Para Nabi","Para Raja","Para Rasul"],2],
+["Kedua belas murid diutus menjadi penjala manusia artinya ….",["Mengajak manusia giat belajar","Mengajak orang berdosa bertobat","Mencari ikan di sungai"],1],
+["Kisah penciptaan alam dapat dibaca di kitab ….",["Wahyu","Matius","Kejadian"],2],
+["Pencipta alam seisinya ialah ….",["Allah Bapa mahakuasa","Adam dan Hawa","Zakheus"],0],
+["Tuhan menciptakan aku khas, unik, istimewa, aku merasa ….",["Marah","Bersyukur","Heran"],1],
+["Bagaimana sikap kita sebagai siswa di sekolah? (Pilih 2)",["Disiplin, menaati tata tertib","Mengerjakan tugas dari guru dengan gembira","Terlambat datang ke sekolah"],[0,1]],
+["Sikapmu pada teman laki-laki dan perempuan sebaiknya …. (Pilih 2)",["Saling menghormati","Bertengkar","Bermain bersama dengan rukun"],[0,2]],
+["Manusia ciptaan istimewa karena …. (Pilih semua yang benar)",["Diciptakan menurut gambar dan rupa Allah","Diberi akal budi","Diberi tugas menjaga alam"],[0,1,2]],
+["Aku harus bersikap baik pada teman yang kaya saja.",["Benar","Salah"],1],
+["Semua ciptaan Allah diberikan untuk kebahagiaan manusia.",["Benar","Salah"],0],
+["Adam diciptakan dari ….",["Orang tua","Tulang rusuk Adam","Tanah liat"],2],
+["Pada hari ke-4 Allah menciptakan ….",["Terang dan gelap","Matahari dan bulan","Hewan"],1],
+["Hewan yang hidup di air adalah ….",["Ayam, kambing","Kupu-kupu, burung","Ikan, penyu, ubur-ubur"],2]]
+};
+let sel=document.getElementById('mapel');
+Object.keys(DATA).forEach(m=>{let o=document.createElement('option');o.value=m;o.text=m+' ('+DATA[m].length+' soal)';sel.add(o)});
+let soal=[],sisa=0,interval=null,mapelAktif='';
 function mulai(){
  let nama=document.getElementById('nama').value.trim();
  if(!nama){alert('Isi nama anak dulu ya');return}
+ mapelAktif=sel.value;soal=DATA[mapelAktif];
  document.getElementById('awal').style.display='none';
- let h='';
- PG.forEach((s,i)=>{h+=`<div class="card"><p class="soal"><b>${i+1}.</b> ${s.q}</p>${s.e?`<div class="emoji">${s.e}</div>`:''}<div class="pil">`+s.o.map((o,j)=>`<label><input type="radio" name="pg${i}" value="${j}">${'ABC'[j]}. ${o}</label>`).join('')+'</div></div>'});
- PGK.forEach((s,i)=>{h+=`<div class="card"><p class="soal"><b>${i+6}.</b> ${s.q}</p><div class="pil">`+s.o.map((o,j)=>`<label><input type="checkbox" name="pgk${i}" value="${j}">${o}</label>`).join('')+'</div></div>'});
+ let h='<div class="card"><h3>🗄️ Kelas 1 — '+mapelAktif+' — Latihan 1</h3></div>';
+ soal.forEach((s,i)=>{
+  let multi=Array.isArray(s[2]);
+  h+='<div class="card"><p class="soal"><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="pil">'
+   +s[1].map((o,j)=>'<label><input type="'+(multi?'checkbox':'radio')+'" name="q'+i+'" value="'+j+'">'+'ABCDEF'[j]+'. '+o+'</label>').join('')
+   +'</div></div>';
+ });
  h+='<button onclick="kumpul()">✅ Kumpulkan Jawaban</button>';
  document.getElementById('ujian').innerHTML=h;
  sisa=document.getElementById('menit').value*60;
  let t=document.getElementById('timer');t.style.display='block';
- interval=setInterval(()=>{sisa--;let m=Math.floor(sisa/60),d=sisa%60;t.innerText='⏰ '+m+':'+String(d).padStart(2,'0');if(sisa<=0){clearInterval(interval);alert('Waktu habis!');kumpul()}},1000);
+ clearInterval(interval);
+ interval=setInterval(()=>{sisa--;t.innerText='⏰ '+Math.floor(sisa/60)+':'+String(sisa%60).padStart(2,'0');if(sisa<=0){clearInterval(interval);alert('Waktu habis!');kumpul()}},1000);
  window.scrollTo(0,0);
 }
 function kumpul(){
  clearInterval(interval);document.getElementById('timer').style.display='none';
  let benar=0;
- PG.forEach((s,i)=>{let p=document.querySelector(`input[name=pg${i}]:checked`);if(p&&+p.value===s.k)benar++});
- PGK.forEach((s,i)=>{let p=[...document.querySelectorAll(`input[name=pgk${i}]:checked`)].map(e=>+e.value);if(p.length===2&&s.k.every(k=>p.includes(k)))benar++});
+ soal.forEach((s,i)=>{
+  let p=[...document.querySelectorAll('input[name=q'+i+']:checked')].map(e=>+e.value);
+  if(Array.isArray(s[2])){if(p.length===s[2].length&&s[2].every(k=>p.includes(k)))benar++}
+  else if(p.length===1&&p[0]===s[2])benar++;
+ });
  let nama=document.getElementById('nama').value.trim();
- let nilai=benar*10;
+ let total=soal.length,nilai=Math.round(benar/total*100);
  let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
- data.push({nama:nama,kelas:1,mapel:'Bahasa Indonesia',benar:benar,nilai:nilai,tgl:new Date().toLocaleString('id-ID')});
+ data.push({nama:nama,kelas:1,mapel:mapelAktif,latihan:1,benar:benar,total:total,nilai:nilai,tgl:new Date().toLocaleString('id-ID')});
  localStorage.setItem('taji_rekap',JSON.stringify(data));
  document.getElementById('ujian').innerHTML='';
  let s=document.getElementById('selesai');s.style.display='block';
- s.innerHTML=`<h2>🎉 Selesai, ${nama}!</h2><p style="font-size:22px">Benar <b>${benar} dari 10</b> soal<br>Nilai: <b>${nilai}</b></p><button onclick="location.reload()">Kembali</button>`;
+ s.innerHTML='<h2>🎉 Selesai, '+nama+'!</h2><p>'+mapelAktif+' Latihan 1</p><p style="font-size:22px">Betul <b>'+benar+'</b>, Salah <b>'+(total-benar)+'</b> dari '+total+' soal<br>Nilai: <b>'+nilai+'</b></p><button onclick="location.reload()">Kembali</button>';
  window.scrollTo(0,0);
 }
 function rekap(){
@@ -77,15 +186,11 @@ function rekap(){
  if(p!=='segoro1'){alert('Password salah');return}
  let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
  if(!data.length){document.getElementById('hasilRekap').innerHTML='<p>Belum ada nilai.</p>';return}
- let h='<h3>Rekap Nilai Kelas 1</h3>';
- h+='<div style="overflow-x:auto"><table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;background:#fff">';
- h+='<tr style="background:#2563eb;color:#fff"><th>No</th><th>Nama</th><th>Mapel</th><th>Betul</th><th>Salah</th><th>Nilai</th><th>Tanggal</th></tr>';
- data.forEach((d,i)=>{
-  let salah=10-d.benar;
-  h+=`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.mapel}</td><td style="text-align:center">${d.benar}</td><td style="text-align:center">${salah}</td><td style="text-align:center"><b>${d.nilai}</b></td><td>${d.tgl}</td></tr>`;
- });
- h+='</table></div>';
- h+='<button onclick="window.print()" style="background:#16a34a">🖨️ Print Rekap</button>';
+ let h='<h3>Rekap Nilai TAJI ASTA</h3><div style="overflow-x:auto"><table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;background:#fff">';
+ h+='<tr style="background:#2563eb;color:#fff"><th>No</th><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Latihan</th><th>Betul</th><th>Salah</th><th>Nilai</th><th>Tanggal</th></tr>';
+ data.forEach((d,i)=>{let total=d.total||10;
+  h+='<tr><td>'+(i+1)+'</td><td>'+d.nama+'</td><td style="text-align:center">'+(d.kelas||1)+'</td><td>'+d.mapel+'</td><td style="text-align:center">'+(d.latihan||1)+'</td><td style="text-align:center">'+d.benar+'</td><td style="text-align:center">'+(total-d.benar)+'</td><td style="text-align:center"><b>'+d.nilai+'</b></td><td>'+d.tgl+'</td></tr>'});
+ h+='</table></div><button onclick="window.print()" style="background:#16a34a">🖨️ Print Rekap</button>';
  document.getElementById('hasilRekap').innerHTML=h;
 }
 </script>
