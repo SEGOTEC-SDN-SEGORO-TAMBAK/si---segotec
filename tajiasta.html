@@ -71,7 +71,16 @@ function rekap(){
  if(p!=='segoro1'){alert('Password salah');return}
  let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
  if(!data.length){document.getElementById('hasilRekap').innerHTML='<p>Belum ada nilai.</p>';return}
- document.getElementById('hasilRekap').innerHTML='<h3>Rekap Nilai Kelas 1</h3>'+data.map(d=>`<p><b>${d.nama}</b> — ${d.mapel}<br>Benar ${d.benar}/10, Nilai ${d.nilai}<br><small>${d.tgl}</small></p><hr>`).join('')+'<button onclick="window.print()" style="background:#16a34a">🖨️ Print Rekap</button>';
+ let h='<h3>Rekap Nilai Kelas 1</h3>';
+ h+='<div style="overflow-x:auto"><table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;background:#fff">';
+ h+='<tr style="background:#2563eb;color:#fff"><th>No</th><th>Nama</th><th>Mapel</th><th>Betul</th><th>Salah</th><th>Nilai</th><th>Tanggal</th></tr>';
+ data.forEach((d,i)=>{
+  let salah=10-d.benar;
+  h+=`<tr><td>${i+1}</td><td>${d.nama}</td><td>${d.mapel}</td><td style="text-align:center">${d.benar}</td><td style="text-align:center">${salah}</td><td style="text-align:center"><b>${d.nilai}</b></td><td>${d.tgl}</td></tr>`;
+ });
+ h+='</table></div>';
+ h+='<button onclick="window.print()" style="background:#16a34a">🖨️ Print Rekap</button>';
+ document.getElementById('hasilRekap').innerHTML=h;
 }
 </script>
 </body></html>
