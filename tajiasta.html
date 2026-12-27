@@ -1140,7 +1140,7 @@ function kumpul(){
 }
 function rekap(){
  let p=prompt('Password Wali Kelas:');
- if(p!=='segoro1'){alert('Password salah');return}
+ if(!['satu123','dua123','tiga123','empat123','lima123','enam123'].includes(p)){alert('Password salah');return}
  let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
  if(!data.length){document.getElementById('hasilRekap').innerHTML='<p>Belum ada nilai.</p>';return}
  let h='<h3>Rekap Nilai TAJI ASTA</h3><div style="overflow-x:auto"><table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;background:#fff">';
