@@ -11,7 +11,7 @@
 <p>Tempat Ujian Anak Segoro Tambak</p>
 <div id="timer">⏰ 30:00</div>
 <div class="card" id="awal">
-<h3>🗄️ Lemari Kelas 1</h3>
+<label>Pilih Kelas</label><select id="kelas" onchange="gantiKelas()"><option value="1">Kelas 1</option><option value="2">Kelas 2</option></select>
 <label>Nama Anak</label><select id="nama"><option value="">-- Pilih Nama --</option></select>
 <script>
 const SISWA1=["AHMAD ATTA HAFIZ ALFARIDZI","AHMAD DAYLAN ARYANSHA","AMAR JIBRIL SANTOSO","AMELIA PUTRI RAHMANDANI","ARSENIO ADITYA PUTRA","AZRIL HAIKAL ALINDRA","CALVIN CHRISTIAN SANTOSO","CHRISTIAN JEZEN SALINGGAN","GADIS CANTIKA PUTRI ARMEYTA","JANNISA ATHIRA ARUNA","MEYRISA INDAH SAFITRI","MOCH FAHMI IBRAHIM","MUHAMMAD ALDEVARO SAKHA PRAMUDANA","MUHAMMAD ALFAN GHOZALI","MUHAMMAD ALFIN GHOZALI","MUHAMMAD BINTANG PAMUNGKAS","MUHAMMAD MUD'HAR SYABIL AR-RAFIQ","MUHAMMAD NUR FAIZAR SHAQUILLE","PUTRI AYU DEWI SAMUDRA BAYANGKARA","RAHMAD AFANDI","TALITA ABIDAH RAMADHANI","YASMIN ATHIRA AL MUSTOFA","ZAKI MAULANA YUSUF"];
@@ -144,15 +144,142 @@ const DATA={
 ["Pada hari ke-4 Allah menciptakan ….",["Terang dan gelap","Matahari dan bulan","Hewan"],1],
 ["Hewan yang hidup di air adalah ….",["Ayam, kambing","Kupu-kupu, burung","Ikan, penyu, ubur-ubur"],2]]
 };
-let sel=document.getElementById('mapel');
-Object.keys(DATA).forEach(m=>{let o=document.createElement('option');o.value=m;o.text=m+' ('+DATA[m].length+' soal)';sel.add(o)});
+const DATA2={
+"Bahasa Indonesia":[
+["'Di mana rumahmu' (..) Tanda baca yang tepat adalah ...",["Titik (.)","Seru (!)","Tanya (?)"],2],
+["Andi kehilangan mainan kesayangannya. Perasaan Andi adalah ...",["Senang","Sedih","Marah"],1],
+["Penulisan nama orang yang benar adalah ...",["siti aminah","Siti aminah","Siti Aminah"],2],
+["Kancil ingin menyeberangi sungai yang banyak buayanya, ia punya ide cerdik. Tokoh utamanya adalah ...",["Kancil","Buaya","Kura-kura"],0],
+["Kata sapaan saat pagi hari adalah ...",["Selamat malam","Selamat pagi","Sampai jumpa"],1],
+["Pilihlah dua kalimat perintah!",["Tolong ambilkan buku itu!","Siapa nama adikmu?","Jangan membuang sampah sembarangan!","Kapan kamu berangkat ke sekolah?"],[0,2]],
+["Pilihlah dua kata yang menunjukkan sifat seseorang!",["Rajin","Berlari","Jujur","Berbicara"],[0,2]],
+["Penulisan nama hari yang benar adalah... (Pilih 2)",["Senin","selasa","rabu","Kamis"],[0,3]],
+["Pilihlah dua kegiatan siswa saat belajar di sekolah!",["Bermain saat guru menjelaskan","Belajar dengan sungguh-sungguh","Membaca buku pelajaran","Mengganggu teman"],[1,2]],
+["Sikap baik dari tokoh yang suka menolong adalah... (Pilih 2)",["Dermawan","Pelit","Peduli","Berbohong"],[0,2]]],
+"Bahasa Inggris":[
+["Siti: Do you like mangosteen? Edo: Yes, I ....",["do","don't","am"],0],
+["This is my father. .... favorite fruit is durian.",["Her","His","My"],1],
+["The book is .... the table. (Di atas meja)",["under","in","on"],2],
+[".... one big globe on the teacher's desk.",["There is","There are","There am"],0],
+["What is ten plus three? (10 + 3) It is ....",["twelve","thirteen","fourteen"],1],
+["Which sentences mean you do not like apples? (Pilih 2)",["No, I don't.","Yes, I do.","I don't like apples."],[0,2]],
+["My mother likes grapes. My sister likes oranges. (Pilih 2 yang benar)",["Mother likes grapes.","Sister likes grapes.","Sister likes oranges."],[0,2]],
+["The pencil is inside the schoolbag. Kalimat yang sama artinya: (Pilih 2)",["The pencil is on the schoolbag.","The pencil is in the schoolbag.","Inside the schoolbag, there is a pencil."],[1,2]],
+["Which words are numbers between 11 and 14? (Pilih 2)",["Seven","Twelve","Thirteen"],[1,2]],
+["Look at the plural objects! (Pilih 2)",["There are two chairs in the classroom.","There are twenty tables in the classroom.","There are two chairs in the class."],[0,2]]],
+"Pendidikan Pancasila":[
+["🧹 Kegiatan membersihkan termasuk aturan ....",["Makan","Kebersihan","Bermain"],1],
+["Aturan bermain yang dilakukan anak adalah ….",["Berdoa sebelum makan","Meminta ijin bepergian","Merapikan mainan"],2],
+["Semboyan pada pita Garuda Pancasila adalah ....",["Bhinneka Tunggal Ika","Persatuan Indonesia","Indonesia Raya"],0],
+["Tokoh perumus Pancasila yang menjadi Presiden pertama Indonesia adalah ….",["Ir. Soekarno","Drs. Moh. Hatta","Moh. Yamin"],0],
+["Hal yang dilakukan untuk menjaga kebersihan kelas adalah ....",["Membuang sampah ke laci meja","Gotong royong membersihkan kelas","Kerja sama mengerjakan ujian sekolah"],1],
+["Makna lambang sila ketiga Pancasila adalah .... (Pilih 2)",["Akar tunjang yang kuat melambangkan persatuan bangsa","Akar yang menjulur melambangkan keberagaman","Akar serabut melambangkan sikap tolong menolong"],[0,1]],
+["Contoh sikap anak patuh aturan di rumah: (Pilih 2)",["Merapikan tempat tidur sendiri setiap pagi","Bermain gawai tanpa henti setiap hari","Membantu orang tua membersihkan rumah"],[0,2]],
+["Manfaat gotong royong adalah .... (Pilih 2)",["Meningkatkan kemandirian","Mempererat persatuan","Pekerjaan menjadi lebih ringan dan cepat selesai"],[1,2]],
+["Pengamalan sila kelima Pancasila adalah .... (Pilih 2)",["Berbagi bekal dengan teman","Berebut mainan","Antre bergiliran"],[0,2]],
+["Gambar yang menunjukkan kebersamaan adalah .... (Pilih 2)",["Kerja bakti bersama","Bermain bersama teman","Bermain sendiri terus"],[0,1]]],
+"Agama Katolik":[
+["Keluarga Yakub memiliki 12 anak laki-laki. Yang dapat diteladani adalah ….",["Sebagai anak harus takut kepada orang tua","Saling menyayangi, menghormati, membantu dalam keluarga","Marah bila keinginan tidak dipenuhi"],1],
+["Yesus menyembuhkan orang lumpuh (Markus 2:1-12). Manfaat kerja sama teman-temannya adalah ….",["Si lumpuh bisa berdoa","Si lumpuh bertemu teman-teman","Si lumpuh bertemu Tuhan Yesus dan bisa berjalan"],2],
+["Mengapa Allah mendatangkan air bah pada zaman Nuh?",["Banyak penebangan liar","Banyak orang membuang sampah sembarangan","Manusia banyak yang berbuat dosa"],2],
+["Tanda janji Allah kepada Nuh berupa ….",["Pelangi","Air bah","Sunat"],0],
+["Mengapa Abraham digelari bapak orang beriman?",["Keturunan yang luhur","Peternak domba yang kaya","Selalu percaya dan taat pada perintah Allah"],2],
+["Apa saja yang dapat kamu persembahkan untuk Tuhan? (Pilih 2)",["Rajin berdoa","Giat belajar","Giat bermain"],[0,1]],
+["Sikap baik Yesus masa kanak-kanak yang dapat diteladani: (Pilih semua yang benar)",["Taat pada adat istiadat orang Yahudi","Patuh pada orang tua","Giat belajar kitab Taurat dan kitab nabi-nabi"],[0,1,2]],
+["Apa sebab orang mau dibaptis? (Pilih 2)",["Agar selamat","Dibersihkan dari dosa","Rajin belajar"],[0,1]],
+["Nama anak Ishak dan Ribka adalah … (Pilih 2)",["Esau","Yakub","Sem"],[0,1]],
+["Ciri-ciri Yakub adalah … (Pilih 2)",["Pandai memasak","Kulit halus, kecoklatan","Kesayangan ibu Ribka"],[1,2]]],
+"BTQ":[
+["Bentuk huruf Ba (ب) bersambung di awal kata adalah...",["بـ","ـبـ","ـب"],0],
+["Kata كَتَبَ dibaca ...",["Kataba","Kutibu","Kitabu"],0],
+["Huruf hijaiyah yang TIDAK bisa disambung dengan huruf setelahnya adalah...",["Alif (ا)","Jim (ج)","Sin (س)"],0],
+["Surah Al-Fatihah terdiri dari ... ayat.",["5","6","7"],2],
+["Kelanjutan ayat: قُلْ هُوَ اللَّهُ ... adalah...",["أَحَدٌ","الصَّمَدُ","أَكْبَرُ"],0],
+["Pilihlah DUA huruf yang dapat disambung sebelum dan sesudahnya!",["Sin (س)","Ba (ب)","Alif (ا)"],[0,1]],
+["Huruf ن - ص - ر, pernyataan yang BENAR: (Pilih 2)",["Jika disambung menjadi نَصَرَ","Dibaca 'Nasara'","Jika disambung menjadi صَرَنَ"],[0,1]],
+["Pernyataan BENAR tentang Surah Al-Fatihah: (Pilih 2)",["Arti Al-Fatihah adalah Pembukaan","Surah pertama dalam Al-Qur'an","Terdiri dari 10 ayat"],[0,1]],
+["Surah Al-Ikhlas mengajarkan kita tentang... (Pilih 2)",["Allah Maha Esa (Satu)","Hanya memohon perlindungan kepada Allah","Tata cara mengerjakan sholat"],[0,1]],
+["Potongan ayat dalam Surah Al-Ikhlas: (Pilih 2)",["اللَّهُ الصَّمَدُ","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ"],[0,1]]],
+ "Matematika":[
+["Bilangan 47 dibaca ...",["Empat puluh tujuh","Empat puluh tujuh belas","Tujuh puluh empat"],0],
+["Pada bilangan 47, angka 7 menempati tempat ...",["Ratusan","Puluhan","Satuan"],2],
+["Nilai angka 5 pada bilangan 58 adalah ...",["5","50","500"],1],
+["35 ... 42. Tanda perbandingan yang tepat adalah ...",[">","<","="],1],
+["Urutan bilangan dari yang terkecil adalah ...",["45, 32, 27","27, 32, 45","32, 27, 45"],1],
+["Tentang bilangan 72, pilih semua yang benar:",["Angka 7 bernilai 70","Angka 2 menempati satuan","Angka 7 menempati satuan"],[0,1]],
+["Pilih semua yang benar:",["20 + 15 = 40","30 + 12 = 42","50 - 20 = 30"],[1,2]],
+["Pilih semua yang benar:",["25 + 14 = 39","36 + 12 = 58","60 - 25 = 35"],[0,2]],
+["Pola bertambah 5 adalah ... (Pilih 2)",["2, 7, 12, 18","10, 15, 20, 25","20, 25, 30, 35"],[1,2]],
+["Pilih semua yang benar:",["1 meter lebih panjang daripada 1 sentimeter","2 kg lebih berat daripada 1 kg","1 kg lebih berat daripada 3 kg"],[0,1]]],
+"PJOK":[
+["Gerak lokomotor adalah ….",["Tidak ada gerakan","Gerak tetap di tempat","Gerak berpindah tempat"],2],
+["🦵 Gerakan melompat untuk melatih ....",["Kecepatan lari","Kekuatan otot kaki","Keseimbangan"],1],
+["Contoh gerakan lokomotor adalah ...",["Berlari","Diam di tempat","Lompat di tempat"],0],
+["Sebelum berolahraga terlebih dahulu kita melakukan ...",["Pemanasan","Lompat","Lari"],0],
+["🏃 Kegiatan berlari dapat melatih ....",["Kekuatan","Kecepatan, kekuatan dan konsentrasi","Daya tahan"],1],
+["Contoh gerakan non-lokomotor adalah ….",["Berjalan","Berlari","Memutar kepala"],2],
+["🤸 Meliukkan badan dengan lengan ke atas dapat melatih ….",["Kelenturan otot","Keseimbangan","Daya tahan"],0],
+["🦩 Gerakan menekuk lutut ke belakang sambil berdiri dapat melatih ....",["Daya tahan","Keseimbangan","Kelenturan"],1],
+["🤾 Permainan melempar bola dengan tangan namanya ....",["Bola voli","Bola basket","Bola tangan"],2],
+["Melempar bola mendatar digunakan untuk ….",["Mengoper bola","Membuang bola","Menangkap bola"],0],
+["Untuk memenangkan pertandingan kasti, kita harus bisa ....",["Mengalahkan lawan","Kerja sama tim","Berlari cepat"],1],
+["Sepak bola termasuk permainan ….",["Bola kecil","Bola besar","Bola takraw"],1],
+["⚽ Gerakan menghentikan bola bertujuan untuk ....",["Menggiring bola","Menendang bola","Menahan bola"],2],
+["Salah satu teknik dasar sepak bola adalah ….",["Memukul bola","Menggiring bola","Merebut bola"],1],
+["Jumlah pemain sepak bola dalam satu regu adalah ....",["11 orang","12 orang","13 orang"],0]],
+"Bahasa Jawa":[
+["Kancil lan Merak padha kekancan ing alas. Sapa paraga utama ing crita kasebut?",["Kancil lan Merak","Kekancan","Alas"],0],
+["Nalika diparingi hadiah karo Ibu, ucapan sing bener yaiku...",["Ngapunten","Matur nuwun","Sugeng enjing"],1],
+["Aminah lagi .... latar omah.",["Ngepel","Nglempiti","Nyapu"],2],
+["Lanjutan tembang 'Gundhul-gundhul pacul cul...' yaiku...",["Nyunggi-nyunggi wakul","Mampang nglethak","Gembelengan"],2],
+["Ibu lagi ... ing pawon kanggo sarapan.",["Turu","Olah-olah (masak)","Adus"],1],
+["Tuladha watek sing becik yaiku … (Pilih 2)",["Seneng tetulung","Kesed","Jujur"],[0,2]],
+["Ucapan salam sing bener nalika ketemu guru yaiku… (Pilih 2)",["Sugeng enjing","Hei bro","Sugeng siang"],[0,2]],
+["Dolanan lumrahe bocah wadon yaiku … (Pilih 2)",["Golekan","Masak-masakan","Layangan"],[0,1]],
+["Sing kalebu tembang dolanan yaiku... (Pilih 2)",["Cublak-cublak suweng","Padhang wulan","Indonesia Raya"],[0,1]],
+["Piranti sing digunakake nalika adus yaiku... (Pilih 2)",["Sabun","Sapu","Sampo"],[0,2]]],
+"Pendidikan Agama Islam":[
+["Kitab suci umat Islam adalah ....",["Al-Qur'an","Injil","Taurat"],0],
+["Rukun iman berjumlah ....",["Lima","Enam","Tujuh"],1],
+["Kita membaca basmalah ketika akan ....",["Mau makan","Selesai makan","Mau tidur"],0],
+["Rukun Islam yang pertama adalah ....",["Salat","Zakat","Syahadat"],2],
+["Nabi terakhir yang diutus Allah adalah Nabi ....",["Adam","Muhammad","Isa"],1],
+["Pernyataan yang benar tentang Al-Qur'an: (Pilih 2)",["Al-Qur'an adalah kitab suci umat Islam","Al-Qur'an dibaca dan diamalkan","Al-Qur'an disimpan saja tidak perlu dipelajari"],[0,1]],
+["Yang termasuk rukun iman: (Pilih 2)",["Iman kepada Allah","Iman kepada malaikat","Iman kepada mukjizat nabi"],[0,1]],
+["Pernyataan yang tepat: (Pilih 2)",["Basmalah dibaca saat memulai kegiatan baik","Hamdalah diucapkan sebagai pujian dan syukur kepada Allah","Basmalah dan hamdalah adalah kalimat toyibah"],[0,1]],
+["Yang termasuk rukun Islam: (Pilih 2)",["Salat","Puasa Ramadan","Berdzikir"],[0,1]],
+["Perilaku meneladani nabi dan rasul: (Pilih 2)",["Berkata jujur","Menyayangi sesama","Berbohong kepada teman"],[0,1]]],
+"Seni Budaya":[
+["Kelompok warna primer atau warna dasar terdiri dari ....",["Merah, kuning, biru","Hijau, ungu, jingga","Hitam, putih, cokelat"],0],
+["Melihat gambar teman yang sangat bagus, kalimat apresiasi yang baik adalah ....",["Gambarmu jelek sekali","Wah, gambarmu indah dan rapi!","Aku tidak suka gambarmu"],1],
+["Alat musik ritmis tradisional yang dimainkan dengan ditepuk atau dipukul adalah ....",["Seruling","Kendang","Gitar"],1],
+["Lagu Pelangi-Pelangi dan Bintang Kecil tergolong lagu ....",["Daerah","Anak-anak","Kebangsaan"],1],
+["Alat musik selesai digunakan harus dibersihkan dan disimpan rapi agar ....",["Cepat rusak","Awet dan tidak mudah rusak","Hilang"],1],
+["Yang termasuk karya seni 2 dimensi? (Pilih 2)",["Lukisan pemandangan","Patung batu","Poster seni"],[0,2]],
+["Warna sekunder (hasil campuran warna dasar): (Pilih 2)",["Hijau","Merah","Ungu"],[0,2]],
+["Alat musik ritmis (pengatur irama): (Pilih 2)",["Kendang","Marakas","Pianika"],[0,1]],
+["Judul lagu anak-anak: (Pilih 2)",["Balonku Ada Lima","Indonesia Raya","Burung Kakatua"],[0,2]],
+["Sikap mengapresiasi karya teman secara santun: (Pilih 2)",["Memberi pujian pada gambar yang bagus","Coret-coret gambar teman","Mendengarkan teman yang bernyanyi"],[0,2]]]
+};
+const SISWA2=["AA FIKO SAVINA CLEMIRA","AFIQA SHAKAYLA NAYYARA","AILA MUTIA VARISHA","ARETHA KHANZA ZAYNA","ARFA PUTRA ISWANDI","ARSHELY NAZLA NAFINDA PUTRI","ASHIIV DESVHARA SETYA","FIONA SHEZA NOUSHAFARIN","KHOLILUL WOCHIL PRATAMA","MOCHAMMAD HAFIZ SEFTIAN","MUHAMMAD ILHAM SAHPUTRA","MUHAMMAD RAFA AZKA UBAIDILLAH","NUR ABIDAH ZAHRA","RASTY RAYNELLE ZEVANNA"];
+let DATA_AKTIF=DATA;
+function isiMapel(){sel.innerHTML='';Object.keys(DATA_AKTIF).forEach(m=>{let o=document.createElement('option');o.value=m;o.text=m+' ('+DATA_AKTIF[m].length+' soal)';sel.add(o)})}
+function gantiKelas(){
+ let k=document.getElementById('kelas').value;
+ DATA_AKTIF=(k==='2')?DATA2:DATA;
+ isiMapel();
+ let ns=document.getElementById('nama');ns.innerHTML='<option value="">-- Pilih Nama --</option>';
+ (k==='2'?SISWA2:SISWA1).forEach((n,i)=>{let o=document.createElement('option');o.value=n;o.text=(i+1)+'. '+n;ns.add(o)});
+}
+ let sel=document.getElementById('mapel');
+isiMapel();
 let soal=[],sisa=0,interval=null,mapelAktif='';
 function mulai(){
  let nama=document.getElementById('nama').value.trim();
  if(!nama){alert('Isi nama anak dulu ya');return}
- mapelAktif=sel.value;soal=DATA[mapelAktif];
+ mapelAktif=sel.value;soal=DATA_AKTIF[mapelAktif];
  document.getElementById('awal').style.display='none';
- let h='<div class="card"><h3>🗄️ Kelas 1 — '+mapelAktif+' — Latihan 1</h3></div>';
+ let h='<div class="card"><h3>🗄️ Kelas '+document.getElementById('kelas').value+' — '+mapelAktif+' — Latihan 1</h3></div>';
  soal.forEach((s,i)=>{
   let multi=Array.isArray(s[2]);
   h+='<div class="card"><p class="soal"><b>'+(i+1)+'.</b> '+s[0]+'</p><div class="pil">'
@@ -178,7 +305,7 @@ function kumpul(){
  let nama=document.getElementById('nama').value.trim();
  let total=soal.length,nilai=Math.round(benar/total*100);
  let data=JSON.parse(localStorage.getItem('taji_rekap')||'[]');
- data.push({nama:nama,kelas:1,mapel:mapelAktif,latihan:1,benar:benar,total:total,nilai:nilai,tgl:new Date().toLocaleString('id-ID')});
+ data.push({nama:nama,kelas:+document.getElementById('kelas').value,mapel:mapelAktif,latihan:1,benar:benar,total:total,nilai:nilai,tgl:new Date().toLocaleString('id-ID')});
  localStorage.setItem('taji_rekap',JSON.stringify(data));
  document.getElementById('ujian').innerHTML='';
  let s=document.getElementById('selesai');s.style.display='block';
