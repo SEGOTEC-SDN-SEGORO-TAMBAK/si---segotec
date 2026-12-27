@@ -261,8 +261,73 @@ const DATA2={
 ["Judul lagu anak-anak: (Pilih 2)",["Balonku Ada Lima","Indonesia Raya","Burung Kakatua"],[0,2]],
 ["Sikap mengapresiasi karya teman secara santun: (Pilih 2)",["Memberi pujian pada gambar yang bagus","Coret-coret gambar teman","Mendengarkan teman yang bernyanyi"],[0,2]]]
 };
-const SISWA2=["AA FIKO SAVINA CLEMIRA","AFIQA SHAKAYLA NAYYARA","AILA MUTIA VARISHA","ARETHA KHANZA ZAYNA","ARFA PUTRA ISWANDI","ARSHELY NAZLA NAFINDA PUTRI","ASHIIV DESVHARA SETYA","FIONA SHEZA NOUSHAFARIN","KHOLILUL WOCHIL PRATAMA","MOCHAMMAD HAFIZ SEFTIAN","MUHAMMAD ILHAM SAHPUTRA","MUHAMMAD RAFA AZKA UBAIDILLAH","NUR ABIDAH ZAHRA","RASTY RAYNELLE ZEVANNA"];
-let DATA_AKTIF=DATA;
+const SISWA2=["AAFIKO SAVINA CLEMIRA","AFIQA SHAKAYLA NAYYARA","AILA MUTIA VARISHA","ARETHA KHANZA ZAYNA","ARFA PUTRA ISWANDI","ARSHELY NAZLA NAFINDA PUTRI","ASHIIV DESVHARA SETYA","FIONA SHEZA NOUSHAFARIN","KHOLILUL WOCHIL PRATAMA","MOCHAMMAD HAFIZ SEFTIAN","MUHAMMAD ILHAM SAHPUTRA","MUHAMMAD RAFA AZKA UBAIDILLAH","NUR ABIDAH ZAHRA","RASTY RAYNELLE ZEVANNA"];
+const DATA3={
+"Bahasa Indonesia":[
+["Mirna rajin merawat tanaman di halaman rumah. Setiap pagi ia menyiram tanaman dan membersihkan rumput liar. Gagasan utamanya adalah ....",["Mirna bermain di halaman rumah","Mirna rajin merawat tanaman","Tanaman Mirna berwarna merah","Mirna membeli bunga di pasar"],1],
+["Perpustakaan sekolah memiliki banyak buku. Ada buku cerita, pengetahuan, dan bergambar. Gagasan utama terletak pada ....",["Kalimat pertama","Kalimat kedua","Kalimat ketiga","Kalimat terakhir saja"],0],
+["Saat bermain lompat tali, Siti harus melompat dengan .... agar tidak tersangkut tali.",["Ceroboh","Hati-hati","Mengantuk","Marah"],1],
+["Pilihlah semua kalimat yang tanda bacanya benar!",["Siapa nama teman barumu?","Ibu membeli sayur, ikan, dan buah.","Wah, indah sekali pemandangan ini!","Adik sedang membaca buku"],[0,1,2]],
+["Rani membaca buku di perpustakaan. Pola kalimatnya adalah ....",["S-P","S-P-O","S-P-K","S-P-O-K"],3],
+["Ungkapan terima kasih digunakan untuk ....",["Meminta maaf","Menyampaikan rasa syukur atas bantuan","Menyuruh seseorang","Menolak ajakan"],1],
+["Setiap pagi kau datang, membimbing kami membaca dan berhitung, dengan sabar kau mengajar. Sosok dalam puisi itu adalah ....",["Dokter","Petani","Guru","Nelayan"],2],
+["Pilihlah semua pernyataan yang merupakan fakta!",["Matahari terbit dari arah timur.","Kucing bisa berbicara seperti manusia.","Air membeku jika didinginkan hingga kondisi yang sesuai.","Naga tinggal di dalam gua dekat sekolah."],[0,2]]],
+"Bahasa Inggris":[
+["Mother: What do you want to eat? Sarah: I want to eat a bowl of…..",["Rice","Noodle","Fried chicken"],1],
+["Which one is a drink?",["Bread","Fried rice","Orange juice"],2],
+["Audrey: I like noodles. Do you like it? Marsha: No, I … fried rice.",["Like","Likes","Does like"],0],
+["Aisyah … noodle.",["Like","Likes","Does not like"],1],
+["Dimas and his family have … in the evening.",["Eat","Dinner","Breakfast"],1],
+["Which are drinks? (Pilih 2)",["Boba","Pizza","Soda","Fried fish"],[0,2]],
+["What are Chloe's hobbies? (Pilih 2)",["Baking","Cooking","Painting"],[0,2]],
+["What does Chloe usually make on Saturday? (Pilih 2)",["Fresh bread","Strawberry cupcakes","Chocolate chip cookies"],[1,2]],
+["Which days are the weekend? (Pilih 2)",["Sunday","Saturday","Wednesday"],[0,1]],
+["If today is Wednesday, what are the next two days? (Pilih 2)",["Friday","Monday","Thursday"],[0,2]]],
+"Bahasa Jawa":[
+["Ibu guru, kula badhe …. buku.",["Tuku","Tumbas","Membeli","Mundhut"],1],
+["Tembung baki yen ditulis aksara Jawane yaiku …",["ꦧꦏꦶ","ꦧꦏ","ꦧꦏꦺ","ꦧꦏꦸ"],2],
+["Makna gembelengan ing tembang Gundhul Pacul yaiku …",["Sregep","Sombong","Pinter","Gemi"],1],
+["Sura iku iwak hiu sing pinter nanging seneng menang dhewe. Watake Sura yaiku ...",["Sabar banget","Lembah manah","Seneng nulungi","Seneng menang dhewe"],3],
+["Sikap sing kudu ditindakake nalika duwe kanca sing beda suku yaiku …. ",["Mbedakake kanca","Ora gelem kekancan","Tetep rukun lan tulung-tinulung","Seneng gelut"],2],
+["Sing kalebu basa krama sing bener yaiku ... (Pilih 2)",["Aku = kula","Mangan = ngombe","Adus = mandi","Ngombe = ngunjuk"],[0,3]],
+["Prilaku sing sopan yaiku ... (Pilih 2)",["Playon ing kelas","Salim marang wong tua","Nyuwun ngapura menawa salah","Nesu marang kanca"],[1,2]],
+["La Galigo iku prajurit saka Bugis. Dheweke iku ... (Pilih 2)",["Galak lan serakah","Seneng menang dhewe","Gagah berani","Apikan"],[2,3]],
+["Tumindak La Galigo kanggo bangsa lan negarane yaiku …. (Pilih 3)",["Njaga tanah kelahirane","Nglawan para penjajah","Mbantu rakyat supaya luwih sejahtera","Nggoleki kasugihan kanggo awake dhewe"],[0,1,2]],
+["Sikap nasionalis saka La Galigo yaiku …. (Pilih 3)",["Tresna marang tanah kelahiran","Gelem berjuang kanggo bangsa lan negara","Berjuang kanggo kepentingan awake dhewe","Peduli marang kesejahteraan rakyat"],[0,1,3]]],
+"Agama Katolik":[
+["Arti nama Musa ialah …",["Yang diminta dari Tuhan","Yang diselamatkan dari air","Yang tertawa"],1],
+["Tugas utama Musa dari Allah di gunung Horeb ialah …",["Meredakan air bah","Menghadapi angin ribut","Memimpin bangsa Israel keluar dari Mesir"],2],
+["Juru bicara Musa saat menghadap Firaun ialah kakaknya yang bernama…",["Miryam","Harun","Yusuf"],1],
+["Allah mendatangkan tulah atau bencana di Mesir sebanyak …. ",["10","9","8"],0],
+["Orang yang berseru-seru di padang gurun mengajak bertobat ialah …",["Yohanes Pembaptis","Zakheus","Bartimeus"],0],
+["Orang Farisi membawa wanita berdosa kepada Yesus maksudnya untuk …. Yesus",["Menangkap","Menegur","Mencobai"],2],
+["Yesus mengampuni wanita yang berbuat zinah agar memberi kesempatan padanya untuk…",["Bertobat","Putus asa","Malu"],0],
+["Doa yang mengajak kita mengampuni kesalahan orang lain ialah …",["Aku Percaya","Bapa Kami","Koronka"],1],
+["Yesus memberi makan 5000 orang mengajarkan pentingnya …. pada sesama yang menderita.",["Berdoa","Belajar","Berbagi"],2],
+["Yesus dibaptis oleh Yohanes Pembaptis di …",["Padang gurun","Danau Galilea","Sungai Yordan"],2],
+["Sikap baik yang dapat diteladani dari Yosua ialah … (Pilih semua)",["Taat pada Tuhan","Pemberani","Pantang menyerah giat berjuang"],[0,1,2]],
+["Bangsa Israel selalu diselamatkan karena … (Pilih 2)",["Bangsa yang subur","Bangsa pilihan Allah","Diberkati keselamatan"],[1,2]],
+["Baptisan Yohanes dan baptisan Yesus berbeda karena … (Pilih semua)",["Baptisan Yohanes tanda bertobat","Baptisan Yesus untuk pengampunan dosa","Yesus membaptis dengan Roh Kudus"],[0,1,2]],
+["Maksud sabda Yesus: Kamu harus memberi mereka makan ialah … (Pilih 2)",["Jangan menunda menolong yang membutuhkan","Peduli dan berbagi pada sesama yang miskin menderita","Berbagi pada yang disukai saja"],[0,1]],
+["Yesus membawa penebusan dosa karena Allah maha … (Pilih 2)",["Rahim","Pencipta","Pengampun"],[0,2]]],
+"PJOK":[
+["Gerakan tubuh yang dilakukan untuk berpindah tempat disebut gerakan …. ",["Nonlokomotor","Manipulatif","Lokomotor","Keseimbangan"],2],
+["Perbedaan gerak dasar jalan dan lari terletak pada tingkat …. ",["Kekuatan","Kelenturan","Keseimbangan","Kecepatan"],3],
+["Wulan terlambat, langsung berlari dan merangkak, kakinya kram karena…. ",["Kurang minum","Tidak pemanasan","Kelelahan","Tidak pemanasan dan kurang minum"],3],
+["(1) Menarik (2) Menekuk (3) Melompat ke depan (4) Mendorong. Yang merupakan gerak lokomotor adalah…. ",["1 dan 2","2 dan 4","3 saja","1 dan 4"],2],
+["Gerakan mendorong dan menarik bermanfaat untuk melatih…. ",["Kekuatan otot","Kecepatan","Kelenturan","Keseimbangan"],0],
+["Tumpuan saat melakukan pendaratan pada gerakan melompat adalah…. ",["Tumit","Kedua kaki","Satu kaki","Jinjit"],1],
+["Contoh gerakan nonlokomotor yaitu…",["Memutar lengan di tempat","Berlari","Berjalan","Melompat ke depan"],0],
+["Gerakan nonlokomotor saat memainkan hulahop adalah…",["Berjalan","Memutar pinggul","Berlari","Melompat"],1],
+["Saat berjalan ke depan, pandangan harus ke…. ",["Bawah","Samping","Depan","Belakang"],2],
+["Permainan saling mendorong bermanfaat untuk melatih…. ",["Kecepatan","Kelenturan","Keseimbangan","Kekuatan"],3],
+["Pemain dalam setiap regu sepak bola berjumlah…. ",["5 orang","7 orang","9 orang","11 orang"],3],
+["Istilah lain dari menahan bola adalah…",["Passing","Stopping","Dribbling","Shooting"],1],
+["Gerakan menggiring bola dalam sepak bola dilakukan dengan…. ",["Kaki","Tangan","Kepala","Dada"],0],
+["Permainan yang menggunakan bola kecil adalah…. ",["Sepak bola","Kasti","Basket","Voli"],1],
+["Yang termasuk dasar permainan sepak bola adalah…. ",["Memukul bola","Melempar bola","Menangkap bola","Menendang bola"],3]]
+};
+const SISWA3=["ACHMAD TAUFIKUR AL FARIZI","AHMAD AL FATIH PRAWIRA","AHMAD SYAFIQ HAMIZAN","ALMEERA AZZAHRA ALFATHUNISSA","ARISSA NAFISHA SHAREEN","ARSILA AZARA","BOY OMAN YUSUF SUWIDIA","FIKO KURNIAWAN","KEYSA RIFRINDA AFNIHANA","MUHAMMAD ALVARO BADHRIKA PRATAMA","MUHAMMAD FAREL FIRMANSYAH","MUHAMMAD FEBRIANSYAH","NAURA CHALISTHA AZAHRA","NAURA KHOIROTUS SHOLICHAH","NAYAKA SAPTA SATYA","OLIVIA WAHYUDI","UMI CHABIBA","ZARATUL FANIYA"];let DATA_AKTIF=DATA;
 function isiMapel(){sel.innerHTML='';Object.keys(DATA_AKTIF).forEach(m=>{let o=document.createElement('option');o.value=m;o.text=m+' ('+DATA_AKTIF[m].length+' soal)';sel.add(o)})}
 function gantiKelas(){
  let k=document.getElementById('kelas').value;
