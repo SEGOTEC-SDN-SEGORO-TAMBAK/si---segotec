@@ -164,10 +164,14 @@ function buatModul(k,m,f,namaGuru,nipGuru){
 
   return `<div style="line-height:1.7;text-align:left">
   <h3 style="text-align:center">MODUL AJAR PEMBELAJARAN MENDALAM</h3>
-  <p><b>Mata Pelajaran:</b> ${m} &nbsp; <b>Kelas/Fase:</b> ${k} / ${f}<br>
-  <b>Bab ${b.bab}:</b> ${b.judul} &nbsp; <b>Model:</b> ${md}<br>
-  <b>Guru:</b> ${namaGuru} (${nipGuru})<br>
-  <b>Dimensi Profil Lulusan:</b> ${dpl}</p>
+    <table style="border-collapse:collapse">
+  <tr><td style="width:230px"><b>Mata Pelajaran</b></td><td>: ${m}</td></tr>
+  <tr><td><b>Kelas / Fase</b></td><td>: ${k} / ${f}</td></tr>
+  <tr><td><b>Bab ${b.bab}</b></td><td>: ${b.judul}</td></tr>
+  <tr><td><b>Model Pembelajaran</b></td><td>: ${md}</td></tr>
+  <tr><td><b>Guru</b></td><td>: ${namaGuru} (${nipGuru})</td></tr>
+  <tr><td style="vertical-align:top"><b>Dimensi Profil Lulusan</b></td><td>: ${dpl}</td></tr>
+  </table>
 
   <p><b>A. Tujuan Pembelajaran</b></p><ul>${li(tujuan)}</ul>
   <p><b>B. Materi Pokok</b></p><ul>${li(b.materi)}</ul>
