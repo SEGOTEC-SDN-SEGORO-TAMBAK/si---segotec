@@ -123,25 +123,81 @@ function buatModul(k,m,f,namaGuru,nipGuru){
   let noBab=+document.getElementById('bab').value;
   let b=(MATERI[m][k.replace('Kelas ','')]||[]).find(x=>x.bab==noBab);
   if(!b) return '<p>Data bab belum ada untuk '+m+' '+k+'</p>';
-  let dpl={'PBL':'Penalaran Kritis, Kolaborasi, Kemandirian, Komunikasi',
-           'PjBL':'Kreativitas, Kolaborasi, Kemandirian, Komunikasi',
-           'Discovery Learning':'Penalaran Kritis, Kemandirian, Kreativitas',
-           'Inkuiri':'Penalaran Kritis, Kemandirian, Kreativitas',
-           'Diskusi':'Kolaborasi, Penalaran Kritis, Komunikasi'}[md]||'Kolaborasi, Komunikasi';
+
+  let dplModel={'PBL':['Penalaran Kritis','Kolaborasi','Kemandirian','Komunikasi'],
+    'PjBL':['Kreativitas','Kolaborasi','Kemandirian','Komunikasi'],
+    'Discovery Learning':['Penalaran Kritis','Kemandirian','Kreativitas'],
+    'Inkuiri':['Penalaran Kritis','Kemandirian','Kreativitas'],
+    'Diskusi':['Kolaborasi','Penalaran Kritis','Komunikasi']}[md]||['Kolaborasi','Komunikasi'];
+  let teks=(b.judul+' '+b.materi.join(' ')).toLowerCase();
+  if(/kuman|bersih|sehat|gigi|tangan/.test(teks)) dplModel.push('Kesehatan');
+  if(/berbeda|menghargai|teman|petugas|lingkungan/.test(teks)) dplModel.push('Kewargaan');
+  let dpl=[...new Set(dplModel)].join(', ');
+
+  let sintaks={
+   'PBL':['<b>Orientasi masalah:</b> guru menyajikan masalah nyata terkait '+b.judul.toLowerCase()+', peserta didik mengamati dan mengajukan pertanyaan.',
+          '<b>Mengorganisasi:</b> peserta didik berkelompok 4-5 anak, membagi tugas, menyiapkan alat dan bahan.',
+          '<b>Membimbing penyelidikan:</b> kelompok mencari jawaban dari buku, gambar, dan pengamatan, guru berkeliling membimbing.',
+          '<b>Menyajikan hasil:</b> setiap kelompok menyampaikan hasil diskusinya, kelompok lain menanggapi.',
+          '<b>Analisis dan evaluasi:</b> guru dan peserta didik menyimpulkan pemecahan masalah yang paling tepat.'],
+   'PjBL':['<b>Pertanyaan mendasar:</b> guru mengajukan pertanyaan pemantik proyek tentang '+b.judul.toLowerCase()+'.',
+          '<b>Merancang proyek:</b> kelompok merencanakan karya yang akan dibuat dan bahan yang dibutuhkan.',
+          '<b>Menyusun jadwal:</b> guru dan kelompok menyepakati tahapan dan waktu pengerjaan.',
+          '<b>Memantau kemajuan:</b> kelompok mengerjakan proyek, guru membimbing dan memberi masukan.',
+          '<b>Menguji hasil:</b> kelompok mempresentasikan karya, menerima tanggapan teman.',
+          '<b>Evaluasi pengalaman:</b> peserta didik menceritakan proses dan kesulitan selama membuat proyek.'],
+   'Discovery Learning':['<b>Stimulasi:</b> guru menunjukkan gambar atau benda terkait '+b.judul.toLowerCase()+'.',
+          '<b>Identifikasi masalah:</b> peserta didik mengajukan pertanyaan dari hasil pengamatan.',
+          '<b>Pengumpulan data:</b> peserta didik mengamati, membaca, dan mencoba sendiri.',
+          '<b>Pengolahan data:</b> peserta didik mengelompokkan dan mendiskusikan temuan.',
+          '<b>Pembuktian:</b> peserta didik memeriksa kembali temuannya bersama guru.',
+          '<b>Menarik kesimpulan:</b> peserta didik menyampaikan kesimpulan dengan bahasa sendiri.'],
+   'Diskusi':['<b>Penyampaian topik:</b> guru menyampaikan topik '+b.judul.toLowerCase()+' dan aturan diskusi.',
+          '<b>Diskusi kelompok:</b> setiap kelompok membahas pertanyaan pemandu dari guru.',
+          '<b>Presentasi:</b> perwakilan kelompok menyampaikan hasil diskusi.',
+          '<b>Tanggapan:</b> kelompok lain bertanya dan memberi pendapat.',
+          '<b>Kesimpulan:</b> guru merangkum hasil diskusi bersama peserta didik.']
+  }[md]||[];
+
   let li=a=>a.map(x=>'<li>'+x+'</li>').join('');
-  return `<div style="line-height:1.6">
+  let tujuan=b.materi.map(x=>'Peserta didik mampu memahami dan mempraktikkan: '+x.toLowerCase());
+
+  return `<div style="line-height:1.7;text-align:left">
   <h3 style="text-align:center">MODUL AJAR PEMBELAJARAN MENDALAM</h3>
   <p><b>Mata Pelajaran:</b> ${m} &nbsp; <b>Kelas/Fase:</b> ${k} / ${f}<br>
-  <b>Bab ${b.bab}:</b> ${b.judul}<br>
-  <b>Model:</b> ${md} &nbsp; <b>Guru:</b> ${namaGuru} (${nipGuru})<br>
+  <b>Bab ${b.bab}:</b> ${b.judul} &nbsp; <b>Model:</b> ${md}<br>
+  <b>Guru:</b> ${namaGuru} (${nipGuru})<br>
   <b>Dimensi Profil Lulusan:</b> ${dpl}</p>
-  <p><b>Materi Pokok</b></p><ul>${li(b.materi)}</ul>
+
+  <p><b>A. Tujuan Pembelajaran</b></p><ul>${li(tujuan)}</ul>
+  <p><b>B. Materi Pokok</b></p><ul>${li(b.materi)}</ul>
   <p><b>Kata Kunci:</b> ${b.kataKunci}</p>
-  <p><b>Kegiatan Awal</b><br>Guru membuka dengan pertanyaan pemantik tentang ${b.judul.toLowerCase()}, mengaitkannya dengan pengalaman peserta didik sehari-hari, lalu menyampaikan tujuan pembelajaran.</p>
-  <p><b>Memahami</b><br>Peserta didik mengamati dan mendengarkan penjelasan tentang ${b.materi[0].toLowerCase()}, kemudian berdiskusi dan bertanya tentang hal yang belum dipahami.</p>
-  <p><b>Mengaplikasi</b><br>Dengan model ${md}, peserta didik berkelompok mempraktikkan materi: ${b.materi.slice(1).join('; ').toLowerCase()}. Setiap kelompok menyampaikan hasilnya di depan kelas.</p>
-  <p><b>Merefleksi</b><br>Peserta didik menyebutkan hal baru yang dipelajari tentang ${b.judul.toLowerCase()}, kesulitan yang dialami, dan hal yang ingin dipelajari lebih lanjut. Guru memberi penguatan dan umpan balik.</p>
-  <p><b>Asesmen</b><br>Observasi keaktifan dan kerja sama, tanya jawab lisan tentang ${b.kataKunci}, serta hasil kerja kelompok.</p>
+
+  <p><b>C. Kegiatan Pembelajaran</b></p>
+  <p><b>1. Kegiatan Awal</b></p>
+  <ul><li>Guru membuka pembelajaran, berdoa, dan memeriksa kehadiran.</li>
+  <li>Apersepsi: guru bertanya tentang pengalaman peserta didik terkait ${b.judul.toLowerCase()}.</li>
+  <li>Guru menyampaikan tujuan pembelajaran dan kegiatan yang akan dilakukan.</li></ul>
+
+  <p><b>2. Kegiatan Inti</b></p>
+  <p><i>Memahami</i></p>
+  <ul><li>Peserta didik mengamati gambar, benda, atau cerita tentang ${b.materi[0].toLowerCase()}.</li>
+  <li>Guru menjelaskan materi ${b.kataKunci} dengan contoh yang dekat dengan kehidupan anak.</li>
+  <li>Peserta didik bertanya dan menjawab pertanyaan guru.</li></ul>
+  <p><i>Mengaplikasi (sintaks ${md})</i></p>
+  <ol>${li(sintaks)}</ol>
+  <p>Materi yang diaplikasikan: ${b.materi.slice(1).join('; ').toLowerCase()}.</p>
+
+  <p><b>3. Kegiatan Penutup</b></p>
+  <p><i>Merefleksi</i></p>
+  <ul><li>Peserta didik menyebutkan hal baru yang dipelajari tentang ${b.judul.toLowerCase()}.</li>
+  <li>Peserta didik menyampaikan kesulitan dan hal yang paling disukai hari ini.</li>
+  <li>Guru memberi penguatan, umpan balik, dan menyampaikan kegiatan pertemuan berikutnya.</li></ul>
+
+  <p><b>D. Asesmen</b></p>
+  <ul><li><b>Sikap:</b> observasi kerja sama, tanggung jawab, dan keberanian menyampaikan pendapat.</li>
+  <li><b>Pengetahuan:</b> tanya jawab lisan tentang ${b.kataKunci}.</li>
+  <li><b>Keterampilan:</b> hasil kerja dan presentasi kelompok.</li></ul>
   </div>`;
 }
   function tampil(){
