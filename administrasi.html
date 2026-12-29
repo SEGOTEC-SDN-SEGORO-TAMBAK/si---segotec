@@ -20,18 +20,18 @@ button{background:#e65100;color:white;border:none;padding:12px;width:100%;border
 <body>
 <div id="login" class="card">
 <h1>📂 Administrasi Guru</h1><p style="text-align:center">SDN SEGORO TAMBAK<br>SEGOTEC - Administrasi</p>
-<label>Login Pakai NIP:</label>
-<input id="nip" placeholder="Masukkan NIP" inputmode="numeric">
-<button onclick="login()">Masuk</button>
+<label>Login Pakai Nama (tanpa spasi):</label>
+<input id="nip" placeholder="Contoh: sitiaminah"><button onclick="login()">Masuk</button>
 <button onclick="location.href='index.html'" style="background:#777">Kembali ke Rumah SEGOTEC</button>
 <p style="font-size:12px;text-align:center;color:#777">Guru: Upload administrasi<br>Kepala Sekolah: Approve administrasi guru</p>
 </div>
 
 <div id="guruPage" class="card hidden">
 <h2>Halo, <span id="namaGuru"></span> 👋</h2>
-<p>NIP: <span id="nipGuru"></span> | <span id="hariInfo"></span></p>
+<p>Login: <span id="nipGuru"></span> | <span id="hariInfo"></span></p>
 <h3>📤 Upload Administrasi - Tahun Ajaran 2026/2027</h3>
 <p style="font-size:13px">Pilih file dari HP / Laptop, lalu klik Simpan. File akan tercatat dan menunggu approve Kepala Sekolah.</p>
+<button onclick="location.href='perangkat.html'">📚 Buat Prota / Promes / ATP</button>  
 <div class="blok"><b>1. Program Tahunan (Prota)</b><input type="file" id="f1"></div>
 <div class="blok"><b>2. Program Semester (Promes)</b><input type="file" id="f2"></div>
 <div class="blok"><b>3. Leger / Daftar Nilai</b><input type="file" id="f3"></div>
