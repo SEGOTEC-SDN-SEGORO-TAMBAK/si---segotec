@@ -172,6 +172,8 @@ function buatModul(k,m,f,namaGuru,nipGuru){
   <tr><td><b>Kelas / Fase</b></td><td>: ${k} / ${f}</td></tr>
   <tr><td><b>Bab ${b.bab}</b></td><td>: ${b.judul}</td></tr>
   <tr><td><b>Model Pembelajaran</b></td><td>: ${md}</td></tr>
+    <tr><td><b>Sekolah</b></td><td>: ${SEKOLAH}</td></tr>
+  <tr><td><b>Alokasi Waktu</b></td><td>: 2 JP x 35 menit</td></tr>
   <tr><td><b>Guru</b></td><td>: ${namaGuru} (${nipGuru})</td></tr>
   <tr><td style="vertical-align:top"><b>Dimensi Profil Lulusan</b></td><td>: ${dpl}</td></tr>
   </table>
@@ -205,6 +207,12 @@ function buatModul(k,m,f,namaGuru,nipGuru){
   <ul><li><b>Sikap:</b> observasi kerja sama, tanggung jawab, dan keberanian menyampaikan pendapat.</li>
   <li><b>Pengetahuan:</b> tanya jawab lisan tentang ${b.kataKunci}.</li>
   <li><b>Keterampilan:</b> hasil kerja dan presentasi kelompok.</li></ul>
+    <table style="width:100%;margin-top:40px;text-align:center">
+  <tr><td style="width:50%">Mengetahui,<br>Kepala Sekolah<br><br><br><br>
+  <b><u>${KEPSEK}</u></b><br>NIP. ${NIP_KEPSEK}</td>
+  <td>Guru Kelas ${k.replace('Kelas ','')}<br><br><br><br><br>
+  <b><u>${namaGuru}</u></b><br>NIP. ${nipGuru}</td></tr>
+  </table>
   </div>`;
 }
   function tampil(){
