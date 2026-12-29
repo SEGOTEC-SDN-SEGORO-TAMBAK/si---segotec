@@ -53,7 +53,7 @@ let h='<div style="background:#e8f5ee;padding:12px;border-radius:8px;margin-top:
 h+='<h3>'+j+' '+m+' '+k+'</h3><p>Guru: '+guru[k]+'</p>';
 h+='<table><tr><th>No</th><th>Tujuan Pembelajaran</th><th>JP</th><th>'+(j=='Promes'?'Bulan':'Semester')+'</th></tr>';
 TP[k][m].forEach(t=>{h+='<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+(j=='Promes'?t[4]:t[3])+'</td></tr>'});
-document.getElementById('hasil').innerHTML=h+'</table>';
-}
+h+='</table><div style="margin-top:32px;line-height:1.6"><p>Telah diverifikasi dan disetujui:</p><table style="border:0"><tr><td style="border:0;width:50%">Mengetahui,<br>Kepala Sekolah<br><br><br><br><b><u>Azis Farkhan, S.Pd., M.Pd.</u></b><br>NIP. 197208251994011001</td><td style="border:0">Segoro Tambak, '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>Guru '+k+'<br><br><br><br><b><u>'+guru[k]+'</u></b><br>NIP. ........................</td></tr></table></div>';
+document.getElementById('hasil').innerHTML=h;}
 tampil();
 </script></body></html>
