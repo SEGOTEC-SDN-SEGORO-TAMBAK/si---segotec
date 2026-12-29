@@ -15,7 +15,61 @@ th{background:#0a7a42;color:#fff}@media print{button,select,h1,h2,button,label{d
 <select id="jenis"><option>Prota</option><option>Modul Ajar</option>Promes</option><option>ATP</option></select>
 <select id="model"><option>PBL</option><option>PjBL</option><option>Discovery Learning</option><option>Inquiry</option><option>Konvensional</option></select><select id="pertemuan"><option>1 Pertemuan</option><option>2 Pertemuan</option><option>3 Pertemuan</option><option>4 Pertemuan</option></select><select id="elemen"><option>Elemen 1</option><option>Elemen 2</option><option>Elemen 3</option><option>Elemen 4</option></select><button onclick="tampil()">Tampilkan</button><button onclick="window.print()">🖨️ Print / Simpan PDF</button>
 <div id="hasil"></div></div>
-<script>
+const MATERI = {
+  "Bahasa Indonesia": {
+    "1": [
+      { bab:1, judul:"Bunyi Apa?",
+        materi:["Bunyi di sekitar: kendaraan, hewan, alam, dan benda",
+                "Memperkenalkan diri: nama, usia, kesukaan",
+                "Pancaindra: mata melihat, telinga mendengar, hidung mencium, lidah mengecap, kulit meraba",
+                "Mengenal huruf B dan bunyinya"],
+        kataKunci:"bunyi, pancaindra, huruf B" },
+      { bab:2, judul:"Ayo Bermain!",
+        materi:["Bermain bersama teman dengan aman dan bergantian",
+                "Tanda tanya (?) untuk bertanya, tanda seru (!) untuk perintah atau ajakan",
+                "Mengenal huruf H dan C beserta bunyinya",
+                "Mengungkapkan perasaan saat bermain"],
+        kataKunci:"bermain aman, tanda tanya, tanda seru, huruf H dan C" },
+      { bab:3, judul:"Awas Kuman!",
+        materi:["Kuman penyebab sakit dan cara mencegahnya",
+                "Cuci tangan pakai sabun, gosok gigi, mandi teratur",
+                "Mengenal huruf T dan M beserta bunyinya",
+                "Kata tanya: apa, siapa, di mana"],
+        kataKunci:"kuman, cuci tangan, hidup bersih, huruf T dan M" },
+      { bab:4, judul:"Aku Bisa!",
+        materi:["Kemampuan diri: membaca, berhitung, bernyanyi, berolahraga",
+                "Berlatih agar semakin bisa dan tidak mudah menyerah",
+                "Mengenal huruf K dan G beserta bunyinya",
+                "Kalimat sederhana tentang kemampuan diri"],
+        kataKunci:"kemampuan diri, berlatih, huruf K dan G" },
+      { bab:5, judul:"Teman Baru",
+        materi:["Berkenalan dengan teman baru dengan sopan",
+                "Kata ajaib: tolong, maaf, terima kasih, permisi",
+                "Tanda titik (.) di akhir kalimat berita",
+                "Menyapa dan bertanya kabar"],
+        kataKunci:"berkenalan, kata ajaib, tanda titik" },
+      { bab:6, judul:"Temanku Berbeda",
+        materi:["Perbedaan teman: warna kulit, rambut, kesukaan, kemampuan",
+                "Menghargai perbedaan dan tidak mengejek teman",
+                "Mengenal huruf G dan bunyinya dalam kata",
+                "Bermain bersama semua teman"],
+        kataKunci:"perbedaan, menghargai teman, huruf G" },
+      { bab:7, judul:"Aku Ingin",
+        materi:["Kebutuhan dan keinginan: bedanya",
+                "Mengenal uang dan kegunaannya untuk membeli",
+                "Menabung untuk membeli barang yang diinginkan",
+                "Meminta dengan sopan, tidak memaksa"],
+        kataKunci:"kebutuhan, keinginan, uang, menabung" },
+      { bab:8, judul:"Di Sekitar Rumah",
+        materi:["Letak dan arah: depan, belakang, samping, kiri, kanan",
+                "Peta sederhana lingkungan rumah dan sekolah",
+                "Petugas di sekitar: guru, dokter, polisi, pemadam kebakaran",
+                "Menyebutkan alamat rumah sederhana"],
+        kataKunci:"letak dan arah, peta sederhana, petugas" }
+    ]
+  }
+};
+  <script>
 let guru={"Kelas 1":"Siti Aminah, S.Pd.SD","Kelas 2":"Rossa Anjar Devi, S.Pd","Kelas 3":"Farisah Al-Mirroh, S.Pd","Kelas 4":"Tio Putra Wibisono","Kelas 5":"Jazilatul Hikmyah, S.Pd","Kelas 6":"Irwan Wibisono, S.Pd"};
 let guruMapel={"PJOK":"Wedar Ari Widodo, S.Pd","Pendidikan Agama Islam":"Ahmad Misbahul Ulum, S.Pd.I"};
 let nip={"Kelas 1":"NIP. 196802082006042005","Kelas 2":"NIP. 199709122025212109","Kelas 3":"NIP. 200004042025212087","Kelas 4":"","Kelas 5":"NIP. 198906212020122010","Kelas 6":"NIP. 197003192007011014"};
