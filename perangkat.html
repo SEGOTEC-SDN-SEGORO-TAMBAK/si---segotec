@@ -17,9 +17,10 @@ th{background:#0a7a42;color:#fff}@media print{button,select{display:none}}</styl
 <button onclick="window.print()">🖨️ Print / Simpan PDF</button>
 <div id="hasil"></div></div>
 <script>
-let guru={"Kelas 1":"Siti Aminah","Kelas 2":"Rosa","Kelas 3":"Farisa","Kelas 4":"Tio","Kelas 5":"Jazilatul","Kelas 6":"Irwan"};
-let guruMapel={"PJOK":"Wedar","Pendidikan Agama Islam":"Ulum"};
-let bln=["Juli","Agustus","September","Oktober","November","Desember","Januari","Februari","Maret","April","Mei","Juni"];
+let guru={"Kelas 1":"Siti Aminah, S.Pd.SD","Kelas 2":"Rossa Anjar Devi, S.Pd","Kelas 3":"Farisah Al-Mirroh, S.Pd","Kelas 4":"Tio Putra Wibisono","Kelas 5":"Jazilatul Hikmyah, S.Pd","Kelas 6":"Irwan Wibisono, S.Pd"};
+let guruMapel={"PJOK":"Wedar Ari Widodo, S.Pd","Pendidikan Agama Islam":"Ahmad Misbahul Ulum, S.Pd.I"};
+let nip={"Kelas 1":"NIP. 196802082006042005","Kelas 2":"NIP. 199709122025212109","Kelas 3":"NIP. 200004042025212087","Kelas 4":"","Kelas 5":"NIP. 198906212020122010","Kelas 6":"NIP. 197003192007011014"};
+let nipMapel={"PJOK":"NIP. 197507072009021002","Pendidikan Agama Islam":"NIP. 198103152025211017"};let bln=["Juli","Agustus","September","Oktober","November","Desember","Januari","Februari","Maret","April","Mei","Juni"];
 function D(a){return a.map((t,i)=>[(i<6?"1.":"2.")+(i%6+1),t,6,i<6?1:2,bln[i]])}
 let CP={
 "Fase A":{
@@ -58,13 +59,14 @@ let m=document.getElementById('mapel').value;
 let j=document.getElementById('jenis').value;
 let f=(k=="Kelas 1"||k=="Kelas 2")?"Fase A":(k=="Kelas 3"||k=="Kelas 4")?"Fase B":"Fase C";
 let namaGuru=guruMapel[m]||guru[k];
+let nipGuru=nipMapel[m]||nip[k];
 document.getElementById('fase').value=f;
 if(!TP[k][m]){document.getElementById('hasil').innerHTML='<p><b>'+m+' mulai ada di Kelas 3 Pak.</b></p>';return;}
 let h='<div style="background:#e8f5ee;padding:12px;border-radius:8px;margin-top:12px;line-height:1.6"><b>CP '+f+' '+m+'</b><br><i>SK Kepala BSKAP Nomor 046/H/KR/2025</i><p>Pada akhir '+f+', murid memiliki kemampuan sebagai berikut.</p><p>'+CP[f][m]+'</p></div>';
 h+='<h3>'+j+' '+m+' '+k+'</h3><p>Guru: '+namaGuru+'</p>';
 h+='<table><tr><th>No</th><th>Tujuan Pembelajaran</th><th>JP</th><th>'+(j=='Promes'?'Bulan':'Semester')+'</th></tr>';
 TP[k][m].forEach(t=>{h+='<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+(j=='Promes'?t[4]:t[3])+'</td></tr>'});
-h+='</table><div style="margin-top:32px;line-height:1.6"><p>Telah diverifikasi dan disetujui:</p><table style="border:0"><tr><td style="border:0;width:50%">Mengetahui,<br>Kepala Sekolah<br><br><br><br><b><u>Azis Farkhan, S.Pd., M.Pd.</u></b><br>NIP. 197208251994011001</td><td style="border:0">Segoro Tambak, '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>Guru '+k+'<br><br><br><br><b><u>'+namaGuru+'</u></b><br>NIP. ........................</td></tr></table></div>';
+h+='</table><div style="margin-top:32px;line-height:1.6"><p>Telah diverifikasi dan disetujui:</p><table style="border:0"><tr><td style="border:0;width:50%">Mengetahui,<br>Kepala Sekolah<br><br><br><br><b><u>Azis Farkhan, S.Pd., M.Pd.</u></b><br>NIP. 197208251994011001</td><td style="border:0">Segoro Tambak, '+new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'<br>Guru '+k+'<br><br><br><br><b><u>'+namaGuru+'</u></b><br>'+nipGuru+'</td></tr></table></div>';
 document.getElementById('hasil').innerHTML=h;}
 tampil();
 </script></body></html>
