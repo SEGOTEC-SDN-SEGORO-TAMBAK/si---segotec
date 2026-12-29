@@ -126,5 +126,88 @@ alert('Status diubah jadi: '+status);
 tampilKepsek();
 }
 </script>
+  <div id="buatAdmin"></div>
+<script>
+(function(){
+let isi=`
+<style>
+details{background:#fff8e1;border:1px solid #ffcc80;border-radius:12px;padding:12px;margin:10px 0}
+summary{font-weight:bold;color:#e65100;cursor:pointer;font-size:16px}
+.print{background:#2e7d32;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;margin-top:10px;cursor:pointer}
+</style>
+<h3>📚 Buat Administrasi - Tinggal Klik ▼</h3>
+<p>SDN Segoro Tambak | Tahun Ajaran 2026/2027 | Kalender Pendidikan Sidoarjo</p>
+
+<details open><summary>▼ FASE A (Kelas 1-2)</summary>
+<details open><summary>▼ Kelas 1</summary>
+<details open><summary>▼ Bahasa Indonesia (6 JP/minggu)</summary>
+
+<details><summary>▼ CP Fase A</summary>
+<div id="cp">
+<h2>CP Bahasa Indonesia Fase A - Kelas 1</h2>
+<p><b>Menyimak:</b> Memahami informasi dari percakapan tentang diri, keluarga, dan lingkungan sekitar; memahami pesan teks sastra yang dibacakan/didengarkan.</p>
+<p><b>Membaca dan Memirsa:</b> Membaca kata-kata sederhana dengan fasih tentang diri, keluarga, kesehatan, dan lingkungan sekitar; memahami isi bacaan/tayangan.</p>
+<p><b>Berbicara dan Mempresentasikan:</b> Bertanya, menjawab, menanggapi dengan santun; mengungkapkan perasaan dan gagasan lisan; menceritakan kembali isi teks.</p>
+<p><b>Menulis:</b> Menulis permulaan dengan benar; tulisan tangan semakin baik; menulis teks sederhana beberapa kalimat tentang diri, keluarga, lingkungan sekitar.</p>
+</div>
+<button class="print" onclick="printBagian('cp')">🖨️ Print CP</button>
+</details>
+
+<details><summary>▼ TP Kelas 1</summary>
+<div id="tp">
+<h2>TP Bahasa Indonesia Kelas 1</h2>
+<ol>
+<li>Menyimak percakapan tentang diri dan keluarga, menyebutkan informasi pentingnya.</li>
+<li>Mengenal bunyi dan bentuk huruf, membaca suku kata dan kata sederhana.</li>
+<li>Membaca kalimat sederhana dengan fasih dan memahami isinya.</li>
+<li>Bertanya dan menjawab dengan santun tentang diri, keluarga, lingkungan.</li>
+<li>Menceritakan kembali isi cerita yang didengar/dibaca.</li>
+<li>Menulis huruf, kata, dan kalimat sederhana dengan benar.</li>
+<li>Menulis teks sederhana tentang diri dan keluarga.</li>
+</ol>
+</div>
+<button class="print" onclick="printBagian('tp')">🖨️ Print TP</button>
+</details>
+
+<details><summary>▼ ATP, Prota, Promes</summary>
+<div id="atp">
+<h2>ATP / Prota / Promes Bahasa Indonesia Kelas 1</h2>
+<p><b>Semester Ganjil:</b> MPLS 13-17 Juli 2026, hari efektif 130 hari, Asesmen Sumatif 7-12 Desember 2026, Rapor 23 Desember 2026.</p>
+<p><b>Semester Genap:</b> hari efektif 69 + 18 fakultatif, Asesmen Sumatif 7-12 Juni 2027, Rapor 19 Juni 2027.</p>
+<p>Urutan materi: diri dan keluarga, bunyi huruf, suku kata, kata sederhana, kalimat sederhana, cerita sederhana, menulis kalimat, teks tentang lingkungan.</p>
+</div>
+<button class="print" onclick="printBagian('atp')">🖨️ Print ATP/Prota/Promes</button>
+</details>
+
+<details><summary>▼ Modul Ajar</summary>
+<div id="modul">
+<h2>Modul Ajar Bahasa Indonesia Kelas 1</h2>
+<p>Sekolah: SDN Segoro Tambak<br>Kelas/Fase: 1 / A<br>Mapel: Bahasa Indonesia<br>Alokasi: 6 JP/minggu</p>
+<p><b>Tujuan:</b> Murid membaca kata sederhana dan menceritakan kembali isinya.</p>
+<p><b>Kegiatan:</b> Pembuka dan apersepsi, menyimak cerita guru, membaca bersama, berlatih berpasangan, menulis kata/kalimat, refleksi dan penutup.</p>
+<p><b>Asesmen:</b> Observasi membaca, tanya jawab, hasil tulisan.</p>
+</div>
+<button class="print" onclick="printBagian('modul')">🖨️ Print Modul Ajar</button>
+</details>
+
+</details>
+<details><summary>▶ Matematika</summary><p>Segera dibuat.</p></details>
+<details><summary>▶ Pendidikan Pancasila</summary><p>Segera dibuat.</p></details>
+</details>
+<details><summary>▶ Kelas 2</summary><p>Segera dibuat.</p></details>
+</details>
+
+<details><summary>▶ FASE B (Kelas 3-4)</summary><p>Segera dibuat.</p></details>
+<details><summary>▶ FASE C (Kelas 5-6)</summary><p>Segera dibuat.</p></details>
+`;
+let guru=document.getElementById('guruPage');
+if(guru){let d=document.createElement('div');d.innerHTML=isi;guru.appendChild(d);}
+window.printBagian=function(id){
+let w=window.open('','_blank');
+w.document.write('<html><head><title>Print Administrasi</title></head><body style="font-family:Arial;padding:30px"><h3>SDN SEGORO TAMBAK - SEGOTEC</h3>'+document.getElementById(id).innerHTML+'</body></html>');
+w.document.close();w.focus();w.print();
+};
+})();
+</script>
 </body>
 </html>
