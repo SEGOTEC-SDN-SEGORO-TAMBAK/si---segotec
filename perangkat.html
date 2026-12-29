@@ -10,15 +10,15 @@ th,td{border:1px solid #999;padding:8px;text-align:left}
 th{background:#0a7a42;color:#fff}@media print{button,select{display:none}}</style>
 </head><body><div class="kotak">
 <h2>📚 Perangkat Ajar SDN Segoro Tambak</h2>
-<select id="fase"><option>Fase A</option><option>Fase B</option></select>
-<select id="kelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option></select>
-<select id="mapel"><option>Bahasa Indonesia</option><option>Matematika</option><option>Pendidikan Pancasila</option><option>IPAS</option><option>PJOK</option><option>Pendidikan Agama Islam</option></select>
+<select id="fase"><option>Fase A</option><option>Fase B</option><option>Fase C</option></select>
+<select id="kelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option></select><select id="mapel"><option>Bahasa Indonesia</option><option>Matematika</option><option>Pendidikan Pancasila</option><option>IPAS</option><option>PJOK</option><option>Pendidikan Agama Islam</option></select>
 <select id="jenis"><option>Prota</option><option>Promes</option><option>ATP</option></select>
 <button onclick="tampil()">Tampilkan</button>
 <button onclick="window.print()">🖨️ Print / Simpan PDF</button>
 <div id="hasil"></div></div>
 <script>
-let guru={"Kelas 1":"Siti Aminah","Kelas 2":"Rosa","Kelas 3":"Farisa","Kelas 4":"Tio"};
+let guru={"Kelas 1":"Siti Aminah","Kelas 2":"Rosa","Kelas 3":"Farisa","Kelas 4":"Tio","Kelas 5":"Jazilatul","Kelas 6":"Irwan"};
+let guruMapel={"PJOK":"Wedar","Pendidikan Agama Islam":"Ulum"};
 let bln=["Juli","Agustus","September","Oktober","November","Desember","Januari","Februari","Maret","April","Mei","Juni"];
 function D(a){return a.map((t,i)=>[(i<6?"1.":"2.")+(i%6+1),t,6,i<6?1:2,bln[i]])}
 let CP={
