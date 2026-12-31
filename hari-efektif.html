@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Efektif - SEGOTEC</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff3e0;margin:0;padding:14px}
+.kotak{background:#fff;border-radius:16px;padding:18px;max-width:760px;margin:auto;box-shadow:0 2px 8px #0002}
+h1{color:#e65100;text-align:center;margin:0}
+button{font-size:16px;padding:10px 14px;margin:4px;border:0;border-radius:10px;background:#e65100;color:#fff}
+.semester{background:#ffe0b2;color:#e65100;font-weight:bold}
+.semester.aktif{background:#e65100;color:#fff}
+.hijau{background:#28a745;font-size:18px;width:100%;padding:13px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{border:1px solid #ddd;padding:6px;text-align:center}
+th{background:#fff3e0;color:#e65100}
+td:first-child{text-align:left;font-weight:bold}
+input{width:38px;padding:6px;text-align:center;font-size:15px;border:1px solid #ccc;border-radius:6px}
+a{color:#e65100}
+</style>
+</head>
+<body>
+<div class="kotak">
+<h1>📅 HARI EFEKTIF</h1>
+<p style="text-align:center">Kalender Pendidikan Kab. Sidoarjo<br>Tahun Ajaran 2026/2027</p>
+<p style="text-align:center">
+<button class="semester" id="btnGanjil" onclick="pilihSemester('ganjil')">Semester Ganjil</button>
+<button class="semester" id="btnGenap" onclick="pilihSemester('genap')">Semester Genap</button>
+</p>
+<div id="tabelHari"></div>
+<h3>Isi JP per Hari Sesuai Jadwal Mingguan</h3>
+<p>Kosongkan atau isi 0 kalau hari itu tidak ada mapelnya.</p>
+<div id="tabelJadwal"></div>
+<button class="hijau" onclick="hitung()">🧮 Hitung Total JP Satu Semester</button>
+<div id="hasil"></div>
+<p><a href="index.html">⬅ Kembali ke SEGOTEC</a></p>
+</div>
+<script>
+const hari=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const dataHari={
+ganjil:{judul:"Semester Ganjil: 130 hari efektif",
+bulan:[["Juli 2026",[3,3,3,3,3,2]],["Agustus 2026",[4,3,4,4,4,5]],["September 2026",[4,5,5,4,4,4]],["Oktober 2026",[4,4,4,4,4,4]],["November 2026",[5,4,4,4,4,4]],["Desember 2026",[2,3,3,2,2,2]]],
+total:[22,22,23,21,21,21]},
+genap:{judul:"Semester Genap: 69 hari efektif",
+bulan:[["Januari 2027",[4,3,4,4,4,4]],["Februari 2027",[1,1,1,1,1,0]],["Maret 2027",[1,1,1,2,2,2]],["April 2027",[1,0,0,0,0,1]],["Mei 2027",[4,4,4,1,4,4]],["Juni 2027",[1,1,1,2,2,2]]],
+total:[12,10,11,10,13,13]}
+};
+const mapel=["Bahasa Indonesia","Matematika","Pendidikan Pancasila","IPAS","Bahasa Inggris","PJOK","Pendidikan Agama Islam","Seni Budaya","Muatan Lokal"];
+let semester="ganjil";
+function pilihSemester(s){
+ semester=s;
+ document.getElementById("btnGanjil").className="semester"+(s=="ganjil"?" aktif":"");
+ document.getElementById("btnGenap").className="semester"+(s=="genap"?" aktif":"");
+ tampilHari();
+ document.getElementById("hasil").innerHTML="";
+}
+function tampilHari(){
+ const d=dataHari[semester];
+ let h="<h3>"+d.judul+"</h3><table><tr><th>Bulan</th>";
+ hari.forEach(x=>h+="<th>"+x.slice(0,3)+"</th>");
+ h+="<th>Total</th></tr>";
+ d.bulan.forEach(b=>{
+  h+="<tr><td>"+b[0]+"</td>";
+  b[1].forEach(n=>h+="<td>"+n+"</td>");
+  h+="<td><b>"+b[1].reduce((a,c)=>a+c,0)+"</b></td></tr>";
+ });
+ h+="<tr><td>Total</td>";
+ d.total.forEach(n=>h+="<td><b>"+n+"</b></td>");
+ h+="<td><b>"+d.total.reduce((a,c)=>a+c,0)+"</b></td></tr></table>";
+ document.getElementById("tabelHari").innerHTML=h;
+}
+function tampilJadwal(){
+ let h="<table><tr><th>Mapel</th>";
+ hari.forEach(x=>h+="<th>"+x.slice(0,3)+"</th>");
+ h+="</tr>";
+ mapel.forEach((m,i)=>{
+  h+="<tr><td>"+m+"</td>";
+  for(let d=0;d<6;d++){
+   h+='<td><input type="number" min="0" value="0" id="jp-'+i+'-'+d+'"></td>';
+  }
+  h+="</tr>";
+ });
+ document.getElementById("tabelJadwal").innerHTML=h+"</table>";
+}
+function hitung(){
+ const total=dataHari[semester].total;
+ let h="<h3>Hasil "+dataHari[semester].judul+"</h3>";
+ h+="<table><tr><th>Mapel</th><th>JP per Minggu</th><th>Pertemuan</th><th>Total JP</th></tr>";
+ let semuaJP=0;
+ mapel.forEach((m,i)=>{
+  let jpMinggu=0,pertemuan=0,totalJP=0;
+  for(let d=0;d<6;d++){
+   const jp=Number(document.getElementById("jp-"+i+"-"+d).value)||0;
+   jpMinggu+=jp;
+   if(jp>0) pertemuan+=total[d];
+   totalJP+=jp*total[d];
+  }
+  semuaJP+=totalJP;
+  if(jpMinggu>0){
+   h+="<tr><td>"+m+"</td><td>"+jpMinggu+"</td><td>"+pertemuan+"</td><td><b>"+totalJP+"</b></td></tr>";
+  }
+ });
+ h+="</table><p><b>Total semua mapel: "+semuaJP+" JP satu semester</b></p>";
+ document.getElementById("hasil").innerHTML=h;
+}
+tampilJadwal();
+pilihSemester("ganjil");
+</script>
+</body>
+</html>
