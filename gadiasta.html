@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GADIASTA - Hangman</title>
+<style>
+body{font-family:Arial,sans-serif;background:#dff3fb;margin:0;padding:16px;text-align:center}
+.kotak{background:#fff;border-radius:16px;padding:20px;max-width:520px;margin:auto;box-shadow:0 2px 8px #0002}
+h1{color:#0877b8;margin:0}
+#gambar{font-size:64px;margin:10px}
+#kata{font-size:34px;letter-spacing:8px;font-weight:bold;color:#0877b8}
+button{font-size:18px;padding:10px 13px;margin:4px;border:0;border-radius:10px;background:#1597d6;color:#fff}
+button:disabled{background:#bbb}
+.tombol-besar{background:#28a745;font-size:20px;padding:12px 24px}
+a{color:#0877b8}
+</style>
+</head>
+<body>
+<div class="kotak">
+<h1>🎮 GADIASTA</h1>
+<p>Game Edukasi Digital Anak Segoro Tambak</p>
+<h2>🪢 HANGMAN</h2>
+<p id="petunjuk"></p>
+<div id="gambar">😀</div>
+<p>Nyawa: <b id="nyawa"></b></p>
+<div id="kata"></div>
+<p id="pesan"></p>
+<div id="huruf"></div>
+<br>
+<button class="tombol-besar" onclick="mulai()">🔄 Kata Baru</button>
+<p><a href="index.html">⬅ Kembali ke SEGOTEC</a></p>
+</div>
+<script>
+const daftar=[
+{kata:"SEGITIGA",petunjuk:"Bangun datar bersisi tiga"},
+{kata:"PERSEGI",petunjuk:"Empat sisinya sama panjang"},
+{kata:"LINGKARAN",petunjuk:"Bentuknya seperti roda"},
+{kata:"PECAHAN",petunjuk:"Bagian dari satu kesatuan, contohnya setengah"},
+{kata:"BILANGAN",petunjuk:"Angka yang dipakai untuk menghitung"},
+{kata:"SUDUT",petunjuk:"Pertemuan dua garis, diukur dengan busur"},
+{kata:"DIAGRAM",petunjuk:"Gambar untuk menunjukkan data"},
+{kata:"KELILING",petunjuk:"Jumlah panjang semua sisi bangun"},
+{kata:"PENJUMLAHAN",petunjuk:"Operasi tambah dalam Matematika"},
+{kata:"PENGURANGAN",petunjuk:"Operasi kurang dalam Matematika"}
+];
+let jawaban="",tertebak=[],salah=0;
+const wajah=["😀","🙂","😐","😟","😨","😱","💀"];
+function mulai(){
+ const acak=daftar[Math.floor(Math.random()*daftar.length)];
+ jawaban=acak.kata; tertebak=[]; salah=0;
+ document.getElementById("petunjuk").innerText="Petunjuk: "+acak.petunjuk;
+ document.getElementById("pesan").innerText="";
+ const wadah=document.getElementById("huruf"); wadah.innerHTML="";
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(h=>{
+   const b=document.createElement("button"); b.innerText=h;
+   b.onclick=()=>tebak(h,b); wadah.appendChild(b);
+ });
+ tampil();
+}
+function tampil(){
+ document.getElementById("kata").innerText=jawaban.split("").map(h=>tertebak.includes(h)?h:"_").join(" ");
+ document.getElementById("nyawa").innerText=6-salah;
+ document.getElementById("gambar").innerText=wajah[salah];
+}
+function tebak(h,b){
+ b.disabled=true;
+ if(jawaban.includes(h)){tertebak.push(h);}
+ else{salah++;}
+ tampil();
+ if(jawaban.split("").every(x=>tertebak.includes(x))){
+   document.getElementById("pesan").innerText="🎉 Hebat! Kamu menang!";
+   matikan();
+ }else if(salah>=6){
+   document.getElementById("pesan").innerText="😢 Kalah. Jawabannya: "+jawaban;
+   matikan();
+ }
+}
+function matikan(){
+ document.querySelectorAll("#huruf button").forEach(b=>b.disabled=true);
+}
+mulai();
+</script>
+</body>
+</html>
