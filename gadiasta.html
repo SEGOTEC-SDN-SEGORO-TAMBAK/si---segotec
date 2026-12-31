@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GADIASTA - Hangman</title>
+<title>GADIASTA</title>
 <style>
 body{font-family:Arial,sans-serif;background:#dff3fb;margin:0;padding:16px;text-align:center}
 .kotak{background:#fff;border-radius:16px;padding:20px;max-width:520px;margin:auto;box-shadow:0 2px 8px #0002}
 h1{color:#0877b8;margin:0}
 #gambar{font-size:64px;margin:10px}
-#kata{font-size:34px;letter-spacing:8px;font-weight:bold;color:#0877b8}
+#kata,#susun{font-size:34px;letter-spacing:8px;font-weight:bold;color:#0877b8;min-height:44px}
 button{font-size:18px;padding:10px 13px;margin:4px;border:0;border-radius:10px;background:#1597d6;color:#fff}
 button:disabled{background:#bbb}
-.tombol-besar{background:#28a745;font-size:20px;padding:12px 24px}
+.hijau{background:#28a745;font-size:20px;padding:12px 24px}
+.ungu{background:#7b3fd4}
 a{color:#0877b8}
 </style>
 </head>
@@ -20,6 +21,10 @@ a{color:#0877b8}
 <div class="kotak">
 <h1>🎮 GADIASTA</h1>
 <p>Game Edukasi Digital Anak Segoro Tambak</p>
+<button onclick="pilih('hangman')">🪢 Hangman</button>
+<button class="ungu" onclick="pilih('tebak')">🔤 Tebak Kata</button>
+
+<div id="hangman">
 <h2>🪢 HANGMAN</h2>
 <p id="petunjuk"></p>
 <div id="gambar">😀</div>
@@ -27,8 +32,22 @@ a{color:#0877b8}
 <div id="kata"></div>
 <p id="pesan"></p>
 <div id="huruf"></div>
+<br><button class="hijau" onclick="mulai()">🔄 Kata Baru</button>
+</div>
+
+<div id="tebak" style="display:none">
+<h2>🔤 TEBAK KATA</h2>
+<p id="petunjuk2"></p>
+<p>Susun huruf ini jadi kata yang benar:</p>
+<div id="susun"></div>
+<p id="pesan2"></p>
+<div id="acak"></div>
 <br>
-<button class="tombol-besar" onclick="mulai()">🔄 Kata Baru</button>
+<button onclick="hapus()">⬅ Hapus</button>
+<button class="hijau" onclick="cek()">✔ Cek</button>
+<button onclick="mulai2()">🔄 Kata Baru</button>
+</div>
+
 <p><a href="index.html">⬅ Kembali ke SEGOTEC</a></p>
 </div>
 <script>
@@ -44,17 +63,21 @@ const daftar=[
 {kata:"PENJUMLAHAN",petunjuk:"Operasi tambah dalam Matematika"},
 {kata:"PENGURANGAN",petunjuk:"Operasi kurang dalam Matematika"}
 ];
+function pilih(g){
+ document.getElementById("hangman").style.display=g=="hangman"?"block":"none";
+ document.getElementById("tebak").style.display=g=="tebak"?"block":"none";
+}
 let jawaban="",tertebak=[],salah=0;
 const wajah=["😀","🙂","😐","😟","😨","😱","💀"];
 function mulai(){
- const acak=daftar[Math.floor(Math.random()*daftar.length)];
- jawaban=acak.kata; tertebak=[]; salah=0;
- document.getElementById("petunjuk").innerText="Petunjuk: "+acak.petunjuk;
+ const a=daftar[Math.floor(Math.random()*daftar.length)];
+ jawaban=a.kata; tertebak=[]; salah=0;
+ document.getElementById("petunjuk").innerText="Petunjuk: "+a.petunjuk;
  document.getElementById("pesan").innerText="";
- const wadah=document.getElementById("huruf"); wadah.innerHTML="";
+ const w=document.getElementById("huruf"); w.innerHTML="";
  "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(h=>{
-   const b=document.createElement("button"); b.innerText=h;
-   b.onclick=()=>tebak(h,b); wadah.appendChild(b);
+  const b=document.createElement("button"); b.innerText=h;
+  b.onclick=()=>tebakHuruf(h,b); w.appendChild(b);
  });
  tampil();
 }
@@ -63,23 +86,46 @@ function tampil(){
  document.getElementById("nyawa").innerText=6-salah;
  document.getElementById("gambar").innerText=wajah[salah];
 }
-function tebak(h,b){
+function tebakHuruf(h,b){
  b.disabled=true;
- if(jawaban.includes(h)){tertebak.push(h);}
- else{salah++;}
+ if(jawaban.includes(h)) tertebak.push(h); else salah++;
  tampil();
  if(jawaban.split("").every(x=>tertebak.includes(x))){
-   document.getElementById("pesan").innerText="🎉 Hebat! Kamu menang!";
-   matikan();
+  document.getElementById("pesan").innerText="🎉 Hebat! Kamu menang!"; matikan();
  }else if(salah>=6){
-   document.getElementById("pesan").innerText="😢 Kalah. Jawabannya: "+jawaban;
-   matikan();
+  document.getElementById("pesan").innerText="😢 Kalah. Jawabannya: "+jawaban; matikan();
  }
 }
-function matikan(){
- document.querySelectorAll("#huruf button").forEach(b=>b.disabled=true);
+function matikan(){document.querySelectorAll("#huruf button").forEach(b=>b.disabled=true);}
+
+let jawaban2="",susunan=[];
+function mulai2(){
+ const a=daftar[Math.floor(Math.random()*daftar.length)];
+ jawaban2=a.kata; susunan=[];
+ document.getElementById("petunjuk2").innerText="Petunjuk: "+a.petunjuk;
+ document.getElementById("pesan2").innerText="";
+ let huruf=jawaban2.split("");
+ do{huruf.sort(()=>Math.random()-0.5);}while(huruf.join("")==jawaban2);
+ const w=document.getElementById("acak"); w.innerHTML="";
+ huruf.forEach(h=>{
+  const b=document.createElement("button"); b.innerText=h;
+  b.onclick=()=>{susunan.push({h:h,b:b}); b.disabled=true; tampil2();};
+  w.appendChild(b);
+ });
+ tampil2();
 }
-mulai();
+function tampil2(){
+ document.getElementById("susun").innerText=susunan.map(x=>x.h).join(" ")||"_";
+}
+function hapus(){
+ const x=susunan.pop(); if(x) x.b.disabled=false; tampil2();
+}
+function cek(){
+ const hasil=susunan.map(x=>x.h).join("");
+ document.getElementById("pesan2").innerText=
+  hasil==jawaban2 ? "🎉 Betul! Hebat!" : "❌ Belum tepat, coba lagi ya.";
+}
+mulai(); mulai2();
 </script>
 </body>
 </html>
