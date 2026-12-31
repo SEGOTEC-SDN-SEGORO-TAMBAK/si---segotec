@@ -18,9 +18,10 @@ th{background:#fff3e0;color:#e65100}
 td:first-child{text-align:left;font-weight:bold}
 input{width:38px;padding:6px;text-align:center;font-size:15px;border:1px solid #ccc;border-radius:6px}
 a{color:#e65100}
-@media print{
-button,a,#tabelJadwal,#judulJadwal,#petunjukJadwal{display:none}
-body{background:#fff;padding:0}
+.identitas label{display:block;margin:8px 0 3px;font-weight:bold}
+.identitas input{width:100%;box-sizing:border-box;text-align:left;padding:9px}
+ @media print{
+button,a,#identitas,#tabelJadwal,#judulJadwal,#petunjukJadwal{display:none}body{background:#fff;padding:0}
 .kotak{box-shadow:none;max-width:100%}
 }
 </style>
@@ -29,7 +30,15 @@ body{background:#fff;padding:0}
 <div class="kotak">
 <h1>📅 HARI EFEKTIF</h1>
 <p style="text-align:center">Kalender Pendidikan Kab. Sidoarjo<br>Tahun Ajaran 2026/2027</p>
-<p style="text-align:center">
+<div class="identitas" id="identitas">
+<label>Nama Guru</label>
+<input id="namaGuru" placeholder="Nama lengkap dan gelar">
+<label>NIP</label>
+<input id="nipGuru" placeholder="NIP guru" inputmode="numeric">
+<label>Kelas</label>
+<input id="kelasGuru" placeholder="Contoh: Kelas 4">
+</div>
+ <p style="text-align:center">
 <button class="semester" id="btnGanjil" onclick="pilihSemester('ganjil')">Semester Ganjil</button>
 <button class="semester" id="btnGenap" onclick="pilihSemester('genap')">Semester Genap</button>
 </p>
@@ -90,7 +99,11 @@ function tampilJadwal(){
 }
 function hitung(){
  const total=dataHari[semester].total;
- let h="<h3>Hasil "+dataHari[semester].judul+"</h3>";
+ const nama=document.getElementById("namaGuru").value||"-";
+const nip=document.getElementById("nipGuru").value||"-";
+const kelas=document.getElementById("kelasGuru").value||"-";
+let h="<h3>Hasil "+dataHari[semester].judul+"</h3>";
+h+="<p>Nama Guru: <b>"+nama+"</b><br>NIP: "+nip+"<br>Kelas: "+kelas+"<br>Tahun Ajaran: 2026/2027</p>";
  h+="<table><tr><th>Mapel</th><th>JP per Minggu</th><th>Pertemuan</th><th>Total JP</th></tr>";
  let semuaJP=0;
  mapel.forEach((m,i)=>{
