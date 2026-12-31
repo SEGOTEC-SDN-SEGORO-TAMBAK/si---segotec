@@ -18,6 +18,11 @@ th{background:#fff3e0;color:#e65100}
 td:first-child{text-align:left;font-weight:bold}
 input{width:38px;padding:6px;text-align:center;font-size:15px;border:1px solid #ccc;border-radius:6px}
 a{color:#e65100}
+@media print{
+button,a,#tabelJadwal,#judulJadwal,#petunjukJadwal{display:none}
+body{background:#fff;padding:0}
+.kotak{box-shadow:none;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -29,8 +34,8 @@ a{color:#e65100}
 <button class="semester" id="btnGenap" onclick="pilihSemester('genap')">Semester Genap</button>
 </p>
 <div id="tabelHari"></div>
-<h3>Isi JP per Hari Sesuai Jadwal Mingguan</h3>
-<p>Kosongkan atau isi 0 kalau hari itu tidak ada mapelnya.</p>
+<h3 id="judulJadwal">Isi JP per Hari Sesuai Jadwal Mingguan</h3>
+<p id="petunjukJadwal">Kosongkan atau isi 0 kalau hari itu tidak ada mapelnya.</p>
 <div id="tabelJadwal"></div>
 <button class="hijau" onclick="hitung()">🧮 Hitung Total JP Satu Semester</button>
 <div id="hasil"></div>
@@ -102,6 +107,7 @@ function hitung(){
   }
  });
  h+="</table><p><b>Total semua mapel: "+semuaJP+" JP satu semester</b></p>";
+ h+='<button onclick="window.print()">🖨 Cetak / Simpan PDF</button>';
  document.getElementById("hasil").innerHTML=h;
 }
 tampilJadwal();
