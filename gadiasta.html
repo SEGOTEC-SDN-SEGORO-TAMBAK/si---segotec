@@ -18,10 +18,10 @@ button:disabled{background:#bbb}
 .kelas{background:#e8f5ee;color:#0877b8;font-weight:bold}
 .kelas.aktif{background:#28a745;color:#fff}
 a{color:#0877b8}
-#grid{display:grid;grid-template-columns:repeat(8,38px);gap:3px;justify-content:center;margin:14px 0}
-.sel{position:relative;width:38px;height:38px}
-.sel span{position:absolute;top:1px;left:3px;font-size:11px;color:#0877b8;z-index:1}
-.sel input{width:38px;height:38px;box-sizing:border-box;text-align:center;font-size:20px;font-weight:bold;text-transform:uppercase;border:2px solid #1597d6;border-radius:6px;padding:0}
+#grid{display:grid;grid-template-columns:repeat(9,34px);gap:3px;justify-content:center;margin:14px 0}
+.sel{position:relative;width:34px;height:34px}
+.sel span{position:absolute;top:1px;left:3px;font-size:10px;color:#0877b8;z-index:1}
+.sel input{width:34px;height:34px;box-sizing:border-box;text-align:center;font-size:19px;font-weight:bold;text-transform:uppercase;border:2px solid #1597d6;border-radius:6px;padding:0}
 .petunjuk-tts{text-align:left;max-width:420px;margin:auto}
 </style>
 </head>
@@ -61,21 +61,28 @@ a{color:#0877b8}
 </div>
 
 <div id="tts" style="display:none">
-<h2>🧩 TEKA-TEKI SILANG</h2>
+<h2>🧩 TTS <span class="labelKelas"></span></h2>
+<div id="isiTTS">
 <div id="grid"></div>
 <div class="petunjuk-tts">
 <b>Mendatar</b>
-<p>1. Bangun datar bersisi tiga<br>
-3. Kumpulan keterangan atau angka hasil pengamatan<br>
-5. Jumlah seluruhnya</p>
+<p>3. Alat untuk menulis, bisa dihapus<br>
+4. Bentuknya bulat, untuk bermain<br>
+7. Hewan berkokok di pagi hari<br>
+9. Lambang bilangan, contohnya 1, 2, 3<br>
+10. Untuk membaca dan menulis</p>
 <b>Menurun</b>
-<p>2. Pertemuan dua garis, diukur dengan busur<br>
-4. Benda untuk membantu pekerjaan, contohnya penggaris<br>
-6. Besar permukaan suatu bangun</p>
+<p>1. Tempat meletakkan buku saat belajar<br>
+2. Setelah dua, sebelum empat<br>
+5. Jari di satu tangan ada berapa?<br>
+6. Merah, biru, kuning itu apa?<br>
+8. Bilangan pertama</p>
 </div>
 <p id="pesan3"></p>
 <button class="hijau" onclick="cekTTS()">✔ Cek Jawaban</button>
 <button onclick="buatTTS()">🔄 Ulangi</button>
+</div>
+<p id="ttsMenyusul"></p>
 </div>
 
 <p><a href="index.html">⬅ Kembali ke SEGOTEC</a></p>
@@ -151,7 +158,7 @@ function buatTombolKelas(){
   const b=document.createElement("button");
   b.innerText="Kelas "+k;
   b.className="kelas"+(k==kelas?" aktif":"");
-  b.onclick=()=>{kelas=k;buatTombolKelas();mulai();mulai2();};
+  b.onclick=()=>{kelas=k;buatTombolKelas();mulai();mulai2();buatTTS();};
   w.appendChild(b);
  }
  document.querySelectorAll(".labelKelas").forEach(e=>e.innerText="Kelas "+kelas);
@@ -182,8 +189,7 @@ function mulai(){
 function tampil(){
  document.getElementById("kata").innerText=jawaban.split("").map(h=>tertebak.includes(h)?h:"_").join(" ");
  document.getElementById("nyawa").innerText=nyawaMax()-salah;
- const tahap=Math.round(salah/nyawaMax()*6);
- document.getElementById("gambar").innerText=wajah[tahap];
+ document.getElementById("gambar").innerText=wajah[Math.round(salah/nyawaMax()*6)];
 }
 function tebakHuruf(h,b){
  b.disabled=true;
@@ -226,19 +232,28 @@ function cek(){
 }
 
 const kataTTS=[
-{kata:"SEGITIGA",baris:0,kolom:0,arah:"mendatar",nomor:1},
-{kata:"SUDUT",baris:0,kolom:0,arah:"menurun",nomor:2},
-{kata:"DATA",baris:2,kolom:0,arah:"mendatar",nomor:3},
-{kata:"ALAT",baris:2,kolom:3,arah:"menurun",nomor:4},
-{kata:"TOTAL",baris:4,kolom:0,arah:"mendatar",nomor:5},
-{kata:"LUAS",baris:4,kolom:4,arah:"menurun",nomor:6}
+{kata:"MEJA",baris:0,kolom:4,arah:"menurun",nomor:1},
+{kata:"TIGA",baris:0,kolom:7,arah:"menurun",nomor:2},
+{kata:"PENSIL",baris:1,kolom:3,arah:"mendatar",nomor:3},
+{kata:"BOLA",baris:3,kolom:1,arah:"mendatar",nomor:4},
+{kata:"LIMA",baris:3,kolom:3,arah:"menurun",nomor:5},
+{kata:"WARNA",baris:4,kolom:0,arah:"menurun",nomor:6},
+{kata:"AYAM",baris:5,kolom:0,arah:"mendatar",nomor:7},
+{kata:"SATU",baris:5,kolom:7,arah:"menurun",nomor:8},
+{kata:"ANGKA",baris:6,kolom:3,arah:"mendatar",nomor:9},
+{kata:"BUKU",baris:8,kolom:4,arah:"mendatar",nomor:10}
 ];
 let kunci={};
 function buatTTS(){
+ const ada=kelas==1;
+ document.getElementById("isiTTS").style.display=ada?"block":"none";
+ document.getElementById("ttsMenyusul").innerText=
+  ada?"":"TTS Kelas "+kelas+" menyusul ya, lagi disusun.";
+ if(!ada) return;
  kunci={};
  const nomor={};
  kataTTS.forEach(k=>{
-  nomor[k.baris+"-"+k.kolom]=nomor[k.baris+"-"+k.kolom]||k.nomor;
+  nomor[k.baris+"-"+k.kolom]=k.nomor;
   k.kata.split("").forEach((h,i)=>{
    const b=k.arah=="menurun"?k.baris+i:k.baris;
    const c=k.arah=="mendatar"?k.kolom+i:k.kolom;
@@ -246,8 +261,8 @@ function buatTTS(){
   });
  });
  const grid=document.getElementById("grid"); grid.innerHTML="";
- for(let b=0;b<8;b++){
-  for(let c=0;c<8;c++){
+ for(let b=0;b<9;b++){
+  for(let c=0;c<9;c++){
    const sel=document.createElement("div"); sel.className="sel";
    if(kunci[b+"-"+c]){
     if(nomor[b+"-"+c]) sel.innerHTML="<span>"+nomor[b+"-"+c]+"</span>";
