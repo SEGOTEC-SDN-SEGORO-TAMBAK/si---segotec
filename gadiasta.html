@@ -18,10 +18,10 @@ button:disabled{background:#bbb}
 .kelas{background:#e8f5ee;color:#0877b8;font-weight:bold}
 .kelas.aktif{background:#28a745;color:#fff}
 a{color:#0877b8}
-#grid{display:grid;grid-template-columns:repeat(9,34px);gap:3px;justify-content:center;margin:14px 0}
-.sel{position:relative;width:34px;height:34px}
+#grid{display:grid;gap:3px;justify-content:center;margin:14px 0}
+.sel{position:relative;width:33px;height:33px}
 .sel span{position:absolute;top:1px;left:3px;font-size:10px;color:#0877b8;z-index:1}
-.sel input{width:34px;height:34px;box-sizing:border-box;text-align:center;font-size:19px;font-weight:bold;text-transform:uppercase;border:2px solid #1597d6;border-radius:6px;padding:0}
+.sel input{width:33px;height:33px;box-sizing:border-box;text-align:center;font-size:18px;font-weight:bold;text-transform:uppercase;border:2px solid #1597d6;border-radius:6px;padding:0}
 .petunjuk-tts{text-align:left;max-width:420px;margin:auto}
 </style>
 </head>
@@ -64,20 +64,7 @@ a{color:#0877b8}
 <h2>🧩 TTS <span class="labelKelas"></span></h2>
 <div id="isiTTS">
 <div id="grid"></div>
-<div class="petunjuk-tts">
-<b>Mendatar</b>
-<p>3. Alat untuk menulis, bisa dihapus<br>
-4. Bentuknya bulat, untuk bermain<br>
-7. Hewan berkokok di pagi hari<br>
-9. Lambang bilangan, contohnya 1, 2, 3<br>
-10. Untuk membaca dan menulis</p>
-<b>Menurun</b>
-<p>1. Tempat meletakkan buku saat belajar<br>
-2. Setelah dua, sebelum empat<br>
-5. Jari di satu tangan ada berapa?<br>
-6. Merah, biru, kuning itu apa?<br>
-8. Bilangan pertama</p>
-</div>
+<div class="petunjuk-tts" id="petunjukTTS"></div>
 <p id="pesan3"></p>
 <button class="hijau" onclick="cekTTS()">✔ Cek Jawaban</button>
 <button onclick="buatTTS()">🔄 Ulangi</button>
@@ -89,66 +76,22 @@ a{color:#0877b8}
 </div>
 <script>
 const daftarPerKelas={
-1:[
-{kata:"BOLA",petunjuk:"Bentuknya bulat, untuk bermain"},
-{kata:"BUKU",petunjuk:"Untuk membaca dan menulis"},
-{kata:"SATU",petunjuk:"Bilangan pertama"},
-{kata:"TIGA",petunjuk:"Setelah dua, sebelum empat"},
-{kata:"LIMA",petunjuk:"Jari di satu tangan ada berapa?"},
-{kata:"ANGKA",petunjuk:"Lambang bilangan, contohnya 1, 2, 3"},
-{kata:"WARNA",petunjuk:"Merah, biru, kuning itu apa?"},
-{kata:"JAM",petunjuk:"Alat untuk melihat waktu"}
-],
-2:[
-{kata:"TAMBAH",petunjuk:"2 ... 3 sama dengan 5"},
-{kata:"KURANG",petunjuk:"5 ... 2 sama dengan 3"},
-{kata:"METER",petunjuk:"Satuan panjang, penggaris besar"},
-{kata:"BERAT",petunjuk:"Diukur dengan timbangan"},
-{kata:"WAKTU",petunjuk:"Jam menunjukkan apa?"},
-{kata:"BENTUK",petunjuk:"Segitiga dan lingkaran itu apa?"},
-{kata:"SISI",petunjuk:"Garis tepi pada bangun datar"},
-{kata:"SUDUT",petunjuk:"Pojok pada bangun datar"}
-],
-3:[
-{kata:"PECAHAN",petunjuk:"Bagian dari satu kesatuan, contohnya setengah"},
-{kata:"DIAGRAM",petunjuk:"Gambar untuk menunjukkan data"},
-{kata:"KELILING",petunjuk:"Jumlah panjang semua sisi bangun"},
-{kata:"PERKALIAN",petunjuk:"Penjumlahan berulang"},
-{kata:"PEMBAGIAN",petunjuk:"Pengurangan berulang sampai habis"},
-{kata:"SEGITIGA",petunjuk:"Bangun datar bersisi tiga"},
-{kata:"PERSEGI",petunjuk:"Empat sisinya sama panjang"},
-{kata:"LUAS",petunjuk:"Besar permukaan suatu bangun"}
-],
-4:[
-{kata:"DESIMAL",petunjuk:"Bilangan dengan koma, contohnya 0,5"},
-{kata:"FAKTOR",petunjuk:"Bilangan yang membagi habis bilangan lain"},
-{kata:"KELIPATAN",petunjuk:"Hasil kali suatu bilangan, contohnya 3, 6, 9"},
-{kata:"SIMETRI",petunjuk:"Dua bagian sama persis jika dilipat"},
-{kata:"VOLUME",petunjuk:"Isi suatu bangun ruang"},
-{kata:"BUSUR",petunjuk:"Alat mengukur sudut"},
-{kata:"BILANGAN",petunjuk:"Angka yang dipakai untuk menghitung"},
-{kata:"DATA",petunjuk:"Kumpulan keterangan hasil pengamatan"}
-],
-5:[
-{kata:"PERBANDINGAN",petunjuk:"Membandingkan dua nilai, ditulis dengan tanda titik dua"},
-{kata:"KECEPATAN",petunjuk:"Jarak dibagi waktu"},
-{kata:"SKALA",petunjuk:"Perbandingan jarak pada peta dengan jarak sebenarnya"},
-{kata:"PERSEN",petunjuk:"Per seratus, lambangnya %"},
-{kata:"DEBIT",petunjuk:"Volume air yang mengalir tiap satuan waktu"},
-{kata:"JARAK",petunjuk:"Kecepatan dikali waktu"},
-{kata:"KUBUS",petunjuk:"Bangun ruang dengan 6 sisi persegi"},
-{kata:"BALOK",petunjuk:"Bangun ruang seperti kotak sepatu"}
-],
-6:[
-{kata:"LINGKARAN",petunjuk:"Bangun datar berbentuk bulat sempurna"},
-{kata:"DIAMETER",petunjuk:"Garis lurus terpanjang melewati titik pusat lingkaran"},
-{kata:"MODUS",petunjuk:"Data yang paling sering muncul"},
-{kata:"MEDIAN",petunjuk:"Nilai tengah setelah data diurutkan"},
-{kata:"RATAAN",petunjuk:"Jumlah data dibagi banyaknya data"},
-{kata:"KOORDINAT",petunjuk:"Letak titik pada bidang, ditulis (x, y)"},
-{kata:"NEGATIF",petunjuk:"Bilangan di bawah nol"},
-{kata:"RASIO",petunjuk:"Perbandingan dua besaran"}
-]
+1:[["BOLA","Bentuknya bulat, untuk bermain"],["BUKU","Untuk membaca dan menulis"],["SATU","Bilangan pertama"],["TIGA","Setelah dua, sebelum empat"],["LIMA","Jari di satu tangan ada berapa?"],["ANGKA","Lambang bilangan, contohnya 1, 2, 3"],["WARNA","Merah, biru, kuning itu apa?"],["JAM","Alat untuk melihat waktu"]],
+2:[["TAMBAH","2 ... 3 sama dengan 5"],["KURANG","5 ... 2 sama dengan 3"],["METER","Satuan panjang"],["BERAT","Diukur dengan timbangan"],["WAKTU","Jam menunjukkan apa?"],["BENTUK","Segitiga dan lingkaran itu apa?"],["SISI","Garis tepi pada bangun datar"],["SUDUT","Pojok pada bangun datar"]],
+3:[["PECAHAN","Bagian dari satu kesatuan, contohnya setengah"],["DIAGRAM","Gambar untuk menunjukkan data"],["KELILING","Jumlah panjang semua sisi bangun"],["PERKALIAN","Penjumlahan berulang"],["PEMBAGIAN","Pengurangan berulang sampai habis"],["SEGITIGA","Bangun datar bersisi tiga"],["PERSEGI","Empat sisinya sama panjang"],["LUAS","Besar permukaan suatu bangun"]],
+4:[["DESIMAL","Bilangan dengan koma, contohnya 0,5"],["FAKTOR","Bilangan yang membagi habis bilangan lain"],["KELIPATAN","Hasil kali suatu bilangan, contohnya 3, 6, 9"],["SIMETRI","Dua bagian sama persis jika dilipat"],["VOLUME","Isi suatu bangun ruang"],["BUSUR","Alat mengukur sudut"],["BILANGAN","Angka yang dipakai untuk menghitung"],["DATA","Kumpulan keterangan hasil pengamatan"]],
+5:[["PERBANDINGAN","Membandingkan dua nilai, ditulis dengan tanda titik dua"],["KECEPATAN","Jarak dibagi waktu"],["SKALA","Perbandingan jarak pada peta dengan jarak sebenarnya"],["PERSEN","Per seratus, lambangnya %"],["DEBIT","Volume air yang mengalir tiap satuan waktu"],["JARAK","Kecepatan dikali waktu"],["KUBUS","Bangun ruang dengan 6 sisi persegi"],["BALOK","Bangun ruang seperti kotak sepatu"]],
+6:[["LINGKARAN","Bangun datar berbentuk bulat sempurna"],["DIAMETER","Garis lurus terpanjang melewati titik pusat lingkaran"],["MODUS","Data yang paling sering muncul"],["MEDIAN","Nilai tengah setelah data diurutkan"],["RATAAN","Jumlah data dibagi banyaknya data"],["KOORDINAT","Letak titik pada bidang, ditulis (x, y)"],["NEGATIF","Bilangan di bawah nol"],["RASIO","Perbandingan dua besaran"]]
+};
+const ttsPerKelas={
+1:{kolom:9,baris:9,
+kata:[["MEJA",0,4,"menurun",1],["TIGA",0,7,"menurun",2],["PENSIL",1,3,"mendatar",3],["BOLA",3,1,"mendatar",4],["LIMA",3,3,"menurun",5],["WARNA",4,0,"menurun",6],["AYAM",5,0,"mendatar",7],["SATU",5,7,"menurun",8],["ANGKA",6,3,"mendatar",9],["BUKU",8,4,"mendatar",10]],
+mendatar:["3. Alat untuk menulis, bisa dihapus","4. Bentuknya bulat, untuk bermain","7. Hewan berkokok di pagi hari","9. Lambang bilangan, contohnya 1, 2, 3","10. Untuk membaca dan menulis"],
+menurun:["1. Tempat meletakkan buku saat belajar","2. Setelah dua, sebelum empat","5. Jari di satu tangan ada berapa?","6. Merah, biru, kuning itu apa?","8. Bilangan pertama"]},
+2:{kolom:10,baris:11,
+kata:[["SISI",0,0,"mendatar",1],["SUDUT",0,2,"menurun",2],["PANJANG",0,6,"menurun",3],["BENTUK",2,4,"mendatar",4],["KURANG",2,9,"menurun",5],["WAKTU",3,0,"menurun",6],["TAMBAH",4,2,"mendatar",7],["TIMBANG",6,0,"mendatar",8],["METER",6,2,"menurun",9],["BERAT",9,1,"mendatar",10]],
+mendatar:["1. Garis tepi pada bangun datar","4. Segitiga dan lingkaran itu apa?","7. 2 ... 3 sama dengan 5","8. Alat untuk mengukur berat","10. Diukur dengan timbangan"],
+menurun:["2. Pojok pada bangun datar","3. Diukur dengan penggaris","5. 5 ... 2 sama dengan 3","6. Jam menunjukkan apa?","9. Satuan panjang, contohnya 100 cm"]}
 };
 let kelas=1;
 function nyawaMax(){return kelas<=2?8:kelas<=4?6:5;}
@@ -164,8 +107,9 @@ function buatTombolKelas(){
  document.querySelectorAll(".labelKelas").forEach(e=>e.innerText="Kelas "+kelas);
 }
 function ambilKata(){
- const daftar=daftarPerKelas[kelas];
- return daftar[Math.floor(Math.random()*daftar.length)];
+ const d=daftarPerKelas[kelas];
+ const a=d[Math.floor(Math.random()*d.length)];
+ return {kata:a[0],petunjuk:a[1]};
 }
 function pilih(g){
  ["hangman","tebak","tts"].forEach(x=>{
@@ -202,7 +146,6 @@ function tebakHuruf(h,b){
  }
 }
 function matikan(){document.querySelectorAll("#huruf button").forEach(b=>b.disabled=true);}
-
 let jawaban2="",susunan=[];
 function mulai2(){
  const a=ambilKata();
@@ -230,39 +173,27 @@ function cek(){
  document.getElementById("pesan2").innerText=
   hasil==jawaban2 ? "🎉 Betul! Hebat!" : "❌ Belum tepat, coba lagi ya.";
 }
-
-const kataTTS=[
-{kata:"MEJA",baris:0,kolom:4,arah:"menurun",nomor:1},
-{kata:"TIGA",baris:0,kolom:7,arah:"menurun",nomor:2},
-{kata:"PENSIL",baris:1,kolom:3,arah:"mendatar",nomor:3},
-{kata:"BOLA",baris:3,kolom:1,arah:"mendatar",nomor:4},
-{kata:"LIMA",baris:3,kolom:3,arah:"menurun",nomor:5},
-{kata:"WARNA",baris:4,kolom:0,arah:"menurun",nomor:6},
-{kata:"AYAM",baris:5,kolom:0,arah:"mendatar",nomor:7},
-{kata:"SATU",baris:5,kolom:7,arah:"menurun",nomor:8},
-{kata:"ANGKA",baris:6,kolom:3,arah:"mendatar",nomor:9},
-{kata:"BUKU",baris:8,kolom:4,arah:"mendatar",nomor:10}
-];
 let kunci={};
 function buatTTS(){
- const ada=kelas==1;
- document.getElementById("isiTTS").style.display=ada?"block":"none";
+ const t=ttsPerKelas[kelas];
+ document.getElementById("isiTTS").style.display=t?"block":"none";
  document.getElementById("ttsMenyusul").innerText=
-  ada?"":"TTS Kelas "+kelas+" menyusul ya, lagi disusun.";
- if(!ada) return;
+  t?"":"TTS Kelas "+kelas+" menyusul ya, lagi disusun.";
+ if(!t) return;
  kunci={};
  const nomor={};
- kataTTS.forEach(k=>{
-  nomor[k.baris+"-"+k.kolom]=k.nomor;
-  k.kata.split("").forEach((h,i)=>{
-   const b=k.arah=="menurun"?k.baris+i:k.baris;
-   const c=k.arah=="mendatar"?k.kolom+i:k.kolom;
+ t.kata.forEach(k=>{
+  nomor[k[1]+"-"+k[2]]=k[4];
+  k[0].split("").forEach((h,i)=>{
+   const b=k[3]=="menurun"?k[1]+i:k[1];
+   const c=k[3]=="mendatar"?k[2]+i:k[2];
    kunci[b+"-"+c]=h;
   });
  });
  const grid=document.getElementById("grid"); grid.innerHTML="";
- for(let b=0;b<9;b++){
-  for(let c=0;c<9;c++){
+ grid.style.gridTemplateColumns="repeat("+t.kolom+",33px)";
+ for(let b=0;b<t.baris;b++){
+  for(let c=0;c<t.kolom;c++){
    const sel=document.createElement("div"); sel.className="sel";
    if(kunci[b+"-"+c]){
     if(nomor[b+"-"+c]) sel.innerHTML="<span>"+nomor[b+"-"+c]+"</span>";
@@ -273,6 +204,9 @@ function buatTTS(){
    grid.appendChild(sel);
   }
  }
+ document.getElementById("petunjukTTS").innerHTML=
+  "<b>Mendatar</b><p>"+t.mendatar.join("<br>")+"</p>"+
+  "<b>Menurun</b><p>"+t.menurun.join("<br>")+"</p>";
  document.getElementById("pesan3").innerText="";
 }
 function cekTTS(){
