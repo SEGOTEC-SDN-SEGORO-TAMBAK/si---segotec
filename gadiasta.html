@@ -15,12 +15,13 @@ button:disabled{background:#bbb}
 .hijau{background:#28a745;font-size:19px;padding:12px 22px}
 .ungu{background:#7b3fd4}
 .oranye{background:#f08c00}
+.kelas{background:#e8f5ee;color:#0877b8;font-weight:bold}
+.kelas.aktif{background:#28a745;color:#fff}
 a{color:#0877b8}
 #grid{display:grid;grid-template-columns:repeat(8,38px);gap:3px;justify-content:center;margin:14px 0}
 .sel{position:relative;width:38px;height:38px}
 .sel span{position:absolute;top:1px;left:3px;font-size:11px;color:#0877b8;z-index:1}
 .sel input{width:38px;height:38px;box-sizing:border-box;text-align:center;font-size:20px;font-weight:bold;text-transform:uppercase;border:2px solid #1597d6;border-radius:6px;padding:0}
-.kosong{background:transparent}
 .petunjuk-tts{text-align:left;max-width:420px;margin:auto}
 </style>
 </head>
@@ -28,12 +29,15 @@ a{color:#0877b8}
 <div class="kotak">
 <h1>🎮 GADIASTA</h1>
 <p>Game Edukasi Digital Anak Segoro Tambak</p>
+<p><b>Pilih Kelas Dulu:</b></p>
+<div id="tombolKelas"></div>
+<br>
 <button onclick="pilih('hangman')">🪢 Hangman</button>
 <button class="ungu" onclick="pilih('tebak')">🔤 Tebak Kata</button>
 <button class="oranye" onclick="pilih('tts')">🧩 TTS</button>
 
 <div id="hangman">
-<h2>🪢 HANGMAN</h2>
+<h2>🪢 HANGMAN <span class="labelKelas"></span></h2>
 <p id="petunjuk"></p>
 <div id="gambar">😀</div>
 <p>Nyawa: <b id="nyawa"></b></p>
@@ -44,7 +48,7 @@ a{color:#0877b8}
 </div>
 
 <div id="tebak" style="display:none">
-<h2>🔤 TEBAK KATA</h2>
+<h2>🔤 TEBAK KATA <span class="labelKelas"></span></h2>
 <p id="petunjuk2"></p>
 <p>Susun huruf ini jadi kata yang benar:</p>
 <div id="susun"></div>
@@ -77,18 +81,85 @@ a{color:#0877b8}
 <p><a href="index.html">⬅ Kembali ke SEGOTEC</a></p>
 </div>
 <script>
-const daftar=[
-{kata:"SEGITIGA",petunjuk:"Bangun datar bersisi tiga"},
-{kata:"PERSEGI",petunjuk:"Empat sisinya sama panjang"},
-{kata:"LINGKARAN",petunjuk:"Bentuknya seperti roda"},
+const daftarPerKelas={
+1:[
+{kata:"BOLA",petunjuk:"Bentuknya bulat, untuk bermain"},
+{kata:"BUKU",petunjuk:"Untuk membaca dan menulis"},
+{kata:"SATU",petunjuk:"Bilangan pertama"},
+{kata:"TIGA",petunjuk:"Setelah dua, sebelum empat"},
+{kata:"LIMA",petunjuk:"Jari di satu tangan ada berapa?"},
+{kata:"ANGKA",petunjuk:"Lambang bilangan, contohnya 1, 2, 3"},
+{kata:"WARNA",petunjuk:"Merah, biru, kuning itu apa?"},
+{kata:"JAM",petunjuk:"Alat untuk melihat waktu"}
+],
+2:[
+{kata:"TAMBAH",petunjuk:"2 ... 3 sama dengan 5"},
+{kata:"KURANG",petunjuk:"5 ... 2 sama dengan 3"},
+{kata:"METER",petunjuk:"Satuan panjang, penggaris besar"},
+{kata:"BERAT",petunjuk:"Diukur dengan timbangan"},
+{kata:"WAKTU",petunjuk:"Jam menunjukkan apa?"},
+{kata:"BENTUK",petunjuk:"Segitiga dan lingkaran itu apa?"},
+{kata:"SISI",petunjuk:"Garis tepi pada bangun datar"},
+{kata:"SUDUT",petunjuk:"Pojok pada bangun datar"}
+],
+3:[
 {kata:"PECAHAN",petunjuk:"Bagian dari satu kesatuan, contohnya setengah"},
-{kata:"BILANGAN",petunjuk:"Angka yang dipakai untuk menghitung"},
-{kata:"SUDUT",petunjuk:"Pertemuan dua garis, diukur dengan busur"},
 {kata:"DIAGRAM",petunjuk:"Gambar untuk menunjukkan data"},
 {kata:"KELILING",petunjuk:"Jumlah panjang semua sisi bangun"},
-{kata:"PENJUMLAHAN",petunjuk:"Operasi tambah dalam Matematika"},
-{kata:"PENGURANGAN",petunjuk:"Operasi kurang dalam Matematika"}
-];
+{kata:"PERKALIAN",petunjuk:"Penjumlahan berulang"},
+{kata:"PEMBAGIAN",petunjuk:"Pengurangan berulang sampai habis"},
+{kata:"SEGITIGA",petunjuk:"Bangun datar bersisi tiga"},
+{kata:"PERSEGI",petunjuk:"Empat sisinya sama panjang"},
+{kata:"LUAS",petunjuk:"Besar permukaan suatu bangun"}
+],
+4:[
+{kata:"DESIMAL",petunjuk:"Bilangan dengan koma, contohnya 0,5"},
+{kata:"FAKTOR",petunjuk:"Bilangan yang membagi habis bilangan lain"},
+{kata:"KELIPATAN",petunjuk:"Hasil kali suatu bilangan, contohnya 3, 6, 9"},
+{kata:"SIMETRI",petunjuk:"Dua bagian sama persis jika dilipat"},
+{kata:"VOLUME",petunjuk:"Isi suatu bangun ruang"},
+{kata:"BUSUR",petunjuk:"Alat mengukur sudut"},
+{kata:"BILANGAN",petunjuk:"Angka yang dipakai untuk menghitung"},
+{kata:"DATA",petunjuk:"Kumpulan keterangan hasil pengamatan"}
+],
+5:[
+{kata:"PERBANDINGAN",petunjuk:"Membandingkan dua nilai, ditulis dengan tanda titik dua"},
+{kata:"KECEPATAN",petunjuk:"Jarak dibagi waktu"},
+{kata:"SKALA",petunjuk:"Perbandingan jarak pada peta dengan jarak sebenarnya"},
+{kata:"PERSEN",petunjuk:"Per seratus, lambangnya %"},
+{kata:"DEBIT",petunjuk:"Volume air yang mengalir tiap satuan waktu"},
+{kata:"JARAK",petunjuk:"Kecepatan dikali waktu"},
+{kata:"KUBUS",petunjuk:"Bangun ruang dengan 6 sisi persegi"},
+{kata:"BALOK",petunjuk:"Bangun ruang seperti kotak sepatu"}
+],
+6:[
+{kata:"LINGKARAN",petunjuk:"Bangun datar berbentuk bulat sempurna"},
+{kata:"DIAMETER",petunjuk:"Garis lurus terpanjang melewati titik pusat lingkaran"},
+{kata:"MODUS",petunjuk:"Data yang paling sering muncul"},
+{kata:"MEDIAN",petunjuk:"Nilai tengah setelah data diurutkan"},
+{kata:"RATAAN",petunjuk:"Jumlah data dibagi banyaknya data"},
+{kata:"KOORDINAT",petunjuk:"Letak titik pada bidang, ditulis (x, y)"},
+{kata:"NEGATIF",petunjuk:"Bilangan di bawah nol"},
+{kata:"RASIO",petunjuk:"Perbandingan dua besaran"}
+]
+};
+let kelas=1;
+function nyawaMax(){return kelas<=2?8:kelas<=4?6:5;}
+function buatTombolKelas(){
+ const w=document.getElementById("tombolKelas"); w.innerHTML="";
+ for(let k=1;k<=6;k++){
+  const b=document.createElement("button");
+  b.innerText="Kelas "+k;
+  b.className="kelas"+(k==kelas?" aktif":"");
+  b.onclick=()=>{kelas=k;buatTombolKelas();mulai();mulai2();};
+  w.appendChild(b);
+ }
+ document.querySelectorAll(".labelKelas").forEach(e=>e.innerText="Kelas "+kelas);
+}
+function ambilKata(){
+ const daftar=daftarPerKelas[kelas];
+ return daftar[Math.floor(Math.random()*daftar.length)];
+}
 function pilih(g){
  ["hangman","tebak","tts"].forEach(x=>{
   document.getElementById(x).style.display=x==g?"block":"none";
@@ -97,7 +168,7 @@ function pilih(g){
 let jawaban="",tertebak=[],salah=0;
 const wajah=["😀","🙂","😐","😟","😨","😱","💀"];
 function mulai(){
- const a=daftar[Math.floor(Math.random()*daftar.length)];
+ const a=ambilKata();
  jawaban=a.kata; tertebak=[]; salah=0;
  document.getElementById("petunjuk").innerText="Petunjuk: "+a.petunjuk;
  document.getElementById("pesan").innerText="";
@@ -110,8 +181,9 @@ function mulai(){
 }
 function tampil(){
  document.getElementById("kata").innerText=jawaban.split("").map(h=>tertebak.includes(h)?h:"_").join(" ");
- document.getElementById("nyawa").innerText=6-salah;
- document.getElementById("gambar").innerText=wajah[salah];
+ document.getElementById("nyawa").innerText=nyawaMax()-salah;
+ const tahap=Math.round(salah/nyawaMax()*6);
+ document.getElementById("gambar").innerText=wajah[tahap];
 }
 function tebakHuruf(h,b){
  b.disabled=true;
@@ -119,7 +191,7 @@ function tebakHuruf(h,b){
  tampil();
  if(jawaban.split("").every(x=>tertebak.includes(x))){
   document.getElementById("pesan").innerText="🎉 Hebat! Kamu menang!"; matikan();
- }else if(salah>=6){
+ }else if(salah>=nyawaMax()){
   document.getElementById("pesan").innerText="😢 Kalah. Jawabannya: "+jawaban; matikan();
  }
 }
@@ -127,7 +199,7 @@ function matikan(){document.querySelectorAll("#huruf button").forEach(b=>b.disab
 
 let jawaban2="",susunan=[];
 function mulai2(){
- const a=daftar[Math.floor(Math.random()*daftar.length)];
+ const a=ambilKata();
  jawaban2=a.kata; susunan=[];
  document.getElementById("petunjuk2").innerText="Petunjuk: "+a.petunjuk;
  document.getElementById("pesan2").innerText="";
@@ -182,8 +254,6 @@ function buatTTS(){
     const inp=document.createElement("input");
     inp.maxLength=1; inp.id="sel-"+b+"-"+c;
     sel.appendChild(inp);
-   }else{
-    sel.classList.add("kosong");
    }
    grid.appendChild(sel);
   }
@@ -205,7 +275,7 @@ function cekTTS(){
   betul==total ? "🎉 Sempurna! Semua betul!" :
   "Betul "+betul+" dari "+total+" kotak. Yang merah coba perbaiki ya.";
 }
-mulai(); mulai2(); buatTTS();
+buatTombolKelas(); mulai(); mulai2(); buatTTS();
 </script>
 </body>
 </html>
