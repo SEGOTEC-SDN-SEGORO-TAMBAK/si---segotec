@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKG SDN Segorotambak</title>
+<style>
+body{font-family:Arial,sans-serif;margin:16px}
+select,button{font-size:16px;padding:10px;margin:6px 0;width:100%}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #333;padding:8px;text-align:left}
+@media print{button,select{display:none}}
+</style>
+</head>
+<body>
+<h2>Penilaian Kinerja Guru</h2>
+<p>SDN Segorotambak</p>
+
+<label>Pilih Guru</label>
+<select id="guru"></select>
+<p id="identitas"></p>
+
+<button onclick="window.print()">Print Rekap</button>
+
+<h3>Rekap Guru</h3>
+<table>
+<tr><th>No</th><th>Nama</th><th>NIP</th><th>Tugas</th></tr>
+<tbody id="rekap"></tbody>
+</table>
+
+<script>
+const guru=[
+["Siti Aminah, S.Pd.SD","196808202006042005","Guru Kelas 1"],
+["Rossa Anjar Devi, S.Pd","199709122025212109","Guru Kelas 2"],
+["Farisah Al-Mirroh, S.Pd","200004042025212087","Guru Kelas 3"],
+["Tio Putra Wibisono","-","Guru Kelas 4"],
+["Jazilatul Hikmyah, S.Pd","198906212020122010","Guru Kelas 5"],
+["Irwan Wibisono, S.Pd","197003192007011014","Guru Kelas 6"],
+["Wedar Ari Widodo, S.Pd","197507072009021002","Guru PJOK"],
+["Ahmad Misbahul Ulum, S.Pd.I","198103152025211017","Guru PAI"],
+["Raden Yusak Perwira A, S.Th","199210032025211126","Guru PAK"]
+];
+const pilih=document.getElementById("guru");
+guru.forEach((g,i)=>pilih.innerHTML+=`<option value="${i}">${g[0]}</option>`);
+function tampil(){
+ const g=guru[pilih.value];
+ document.getElementById("identitas").textContent=g[0]+" | NIP "+g[1]+" | "+g[2];
+ localStorage.setItem("pkg_guru",pilih.value);
+}
+pilih.onchange=tampil;
+pilih.value=localStorage.getItem("pkg_guru")||0;
+tampil();
+document.getElementById("rekap").innerHTML=
+ guru.map((g,i)=>`<tr><td>${i+1}</td><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("");
+</script>
+</body>
+</html>
