@@ -6,7 +6,8 @@
 <title>PKG SDN Segorotambak</title>
 <style>
 body{font-family:Arial,sans-serif;margin:16px}
-input,select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%;box-sizing:border-box}
+input:not([type=radio]),select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%;box-sizing:border-box}
+input[type=radio]{width:20px;height:20px;vertical-align:middle}
 table{border-collapse:collapse;width:100%;margin:12px 0}
 td,th{border:1px solid #333;padding:8px;text-align:left}
 .komp{background:#dbeafe;font-weight:bold}
@@ -26,7 +27,7 @@ td,th{border:1px solid #333;padding:8px;text-align:left}
 <button onclick="window.print()">Print Hasil</button>
 </div>
 <p id="judul"></p>
-<p><b>Skor:</b> 0 = Tidak ada bukti, 1 = Terpenuhi sebagian, 2 = Terpenuhi seluruhnya</p>
+<p><b>Skor:</b> 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Amat Baik</p>
 <div id="instrumen"></div>
 <h3 id="hasil"></h3>
 
@@ -68,7 +69,7 @@ function buat(){
   html+=`<tr class="komp"><td colspan="2">${ki+1}. ${k[0]}</td></tr>`;
   for(let i=1;i<=k[1];i++){n++;
    html+=`<tr><td>Indikator ${ki+1}.${i}</td><td class="skor">`+
-   [0,1,2].map(s=>`<label><input type="radio" name="i${n}" value="${s}" ${data[n]==s?"checked":""} onchange="hitung()"> ${s}</label>`).join(" ")+
+   [1,2,3,4].map(s=>`<label><input type="radio" name="i${n}" value="${s}" ${data[n]==s?"checked":""} onchange="hitung()"> ${s}</label>`).join(" ")+
    `</td></tr>`;}
  });
  $("instrumen").innerHTML=html+"</table>";hitung();
@@ -80,7 +81,7 @@ function hitung(){
   for(let i=0;i<k[1];i++){n++;
    let p=document.querySelector(`input[name=i${n}]:checked`);
    if(p){jumlah+=+p.value;terisi++;}}
-  total+=jumlah/(k[1]*2)*4;
+  total+=jumlah/k[1];
  });
  let persen=total/56*100;
  let sebutan=persen>=91?"Amat Baik":persen>=76?"Baik":persen>=61?"Cukup":persen>=51?"Sedang":"Kurang";
