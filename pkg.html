@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
 <title>PKG SDN Segorotambak</title>
 <style>
  #ttd td{border:none;width:50%;vertical-align:top;padding-top:24px}
@@ -22,7 +23,11 @@ th:first-child,td:first-child{width:70%}
 </style>
 </head>
 <body>
- <div style="text-align:center;border-bottom:4px double #000;padding-bottom:8px;margin-bottom:12px">
+ 
+ <div style="text-align:center;border-bottom:4px double #000;padding-bottom:8px;margin-bottom:15px">
+<img src="logo-daerah.png" style="float:left;width:70px">
+<img src="logo-sekolah.jpg" style="float:right;width:80px">
+
 <div style="font-size:18px">PEMERINTAH KABUPATEN SIDOARJO</div>
 <div style="font-size:18px">DINAS PENDIDIKAN DAN KEBUDAYAAN</div>
 <div style="font-size:20px;font-weight:bold">SEKOLAH DASAR NEGERI SEGOROTAMBAK</div>
@@ -31,6 +36,35 @@ th:first-child,td:first-child{width:70%}
 <div style="font-size:13px">Kode Pos: 61253, e-mail: sdnsegorotambak553@gmail.com</div>
 <div style="font-size:13px">website: https://sites.google.com/admin.sd.belajar.id/sdn-esta-1985</div>
 </div>
+<h3 style="text-align:center">ISIAN DATA IDENTITAS GURU</h3>
+<table border="1" cellpadding="5" style="border-collapse:collapse;width:100%">
+<tr><td width="35%">Nama</td><td><input id="nama" style="width:98%"></td></tr>
+<tr><td>NIP</td><td><input id="nip" style="width:98%"></td></tr>
+<tr><td>Tempat, tanggal lahir</td><td><input style="width:98%"></td></tr>
+<tr><td>Jenis kelamin</td><td><select><option>Laki-laki</option><option>Perempuan</option></select></td></tr>
+<tr><td>Nomor Seri Karpeg</td><td><input style="width:98%"></td></tr>
+<tr><td>NUPTK/NRG</td><td><input style="width:98%"></td></tr>
+<tr><td>Pangkat / Gol. Ruang</td><td><input placeholder="Penata Tk.I" style="width:48%"> <input placeholder="III/d" style="width:48%"></td></tr>
+<tr><td>TMT sebagai Guru</td><td><input type="date"></td></tr>
+<tr><td>Masa kerja</td><td><input type="number" style="width:60px"> Tahun <input type="number" style="width:60px"> Bulan</td></tr>
+<tr><td>Pendidikan terakhir/spesialisasi</td><td><input placeholder="S1 / PGSD" style="width:98%"></td></tr>
+<tr><td>Kelas/Mapel</td><td><input style="width:60%"> <input type="number" style="width:60px"> jam mengajar</td></tr>
+<tr><td>TMT di sekolah ini</td><td><input type="date"></td></tr>
+<tr><td>Nama sekolah</td><td><input value="SDN SEGOROTAMBAK" style="width:98%"></td></tr>
+<tr><td>Tlp./Fax</td><td><input value="(031) 8912420" style="width:98%"></td></tr>
+<tr><td>Kelurahan</td><td><input value="Segorotambak" style="width:98%"></td></tr>
+<tr><td>Kecamatan</td><td><input value="Sedati" style="width:98%"></td></tr>
+<tr><td>Kabupaten/Kota</td><td><input value="Sidoarjo" style="width:98%"></td></tr>
+<tr><td>Provinsi</td><td><input value="Jawa Timur" style="width:98%"></td></tr>
+<tr><td>Periode penilaian</td><td>mulai <input type="date"> sampai <input type="date"></td></tr>
+<tr><td>Tahun ajaran</td><td><input value="2026/2027" style="width:98%"></td></tr>
+<tr><td>Penilaian</td><td><select><option>PENILAIAN FORMATIF</option><option>PENILAIAN SUMATIF</option></select></td></tr>
+<tr><td>Nama Penilai</td><td><input value="Azis Farkhan, S.Pd, M.Pd" style="width:98%"></td></tr>
+<tr><td>NIP Penilai</td><td><input value="1972082519994011001" style="width:98%"></td></tr>
+<tr><td>Nama Pengawas TK/SD</td><td><input style="width:98%"></td></tr>
+<tr><td>NIP Pengawas</td><td><input style="width:98%"></td></tr>
+<tr><td>Tanggal penilaian</td><td><input type="date"></td></tr>
+</table>
 <h2>Penilaian Kinerja Guru</h2>
 <div class="no-print">
 <label>Sekolah</label><input id="sekolah">
