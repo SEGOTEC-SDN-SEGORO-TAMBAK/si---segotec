@@ -7,43 +7,31 @@
 <style>
 body{font-family:Arial,sans-serif;margin:16px}
 input,select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%;box-sizing:border-box}
-table{border-collapse:collapse;width:100%}
+table{border-collapse:collapse;width:100%;margin:12px 0}
 td,th{border:1px solid #333;padding:8px;text-align:left}
+.komp{background:#dbeafe;font-weight:bold}
+.skor{text-align:center;white-space:nowrap}
 @media print{button,.no-print{display:none}}
 </style>
 </head>
 <body>
 <h2>Penilaian Kinerja Guru</h2>
-
 <div class="no-print">
-<label>Sekolah</label>
-<input id="sekolah">
-<label>Periode Januari - Desember Tahun</label>
-<input id="tahun" type="number">
-<label>Nama Penilai</label>
-<input id="penilai">
-<label>NIP Penilai</label>
-<input id="nipPenilai">
-<label>Pilih Guru</label>
-<select id="guru"></select>
-<label>Nama Guru (bisa diedit)</label>
-<input id="namaGuru">
-<label>NIP Guru (bisa diedit)</label>
-<input id="nipGuru">
-<label>Tugas (bisa diedit)</label>
-<input id="tugasGuru">
+<label>Sekolah</label><input id="sekolah">
+<label>Periode Januari - Desember Tahun</label><input id="tahun" type="number">
+<label>Nama Penilai</label><input id="penilai">
+<label>NIP Penilai</label><input id="nipPenilai">
+<label>Pilih Guru</label><select id="guru"></select>
 <button onclick="simpan()">Simpan</button>
-<button onclick="window.print()">Print Rekap</button>
+<button onclick="window.print()">Print Hasil</button>
 </div>
-
 <p id="judul"></p>
-<table>
-<tr><th>No</th><th>Nama</th><th>NIP</th><th>Tugas</th></tr>
-<tbody id="rekap"></tbody>
-</table>
+<p><b>Skor:</b> 0 = Tidak ada bukti, 1 = Terpenuhi sebagian, 2 = Terpenuhi seluruhnya</p>
+<div id="instrumen"></div>
+<h3 id="hasil"></h3>
 
 <script>
-let guru=JSON.parse(localStorage.getItem("pkg_guru_data")||"null")||[
+const guru=[
 ["Siti Aminah, S.Pd.SD","196808202006042005","Guru Kelas 1"],
 ["Rossa Anjar Devi, S.Pd","199709122025212109","Guru Kelas 2"],
 ["Farisah Al-Mirroh, S.Pd","200004042025212087","Guru Kelas 3"],
@@ -52,38 +40,63 @@ let guru=JSON.parse(localStorage.getItem("pkg_guru_data")||"null")||[
 ["Irwan Wibisono, S.Pd","197003192007011014","Guru Kelas 6"],
 ["Wedar Ari Widodo, S.Pd","197507072009021002","Guru PJOK"],
 ["Ahmad Misbahul Ulum, S.Pd.I","198103152025211017","Guru PAI"],
-["Raden Yusak Perwira A, S.Th","199210032025211126","Guru PAK"]
-];
-let set=JSON.parse(localStorage.getItem("pkg_set")||"null")||
-{sekolah:"SDN Segorotambak",tahun:2026,penilai:"Azis Farkhan, S.Pd, M.Pd",nip:"197208251994011001"};
-
+["Raden Yusak Perwira A, S.Th","199210032025211126","Guru PAK"]];
+const kompetensi=[
+["Menguasai karakteristik peserta didik",6],
+["Menguasai teori belajar dan prinsip pembelajaran yang mendidik",7],
+["Pengembangan kurikulum",8],
+["Kegiatan pembelajaran yang mendidik",11],
+["Pengembangan potensi peserta didik",4],
+["Komunikasi dengan peserta didik",6],
+["Penilaian dan evaluasi",9],
+["Bertindak sesuai norma agama, hukum, sosial, dan kebudayaan nasional",5],
+["Menunjukkan pribadi yang mantap dan stabil",3],
+["Etos kerja, tanggung jawab yang tinggi, dan rasa bangga menjadi guru",4],
+["Bersikap inklusif, bertindak objektif, serta tidak diskriminatif",2],
+["Komunikasi dengan sesama guru, tenaga kependidikan, orang tua, dan masyarakat",6],
+["Penguasaan materi, struktur, konsep, dan pola pikir keilmuan",3],
+["Mengembangkan keprofesian melalui tindakan yang reflektif",4]];
 const $=id=>document.getElementById(id);
-$("sekolah").value=set.sekolah;$("tahun").value=set.tahun;
-$("penilai").value=set.penilai;$("nipPenilai").value=set.nip;
+$("sekolah").value="SDN Segorotambak";$("tahun").value=2026;
+$("penilai").value="Azis Farkhan, S.Pd, M.Pd";$("nipPenilai").value="197208251994011001";
+$("guru").innerHTML=guru.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");
 
-function isiPilihan(){
- $("guru").innerHTML=guru.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");
+function kunci(){return "pkg_"+$("tahun").value+"_"+$("guru").value;}
+function buat(){
+ let data=JSON.parse(localStorage.getItem(kunci())||"{}"),html="<table><tr><th>Indikator</th><th>Skor</th></tr>",n=0;
+ kompetensi.forEach((k,ki)=>{
+  html+=`<tr class="komp"><td colspan="2">${ki+1}. ${k[0]}</td></tr>`;
+  for(let i=1;i<=k[1];i++){n++;
+   html+=`<tr><td>Indikator ${ki+1}.${i}</td><td class="skor">`+
+   [0,1,2].map(s=>`<label><input type="radio" name="i${n}" value="${s}" ${data[n]==s?"checked":""} onchange="hitung()"> ${s}</label>`).join(" ")+
+   `</td></tr>`;}
+ });
+ $("instrumen").innerHTML=html+"</table>";hitung();
 }
-function tampil(){
+function hitung(){
+ let n=0,total=0,terisi=0;
+ kompetensi.forEach(k=>{
+  let jumlah=0;
+  for(let i=0;i<k[1];i++){n++;
+   let p=document.querySelector(`input[name=i${n}]:checked`);
+   if(p){jumlah+=+p.value;terisi++;}}
+  total+=jumlah/(k[1]*2)*4;
+ });
+ let persen=total/56*100;
+ let sebutan=persen>=91?"Amat Baik":persen>=76?"Baik":persen>=61?"Cukup":persen>=51?"Sedang":"Kurang";
  const g=guru[$("guru").value];
- $("namaGuru").value=g[0];$("nipGuru").value=g[1];$("tugasGuru").value=g[2];
- $("judul").textContent=$("sekolah").value+" | Periode Januari - Desember "+$("tahun").value+
- " | Penilai: "+$("penilai").value+" ("+$("nipPenilai").value+")";
- $("rekap").innerHTML=guru.map((g,i)=>
- `<tr><td>${i+1}</td><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join("");
+ $("judul").textContent=$("sekolah").value+" | Januari - Desember "+$("tahun").value+
+ " | Guru: "+g[0]+" ("+g[1]+", "+g[2]+") | Penilai: "+$("penilai").value;
+ $("hasil").textContent="Terisi "+terisi+"/78 | Total nilai: "+total.toFixed(2)+
+ " dari 56 | Persentase: "+persen.toFixed(1)+"% | Sebutan: "+sebutan;
 }
 function simpan(){
- const i=$("guru").value;
- guru[i]=[$("namaGuru").value,$("nipGuru").value,$("tugasGuru").value];
- localStorage.setItem("pkg_guru_data",JSON.stringify(guru));
- localStorage.setItem("pkg_set",JSON.stringify({
-  sekolah:$("sekolah").value,tahun:$("tahun").value,
-  penilai:$("penilai").value,nip:$("nipPenilai").value}));
- isiPilihan();$("guru").value=i;tampil();
- alert("Tersimpan");
+ let data={};
+ document.querySelectorAll("input[type=radio]:checked").forEach(r=>data[r.name.slice(1)]=r.value);
+ localStorage.setItem(kunci(),JSON.stringify(data));alert("Tersimpan");
 }
-$("guru").onchange=tampil;
-isiPilihan();tampil();
+$("guru").onchange=buat;$("tahun").onchange=buat;
+buat();
 </script>
 </body>
 </html>
