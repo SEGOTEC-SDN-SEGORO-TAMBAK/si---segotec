@@ -15,7 +15,9 @@ th:first-child,td:first-child{width:70%}
 .komp{background:#dbeafe;font-weight:bold}
 .skor{text-align:center}
 .skor label{display:inline-block;width:42%;margin:4px 0;font-size:16px}
-@media print{button,.no-print{display:none}}
+#rekap td:first-child,#rekap th:first-child{width:auto}
+#rekap table{font-size:13px}
+ @media print{button,.no-print{display:none}}
 </style>
 </head>
 <body>
@@ -28,11 +30,13 @@ th:first-child,td:first-child{width:70%}
 <label>Pilih Guru</label><select id="guru"></select>
 <button onclick="simpan()">Simpan</button>
 <button onclick="window.print()">Print Hasil</button>
+ <button onclick="rekap()">Lihat Rekap Semua Guru</button>
 </div>
 <p id="judul"></p>
 <p><b>Skor:</b> 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Amat Baik</p>
 <div id="instrumen"></div>
 <h3 id="hasil"></h3>
+ <div id="rekap"></div>
 <script>
 const guru=[
 ["Siti Aminah, S.Pd.SD","196808202006042005","Guru Kelas 1"],
@@ -82,7 +86,31 @@ function hitung(){
  $("hasil").textContent="Terisi "+terisi+"/78 | Total nilai: "+total.toFixed(2)+
  " dari 56 | Persentase: "+persen.toFixed(1)+"% | Sebutan: "+sebutan;
 }
-function simpan(){
+function nilaiGuru(idx){
+ let data=JSON.parse(localStorage.getItem("pkg_"+$("tahun").value+"_"+idx)||"{}");
+ let n=0,perKomp=[],terisi=0;
+ kompetensi.forEach(function(k){
+  let jumlah=0;
+  for(let i=0;i<k[1].length;i++){n++;if(data[n]){jumlah+=+data[n];terisi++;}}
+  perKomp.push(jumlah/k[1].length);
+ });
+ const rata=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ let total=perKomp.reduce((x,y)=>x+y,0),persen=total/56*100;
+ return {terisi:terisi,ped:rata(perKomp.slice(0,7)),kep:rata(perKomp.slice(7,10)),
+ sos:rata(perKomp.slice(10,12)),prof:rata(perKomp.slice(12,14)),total:total,persen:persen,
+ sebutan:persen>=91?"Amat Baik":persen>=76?"Baik":persen>=61?"Cukup":persen>=51?"Sedang":"Kurang"};
+}
+function rekap(){
+ let html="<h3>Rekap PKG Januari - Desember "+$("tahun").value+"</h3><table>"+
+ "<tr><th>Nama Guru</th><th>Pedagogik</th><th>Kepribadian</th><th>Sosial</th><th>Profesional</th><th>Total</th><th>%</th><th>Sebutan</th></tr>";
+ guru.forEach(function(g,i){
+  let v=nilaiGuru(i);
+  html+="<tr><td>"+g[0]+"<br>("+v.terisi+"/78)</td><td>"+v.ped.toFixed(2)+"</td><td>"+
+  v.kep.toFixed(2)+"</td><td>"+v.sos.toFixed(2)+"</td><td>"+v.prof.toFixed(2)+"</td><td>"+
+  v.total.toFixed(2)+"</td><td>"+v.persen.toFixed(1)+"</td><td>"+v.sebutan+"</td></tr>";
+ });
+ $("rekap").innerHTML=html+"</table>";}
+ function simpan(){
  let data={};
  document.querySelectorAll("input[type=radio]:checked").forEach(function(r){data[r.name.slice(1)]=r.value;});
  localStorage.setItem(kunci(),JSON.stringify(data));alert("Tersimpan");
