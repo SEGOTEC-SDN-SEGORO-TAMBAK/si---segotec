@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PKG SDN Segorotambak</title>
 <style>
+ #ttd td{border:none;width:50%;vertical-align:top;padding-top:24px}
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;margin:12px;overflow-x:hidden}
 input:not([type=radio]),select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%}
@@ -28,6 +29,8 @@ th:first-child,td:first-child{width:70%}
 <label>Nama Penilai</label><input id="penilai">
 <label>NIP Penilai</label><input id="nipPenilai">
 <label>Pilih Guru</label><select id="guru"></select>
+ <label>Tanggal Penilaian</label>
+<input id="tgl" placeholder="contoh: 15 Desember 2026" oninput="hitung()">
 <button onclick="simpan()">Simpan</button>
 <button onclick="window.print()">Print Hasil</button>
  <button onclick="rekap()">Lihat Rekap Semua Guru</button>
@@ -36,6 +39,7 @@ th:first-child,td:first-child{width:70%}
 <p><b>Skor:</b> 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Amat Baik</p>
 <div id="instrumen"></div>
 <h3 id="hasil"></h3>
+ <div id="ttd"></div>
  <div id="rekap"></div>
 <script>
 const guru=[
@@ -84,7 +88,11 @@ function hitung(){
  $("judul").textContent=$("sekolah").value+" | Januari - Desember "+$("tahun").value+
  " | Guru: "+g[0]+" ("+g[1]+", "+g[2]+") | Penilai: "+$("penilai").value+" ("+$("nipPenilai").value+")";
  $("hasil").textContent="Terisi "+terisi+"/78 | Total nilai: "+total.toFixed(2)+
+  
  " dari 56 | Persentase: "+persen.toFixed(1)+"% | Sebutan: "+sebutan;
+  $("ttd").innerHTML="<p style='text-align:right'>Segorotambak, "+($("tgl").value||".................... 20....")+"</p>"+
+ "<table><tr><td>Disetujui,<br>Guru yang Dinilai<br><br><br><br><b>"+g[0]+"</b><br>NIP. "+g[1]+"</td>"+
+ "<td>Penilai,<br>Kepala Sekolah<br><br><br><br><b>"+$("penilai").value+"</b><br>NIP. "+$("nipPenilai").value+"</td></tr></table>";
 }
 function nilaiGuru(idx){
  let data=JSON.parse(localStorage.getItem("pkg_"+$("tahun").value+"_"+idx)||"{}");
