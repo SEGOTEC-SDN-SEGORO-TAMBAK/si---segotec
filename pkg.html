@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PKG SDN Segorotambak</title>
 <style>
-body{font-family:Arial,sans-serif;margin:16px}
-input:not([type=radio]),select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%;box-sizing:border-box}
-input[type=radio]{width:20px;height:20px;vertical-align:middle}
-table{border-collapse:collapse;width:100%;margin:12px 0}
-td,th{border:1px solid #333;padding:8px;text-align:left}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:12px;overflow-x:hidden}
+input:not([type=radio]),select,button{font-size:16px;padding:10px;margin:4px 0 12px;width:100%}
+input[type=radio]{width:18px;height:18px;vertical-align:middle;margin:0}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0}
+td,th{border:1px solid #333;padding:8px;text-align:left;word-wrap:break-word}
+th:first-child,td:first-child{width:70%}
 .komp{background:#dbeafe;font-weight:bold}
-.skor{text-align:center;white-space:nowrap}
+.skor{text-align:center}
+.skor label{display:inline-block;width:42%;margin:4px 0;font-size:16px}
 @media print{button,.no-print{display:none}}
 </style>
 </head>
@@ -30,7 +33,6 @@ td,th{border:1px solid #333;padding:8px;text-align:left}
 <p><b>Skor:</b> 1 = Kurang, 2 = Cukup, 3 = Baik, 4 = Amat Baik</p>
 <div id="instrumen"></div>
 <h3 id="hasil"></h3>
-
 <script>
 const guru=[
 ["Siti Aminah, S.Pd.SD","196808202006042005","Guru Kelas 1"],
@@ -46,26 +48,29 @@ const kompetensi=[["Mengenal karakteristik peserta didik.", ["Guru dapat mengide
 const $=id=>document.getElementById(id);
 $("sekolah").value="SDN Segorotambak";$("tahun").value=2026;
 $("penilai").value="Azis Farkhan, S.Pd, M.Pd";$("nipPenilai").value="197208251994011001";
-$("guru").innerHTML=guru.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join("");
-
+$("guru").innerHTML=guru.map((g,i)=>'<option value="'+i+'">'+g[0]+'</option>').join("");
 function kunci(){return "pkg_"+$("tahun").value+"_"+$("guru").value;}
 function buat(){
- let data=JSON.parse(localStorage.getItem(kunci())||"{}"),html="<table><tr><th>Indikator</th><th>Skor</th></tr>",n=0;
- kompetensi.forEach((k,ki)=>{
-  html+=`<tr class="komp"><td colspan="2">${ki+1}. ${k[0]}</td></tr>`;
- k[1].forEach((teks,i)=>{n++;
-   html+=`<tr><td>${ki+1}.${i+1} ${teks}</td><td class="skor">`+
-   [1,2,3,4].map(s=>`<label><input type="radio" name="i${n}" value="${s}" ${data[n]==s?"checked":""} onchange="hitung()"> ${s}</label>`).join(" ")+
-   `</td></tr>`;});`
+ let data=JSON.parse(localStorage.getItem(kunci())||"{}");
+ let html="<table><tr><th>Indikator</th><th>Skor</th></tr>",n=0;
+ kompetensi.forEach(function(k,ki){
+  html+='<tr class="komp"><td colspan="2">'+(ki+1)+". "+k[0]+"</td></tr>";
+  k[1].forEach(function(teks,i){n++;
+   html+="<tr><td>"+(ki+1)+"."+(i+1)+" "+teks+'</td><td class="skor">';
+   [1,2,3,4].forEach(function(s){
+    html+='<label><input type="radio" name="i'+n+'" value="'+s+'"'+(data[n]==s?" checked":"")+' onchange="hitung()"> '+s+"</label>";
+   });
+   html+="</td></tr>";
+  });
  });
  $("instrumen").innerHTML=html+"</table>";hitung();
 }
 function hitung(){
  let n=0,total=0,terisi=0;
- kompetensi.forEach(k=>{
+ kompetensi.forEach(function(k){
   let jumlah=0;
-  for(let i=0;i<k[1].length;i++)
-   let p=document.querySelector(`input[name=i${n}]:checked`);
+  for(let i=0;i<k[1].length;i++){n++;
+   let p=document.querySelector('input[name="i'+n+'"]:checked');
    if(p){jumlah+=+p.value;terisi++;}}
   total+=jumlah/k[1].length;
  });
@@ -73,13 +78,13 @@ function hitung(){
  let sebutan=persen>=91?"Amat Baik":persen>=76?"Baik":persen>=61?"Cukup":persen>=51?"Sedang":"Kurang";
  const g=guru[$("guru").value];
  $("judul").textContent=$("sekolah").value+" | Januari - Desember "+$("tahun").value+
- " | Guru: "+g[0]+" ("+g[1]+", "+g[2]+") | Penilai: "+$("penilai").value;
+ " | Guru: "+g[0]+" ("+g[1]+", "+g[2]+") | Penilai: "+$("penilai").value+" ("+$("nipPenilai").value+")";
  $("hasil").textContent="Terisi "+terisi+"/78 | Total nilai: "+total.toFixed(2)+
  " dari 56 | Persentase: "+persen.toFixed(1)+"% | Sebutan: "+sebutan;
 }
 function simpan(){
  let data={};
- document.querySelectorAll("input[type=radio]:checked").forEach(r=>data[r.name.slice(1)]=r.value);
+ document.querySelectorAll("input[type=radio]:checked").forEach(function(r){data[r.name.slice(1)]=r.value;});
  localStorage.setItem(kunci(),JSON.stringify(data));alert("Tersimpan");
 }
 $("guru").onchange=buat;$("tahun").onchange=buat;
