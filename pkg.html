@@ -53,10 +53,10 @@ function buat(){
  let data=JSON.parse(localStorage.getItem(kunci())||"{}"),html="<table><tr><th>Indikator</th><th>Skor</th></tr>",n=0;
  kompetensi.forEach((k,ki)=>{
   html+=`<tr class="komp"><td colspan="2">${ki+1}. ${k[0]}</td></tr>`;
-  for(let i=1;i<=k[1];i++){n++;
-   html+=`<tr><td>Indikator ${ki+1}.${i}</td><td class="skor">`+
+ k[1].forEach((teks,i)=>{n++;
+   html+=`<tr><td>${ki+1}.${i+1} ${teks}</td><td class="skor">`+
    [1,2,3,4].map(s=>`<label><input type="radio" name="i${n}" value="${s}" ${data[n]==s?"checked":""} onchange="hitung()"> ${s}</label>`).join(" ")+
-   `</td></tr>`;}
+   `</td></tr>`;});`
  });
  $("instrumen").innerHTML=html+"</table>";hitung();
 }
@@ -64,10 +64,10 @@ function hitung(){
  let n=0,total=0,terisi=0;
  kompetensi.forEach(k=>{
   let jumlah=0;
-  for(let i=0;i<k[1];i++){n++;
+  for(let i=0;i<k[1].length;i++)
    let p=document.querySelector(`input[name=i${n}]:checked`);
    if(p){jumlah+=+p.value;terisi++;}}
-  total+=jumlah/k[1];
+  total+=jumlah/k[1].length;
  });
  let persen=total/56*100;
  let sebutan=persen>=91?"Amat Baik":persen>=76?"Baik":persen>=61?"Cukup":persen>=51?"Sedang":"Kurang";
